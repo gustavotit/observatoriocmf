@@ -235,3 +235,18 @@ articulos:
     estado: "publicado"
     periodo: "2002-2017"
     diseno: "Global Health Data Exchange"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Faille Horwood A, Badillo Coloma Ó"
+    anio: 2018
+    titulo: "Caracterización de los casos de fracturas maxilofaciales operados en el Hospital Carlos van Buren, Chile, entre los años 2010-2014"
+    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    referencia: "40(4):169-175"
+    doi: "10.1016/j.maxilo.2018.04.001"
+    estado: "publicado"
+    institucion: "Hospital Carlos van Buren"
+    region: "Valparaíso"
+    periodo: "2010-2014"
+    casos: 230
+    diseno: "retrospectivo; auditoria de fichas"
