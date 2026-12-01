@@ -265,3 +265,18 @@ articulos:
     periodo: "2018-2021"
     casos: 607
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Gonzalez E, Pedemonte C, Vargas I, Lazo D, Pérez H, Canales M, et al"
+    anio: 2015
+    titulo: "Fracturas faciales en un centro de referencia de traumatismos nivel i. Estudio descriptivo"
+    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    referencia: "37(2):65-70"
+    doi: "10.1016/j.maxilo.2013.09.002"
+    estado: "publicado"
+    institucion: "Hospital Clínico Mutual de Seguridad C.Ch.C."
+    region: "Metropolitana"
+    periodo: "2009-2011"
+    casos: 283
+    diseno: "retrospectivo; auditoria de fichas"
