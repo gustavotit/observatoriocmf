@@ -27,7 +27,7 @@ articulos:
   # - modulo: trauma
   #   autores: "Sáenz-Ravello G, Carrasco García P, Sáenz-Ravello L, Fisher EL"
   #   anio: 2027
-  #   titulo: "Dual approach to craniomaxillofacial trauma epidemiology: systematic review with nationwide interrupted time-series analysis from Chile"
+  #   titulo: "Epidemiology of Craniomaxillofacial Trauma in Chile: A Systematic Review and 24-Year Nationwide Interrupted Time-Series Analysis"
   #   revista: ""
   #   referencia: ""
   #   doi: null
@@ -53,3 +53,215 @@ articulos:
   #   doi: null
   #   estado: publicado
   #   datos: "RNPI (Transparencia) y Visor Ciudadano LE, 2026"
+
+  - tipo: "observatorio"
+    modulo: "trauma"
+    autores: "Sáenz-Ravello G, Sáenz-Ravello L, Fisher EL"
+    anio: 2026
+    titulo: "Economic Burden of Facial Trauma in Chile’s Public Hospitals: Hospital Resource Use and Productivity Loss, 2019–2025"
+    revista: "Craniomaxillofac. Trauma Reconstr."
+    referencia: "19(4):47"
+    doi: "10.3390/cmtr19040047"
+    estado: "publicado"
+    datos: "GRD 2019-2025"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Cortez C, Ulloa C, Moris H, Valladares S"
+    anio: 2026
+    titulo: "Epidemiology of Maxillofacial Fractures over a 5-Year Period in a Chilean Population: A Study Based on the AO CMF Level 2 Classification System"
+    revista: "Craniomaxillofac. Trauma Reconstr."
+    referencia: "19(4):44"
+    doi: "10.3390/cmtr19040044"
+    estado: "publicado"
+    institucion: "Hospital El Carmen"
+    region: "Metropolitana"
+    periodo: "2020-2024"
+    casos: 479
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "fisuras"
+    autores: "Cordero E, Martínez G, Espinoza I, Pantoja R"
+    anio: 2021
+    titulo: "Estudio Retrospectivo de Fisuras Labio-Máxilo-Palatina en Chile, 12 Años de Seguimiento"
+    revista: "Int. J. Odontostomat."
+    referencia: "15(1):88-93"
+    doi: "10.4067/s0718-381x2021000100088"
+    estado: "publicado"
+    institucion: "Hospital Clínico San Borja Arriarán"
+    region: "Metropolitana"
+    periodo: "2005-2017"
+    casos: 255
+    diseno: "retrospectivo; auditoria fichas"
+
+  - tipo: "nacional"
+    modulo: "fisuras"
+    autores: "Inostroza-Allende F, Delgado I, Farías J, Giugliano-Villarroel C, Matute MI, Olea A, et al"
+    anio: 2026
+    titulo: "Evolution of the Hospitalization Burden of Cleft Lip and Palate in Chile: A Nationwide Population-Based Study (2001–2019)"
+    revista: "Journal of Craniofacial Surgery"
+    referencia: "37(9):2257-2261"
+    doi: "10.1097/scs.0000000000012584"
+    estado: "publicado"
+    region: "Varias regiones"
+    periodo: "2001-2019"
+    casos: 23880
+    diseno: "DEIS 2001-2019"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "craneosinostosis"
+    autores: "Mittersteiner D, Olate S"
+    anio: 2013
+    titulo: "Malformaciones Craneofaciales en un Hospital Regional de Alta Complejidad"
+    revista: "Int. J. Odontostomat."
+    referencia: "7(2):179-184"
+    doi: "10.4067/s0718-381x2013000200003"
+    estado: "publicado"
+    institucion: "Hospital Hernan Henriquez Aravena"
+    region: "La Araucanía"
+    periodo: "2006-2010"
+    casos: 44
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Collao-Gonzalez C, Carrasco-Labra A, Sung-Hsieh H, Cortes-Araya J"
+    anio: 2014
+    titulo: "Epidemiology of pediatric facial trauma in Chile: A retrospective study of 7,617 cases in 3 years"
+    revista: "Med Oral"
+    referencia: "19(2):e99-e105"
+    doi: "10.4317/medoral.19035"
+    estado: "publicado"
+    institucion: "Hospital Exequiel Gonzalez Cortes"
+    region: "Metropolitana"
+    periodo: "2001-2007"
+    casos: 7617
+    diseno: "retrospectivo; auditoría de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Medina MJ, Molina P, Bobadilla L, Zaror R, Olate S"
+    anio: 2006
+    titulo: "Fracturas Maxilofaciales en Individuos Chilenos"
+    revista: "Int. J. Morphol."
+    referencia: "24(3)"
+    doi: "10.4067/s0717-9502200600040002"
+    estado: "publicado"
+    institucion: "Hospital Hernán Henríquez Aravena"
+    region: "La Araucanía"
+    periodo: "2002-2003"
+    casos: 742
+    diseno: "retrospectivo; auditoría de fichas"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Ortega Ceavichay A, Villarroel Pulgar J, Martínez Rondanelli B"
+    anio: 2023
+    titulo: "Mortalidad por cáncer oral y orofaringeo en Chile entre los años 1955 al 2021"
+    revista: "Rev. méd. Chile"
+    referencia: "151(10):1303-1308"
+    doi: "10.4067/s0034-98872023001001303"
+    estado: "publicado"
+    region: "Varias regiones"
+    periodo: "1955-2021"
+    diseno: "DEIS 1955-2021"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Quitral Argandoña R, Sanino Zavala I, Diaz González JC, Diaz Sotomayor F, Olivares Unamuno I, Nasi Toso M"
+    anio: 2023
+    titulo: "Perfil epidemiológico de pacientes con fractura mandibular tratadas quirúrgicamente en el Hospital Gustavo Fricke, Chile, entre los años 2014 y 2020"
+    revista: "j.maxilo"
+    referencia: "44(4)"
+    doi: "10.20986/recom.2023.1328/2021"
+    estado: "publicado"
+    institucion: "Hospital Gustavo Fricke"
+    region: "Valparaíso"
+    periodo: "2014-2020"
+    casos: 147
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Cuéllar Gutiérrez JI, Prats Peña MC, Sanhueza Olea V, Reyes Court DA"
+    anio: 2019
+    titulo: "Epidemiología del Trauma Maxilofacial, tratado quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 3 años de revisión."
+    revista: "Rev. Cirugia"
+    referencia: "71(6)"
+    doi: "10.35687/s2452-45492019006393"
+    estado: "publicado"
+    institucion: "Hospital de Urgencia Asistencia Pública"
+    region: "Metropolitana"
+    periodo: "2014-2017"
+    casos: 127
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Espinosa L, Faúndez C, Sandoval C, Tirado S, Roa I"
+    anio: 2019
+    titulo: "Lesiones Oro-maxilofaciales en el Servicio Médico Legal de Curicó, Chile: Estudio descriptivo"
+    revista: "Int. J. Odontostomat."
+    referencia: "13(4):379-384"
+    doi: "10.4067/s0718-381x2019000400379"
+    estado: "publicado"
+    institucion: "Servicio Médico Legal de Curicó"
+    region: "O'Higgins"
+    periodo: "2017-2018"
+    casos: 306
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Ramirez V, Vásquez-Rozas P, Ramírez-Eyraud P"
+    anio: 2015
+    titulo: "Mortalidad por cáncer oral y faríngeo en Chile, años 2002-2010"
+    revista: "Revista Clínica de Periodoncia, Implantología y Rehabilitación Oral"
+    referencia: "8(2):133-138"
+    doi: "10.1016/j.piro.2015.02.015"
+    estado: "publicado"
+    periodo: "2002-2010"
+    diseno: "DEIS 2002-2010"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Herrera-Serna B, Lara-Carrillo E, Toral-Rizo V, Do Amaral RC"
+    anio: 2020
+    titulo: "Tendencias de la mortalidad por cáncer oral y el efecto de las políticas públicas de prevención en América Latina"
+    revista: "Rev. chil. salud pública"
+    referencia: "23(2):132"
+    doi: "10.5354/0719-5281.2019.56466"
+    estado: "publicado"
+    periodo: "2002-2017"
+    diseno: "Global Health Data Exchange"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Faille Horwood A, Badillo Coloma Ó"
+    anio: 2018
+    titulo: "Caracterización de los casos de fracturas maxilofaciales operados en el Hospital Carlos van Buren, Chile, entre los años 2010-2014"
+    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    referencia: "40(4):169-175"
+    doi: "10.1016/j.maxilo.2018.04.001"
+    estado: "publicado"
+    institucion: "Hospital Carlos van Buren"
+    region: "Valparaíso"
+    periodo: "2010-2014"
+    casos: 230
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "de-la-Fuente-Escalona M, Moris-Vidal H, Bravo-Ahumada R, Mardones-Muñoz M"
+    anio: 2023
+    titulo: "Actualización de la Epidemiología de Tratamientos Quirúrgicos Maxilofaciales en Hospital Público de Santiago de Chile: Estudio Comparativo - Retrospectivo de 4 Años"
+    revista: "Int. J. Odontostomat."
+    referencia: "17(3):268-273"
+    doi: "10.4067/s0718-381x2023000300268"
+    estado: "publicado"
+    institucion: "Hospital San José de Santiago"
+    region: "Metropolitana"
+    periodo: "2018-2021"
+    casos: 607
+    diseno: "retrospectivo; auditoria de fichas"

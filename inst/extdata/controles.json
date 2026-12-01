@@ -9,6 +9,7 @@
     "valor": 153408,
     "tolerancia": 0,
     "referencia": "Infecciones cabeza y cuello 2002-2025, Tabla 1: total",
+    "sexo": "",
     "obtenido": 153408,
     "estado": "coincide"
   },
@@ -22,6 +23,7 @@
     "valor": 74606,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: periamigdalina",
+    "sexo": "",
     "obtenido": 74606,
     "estado": "coincide"
   },
@@ -35,6 +37,7 @@
     "valor": 41607,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: piel y tejidos blandos",
+    "sexo": "",
     "obtenido": 41607,
     "estado": "coincide"
   },
@@ -48,6 +51,7 @@
     "valor": 20606,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: oral y maxilares",
+    "sexo": "",
     "obtenido": 20606,
     "estado": "coincide"
   },
@@ -61,6 +65,7 @@
     "valor": 7356,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: orbitaria",
+    "sexo": "",
     "obtenido": 7356,
     "estado": "coincide"
   },
@@ -74,6 +79,7 @@
     "valor": 5648,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: glándulas salivales",
+    "sexo": "",
     "obtenido": 5648,
     "estado": "coincide"
   },
@@ -87,6 +93,7 @@
     "valor": 3585,
     "tolerancia": 0,
     "referencia": "Infecciones, Tabla 1: faríngea/cervical profunda",
+    "sexo": "",
     "obtenido": 3585,
     "estado": "coincide"
   },
@@ -100,6 +107,7 @@
     "valor": 47.3,
     "tolerancia": 0.1,
     "referencia": "Infecciones, Resultados: tasa nacional 2002",
+    "sexo": "",
     "obtenido": 47.3243786636006,
     "estado": "coincide"
   },
@@ -113,6 +121,7 @@
     "valor": 32.6,
     "tolerancia": 0.1,
     "referencia": "Infecciones, Resultados: tasa nacional 2019",
+    "sexo": "",
     "obtenido": 32.5845481623278,
     "estado": "coincide"
   },
@@ -126,6 +135,7 @@
     "valor": 16.8,
     "tolerancia": 0.1,
     "referencia": "Infecciones, Resultados: tasa nacional 2021",
+    "sexo": "",
     "obtenido": 16.7900144946,
     "estado": "coincide"
   },
@@ -139,6 +149,7 @@
     "valor": 32.6,
     "tolerancia": 0.1,
     "referencia": "Infecciones, Resultados: tasa nacional 2024",
+    "sexo": "",
     "obtenido": 32.6091659038362,
     "estado": "coincide"
   },
@@ -152,6 +163,7 @@
     "valor": 5983,
     "tolerancia": 0,
     "referencia": "Fisuras, Tabla 1: Q36 (2.165) + Q37 (3.818)",
+    "sexo": "",
     "obtenido": 5983,
     "estado": "coincide"
   },
@@ -165,6 +177,7 @@
     "valor": 2255,
     "tolerancia": 0,
     "referencia": "Fisuras, Tabla 1: Q35",
+    "sexo": "",
     "obtenido": 2255,
     "estado": "coincide"
   },
@@ -178,6 +191,7 @@
     "valor": 2254,
     "tolerancia": 0,
     "referencia": "craneosinostosis_series: Q75.0 principal 0-9 años",
+    "sexo": "",
     "obtenido": 2254,
     "estado": "coincide"
   },
@@ -191,6 +205,7 @@
     "valor": 1.674,
     "tolerancia": 0.01,
     "referencia": "craneosinostosis_series: por 10.000 nacidos vivos 2002",
+    "sexo": "",
     "obtenido": 1.67377322883409,
     "estado": "coincide"
   },
@@ -204,6 +219,7 @@
     "valor": 8.871,
     "tolerancia": 0.01,
     "referencia": "craneosinostosis_series: por 10.000 nacidos vivos 2024",
+    "sexo": "",
     "obtenido": 8.87070143290965,
     "estado": "coincide"
   },
@@ -217,6 +233,7 @@
     "valor": 6569,
     "tolerancia": 0,
     "referencia": "final_final.R / CMTR 2026: egresos 2001 (diagnóstico local)",
+    "sexo": "",
     "obtenido": 6569,
     "estado": "coincide"
   },
@@ -230,6 +247,7 @@
     "valor": 53.9,
     "tolerancia": 0.1,
     "referencia": "CMTR 2026: por 1.000 egresos por trauma, 2001 observado (línea base modelada 54,2)",
+    "sexo": "",
     "obtenido": 53.9397622019313,
     "estado": "coincide"
   },
@@ -243,6 +261,7 @@
     "valor": 124,
     "tolerancia": 0,
     "referencia": "Notebook craneosinostosis GRD v35: episodios definición principal 2019",
+    "sexo": "",
     "obtenido": 124,
     "estado": "coincide"
   },
@@ -256,6 +275,7 @@
     "valor": 73,
     "tolerancia": 0,
     "referencia": "Notebook craneosinostosis GRD v35: episodios definición principal 2025",
+    "sexo": "",
     "obtenido": 73,
     "estado": "coincide"
   },
@@ -269,6 +289,7 @@
     "valor": 610,
     "tolerancia": 0,
     "referencia": "Notebook craneosinostosis GRD v35: episodios definición principal 2019-2025",
+    "sexo": "",
     "obtenido": 610,
     "estado": "coincide"
   },
@@ -282,6 +303,7 @@
     "valor": 494,
     "tolerancia": 0,
     "referencia": "Notebook v35: Q75.0 principal 2019-2024 (= diagnóstico local)",
+    "sexo": "",
     "obtenido": 494,
     "estado": "coincide"
   },
@@ -295,6 +317,7 @@
     "valor": 3669,
     "tolerancia": 0,
     "referencia": "Notebook CMFT 2019-2025 (diagnóstico local): hospitalización, universo traumático, códigos faciales en cualquier posición",
+    "sexo": "",
     "obtenido": 3669,
     "estado": "coincide"
   },
@@ -308,6 +331,7 @@
     "valor": 4474,
     "tolerancia": 0,
     "referencia": "Notebook CMFT 2019-2025 (diagnóstico local): 2025",
+    "sexo": "",
     "obtenido": 4474,
     "estado": "coincide"
   },
@@ -321,7 +345,232 @@
     "valor": 27632,
     "tolerancia": 0,
     "referencia": "Notebook CMFT 2019-2025 (diagnóstico local): total",
+    "sexo": "",
     "obtenido": 27632,
+    "estado": "coincide"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 1768,
+    "tolerancia": 18,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 1: total de defunciones",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Labio",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 56,
+    "tolerancia": 3,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: labio (C00)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Lengua móvil;Base de lengua y amígdala lingual;Paladar duro y otras partes de la boca;Paladar blando y úvula",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 536,
+    "tolerancia": 8,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: lengua (C01-C02) + paladar (C05) + otras partes de la boca (C06)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Encía;Piso de boca",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 182,
+    "tolerancia": 4,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: encía (C03) + piso de boca (C04)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Glándulas salivales mayores",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 266,
+    "tolerancia": 5,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: glándulas salivales mayores (C07-C08)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Amígdala;Orofaringe, otras partes",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 303,
+    "tolerancia": 6,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: orofaringe (C09-C10)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "conteo",
+    "subgrupo": "Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 425,
+    "tolerancia": 8,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: nasofaringe, hipofaringe y otros sitios de la faringe (C11-C14)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 1.69,
+    "tolerancia": 0.05,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Resultados: tasa cruda del período en hombres",
+    "sexo": "Hombre",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2002,
+    "anio_hasta": 2010,
+    "valor": 0.71,
+    "tolerancia": 0.05,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Resultados: tasa cruda del período en mujeres",
+    "sexo": "Mujer",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2002,
+    "anio_hasta": 2002,
+    "valor": 1.23,
+    "tolerancia": 0.05,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2002 (leída del gráfico)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2006,
+    "anio_hasta": 2006,
+    "valor": 1.11,
+    "tolerancia": 0.05,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2006, mínimo del período",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2007,
+    "anio_hasta": 2007,
+    "valor": 1.25,
+    "tolerancia": 0.05,
+    "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2007, máximo del período",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2014,
+    "anio_hasta": 2014,
+    "valor": 1.24,
+    "tolerancia": 0.08,
+    "referencia": "Ortega Ceavichay 2023, Discusión: tasa cruda 2014 (INE, población de los anuarios)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "cancer_oral",
+    "fuente": "defunciones_deis",
+    "metrica": "cruda",
+    "subgrupo": "Labio;Lengua móvil;Encía;Piso de boca;Paladar duro y otras partes de la boca;Base de lengua y amígdala lingual;Amígdala;Paladar blando y úvula;Orofaringe, otras partes;Glándulas salivales mayores;Nasofaringe, hipofaringe y faringe no especificada",
+    "anio_desde": 2021,
+    "anio_hasta": 2021,
+    "valor": 1.53,
+    "tolerancia": 0.08,
+    "referencia": "Ortega Ceavichay 2023, Discusión: tasa cruda 2021 (INE, población de los anuarios)",
+    "sexo": "",
+    "estado": "sin datos"
+  },
+  {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "principales",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 6691,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: semilla v1 (K07.6 + S03.0, diagnóstico principal); el parche no cambia el DEIS",
+    "sexo": "",
+    "obtenido": 6691,
+    "estado": "coincide"
+  },
+  {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "Trastornos de la ATM",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 5936,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: K07.6 en la semilla v1",
+    "sexo": "",
+    "obtenido": 5936,
+    "estado": "coincide"
+  },
+  {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "Luxación aguda de la ATM",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 755,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: S03.0 en la semilla v1",
+    "sexo": "",
+    "obtenido": 755,
     "estado": "coincide"
   }
 ]

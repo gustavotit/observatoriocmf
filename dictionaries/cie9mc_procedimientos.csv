@@ -33,9 +33,6 @@ codigo,descripcion,modulo,grupo,incluir,nota
 27.54,Reparación de labio fisurado,fisuras,,TRUE,
 27.62,Corrección de paladar fisurado,fisuras,,TRUE,
 27.63,Revisión de reparación de paladar fisurado,fisuras,,TRUE,
-76.5,Artroplastia temporomandibular,atm,,TRUE,Semilla: revisar
-76.93,Reducción cerrada de luxación temporomandibular,atm,,TRUE,Semilla: revisar
-76.94,Reducción abierta de luxación temporomandibular,atm,,TRUE,Semilla: revisar
 23.0,Extracción dental con fórceps,patologia_maxilar,Exodoncia,TRUE,Descriptivo: no define caso
 23.1,Extracción quirúrgica de diente,patologia_maxilar,Exodoncia,TRUE,Descriptivo: no define caso
 24.6,Exposición de diente,patologia_maxilar,Exposición y tracción dentaria,TRUE,Descriptivo: no define caso
@@ -82,3 +79,8 @@ codigo,descripcion,modulo,grupo,incluir,nota
 76.43,Otra reconstrucción de la mandíbula,cancer_oral,Reconstrucción,TRUE,
 76.46,Otra reconstrucción de otro hueso facial,cancer_oral,Reconstrucción,TRUE,
 29.4,Operación plástica de la faringe,cancer_oral,Reconstrucción,TRUE,
+76.5,Artroplastía temporomandibular,atm,Artroplastía,TRUE,"Incluye condilectomía, eminectomía, discectomía, reposición discal y prótesis total; la CIE-9-MC no las separa"
+76.93,Reducción cerrada de luxación temporomandibular,atm,Reducción de luxación,TRUE,
+76.94,Reducción abierta de luxación temporomandibular,atm,Reducción de luxación,TRUE,
+76.95,Otra manipulación de la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,
+76.96,Inyección de sustancia terapéutica en la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,Artrocentesis con infiltración
