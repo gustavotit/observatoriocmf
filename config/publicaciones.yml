@@ -291,7 +291,7 @@ articulos:
     doi: "10.4067/s0718-40262013000600009"
     estado: "publicado"
     institucion: "Hospital de La Serena"
-    region: "Coquimbo"
+    region: "Metropolitana"
     periodo: "2004-2011"
     casos: 343
     diseno: "retrospectivo; auditoria de fichas"
@@ -324,4 +324,19 @@ articulos:
     region: "Los Ríos"
     periodo: "2005-2010"
     casos: 149
+    diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Rojas S RA, Julián G, Lankin B J"
+    anio: 2002
+    titulo: "Fracturas mandibulares: Experiencia en un hospital de trauma"
+    revista: "Rev. méd. Chile"
+    referencia: "130(5)"
+    doi: "10.4067/s0034-98872002000500008"
+    estado: "publicado"
+    institucion: "Hospital del Trabajador"
+    region: "Metropolitana"
+    periodo: "1990-1996"
+    casos: 160
     diseno: "retrospectivo; auditoria de fichas"
