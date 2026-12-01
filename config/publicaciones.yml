@@ -165,3 +165,17 @@ articulos:
     region: "Varias regiones"
     periodo: "1955-2021"
     diseno: "DEIS 1955-2021"
+
+  - tipo: "nacional"
+    modulo: "trauma"
+    autores: "Quitral Argandoña R, Sanino Zavala I, Diaz González JC, Diaz Sotomayor F, Olivares Unamuno I, Nasi Toso M"
+    anio: 2023
+    titulo: "Perfil epidemiológico de pacientes con fractura mandibular tratadas quirúrgicamente en el Hospital Gustavo Fricke, Chile, entre los años 2014 y 2020"
+    revista: "j.maxilo"
+    referencia: "44(4)"
+    doi: "10.20986/recom.2023.1328/2021"
+    estado: "publicado"
+    region: "Valparaíso"
+    periodo: "2014-2020"
+    casos: 147
+    diseno: "retrospectivo; auditoria de fichas"
