@@ -219,3 +219,15 @@ articulos:
     estado: "publicado"
     periodo: "2002-2010"
     diseno: "DEIS 2002-2010"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Herrera-Serna B, Lara-Carrillo E, Toral-Rizo V, Do Amaral RC"
+    anio: 2020
+    titulo: "Tendencias de la mortalidad por cáncer oral y el efecto de las políticas públicas de prevención en América Latina"
+    revista: "Rev. chil. salud pública"
+    referencia: "23(2):132"
+    doi: "10.5354/0719-5281.2019.56466"
+    estado: "publicado"
+    periodo: "2002-2017"
+    diseno: "Global Health Data Exchange"
