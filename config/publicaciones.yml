@@ -370,3 +370,18 @@ articulos:
     periodo: "2019-2020"
     casos: 84
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Tapia-Contreras P, Matus-Miranda G, Molinare-Severino P, Zeballos-Cofré J, Moreno-Zárate J, Matamoros-Rojo C, et al"
+    anio: 2025
+    titulo: "Surgically Treated Maxillofacial Fractures in Dr. Franco Ravera Zunino Hospital in Chile: a Retrospective Study of 5 Years Experience"
+    revista: "Int. J. Odontostomat."
+    referencia: "19(1):74-78"
+    doi: "10.4067/s0718-381x2025000100074"
+    estado: "publicado"
+    institucion: "Hospital Regional de Rancagua"
+    region: "O'Higgins"
+    periodo: "2017-2022"
+    casos: 368
+    diseno: "retrospectivo; auditoria de fichas"
