@@ -355,3 +355,18 @@ articulos:
     periodo: "2018-2019"
     casos: 189
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Soto F, Cancino J, Gutiérrez S, Oliver M, Cerda P, Hernandez J, et al"
+    anio: 2023
+    titulo: "Diferencias en epidemiología del trauma maxilofacial durante la pandemia COVID-19: estudio descriptivo retrospectivo observacional"
+    revista: "Revista Médica Clínica Las Condes"
+    referencia: "34(4):276-281"
+    doi: "10.1016/j.rmclc.2023.07.003"
+    estado: "publicado"
+    institucion: "Instituto Traumatológico Dr. Teodoro Gebauer"
+    region: "Metropolitana"
+    periodo: "2019-2020"
+    casos: 84
+    diseno: "retrospectivo; auditoria de fichas"
