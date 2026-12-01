@@ -207,3 +207,15 @@ articulos:
     periodo: "2017-2018"
     casos: 306
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Ramirez V, Vásquez-Rozas P, Ramírez-Eyraud P"
+    anio: 2015
+    titulo: "Mortalidad por cáncer oral y faríngeo en Chile, años 2002-2010"
+    revista: "Revista Clínica de Periodoncia, Implantología y Rehabilitación Oral"
+    referencia: "8(2):133-138"
+    doi: "10.1016/j.piro.2015.02.015"
+    estado: "publicado"
+    periodo: "2002-2010"
+    diseno: "DEIS 2002-2010"
