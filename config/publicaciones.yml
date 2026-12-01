@@ -74,6 +74,7 @@ articulos:
     referencia: "19(4):44"
     doi: "10.3390/cmtr19040044"
     estado: "publicado"
+    institucion: "Hospital El Carmen"
     region: "Metropolitana"
     periodo: "2020-2024"
     casos: 479
@@ -166,7 +167,7 @@ articulos:
     periodo: "1955-2021"
     diseno: "DEIS 1955-2021"
 
-  - tipo: "nacional"
+  - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Quitral Argandoña R, Sanino Zavala I, Diaz González JC, Diaz Sotomayor F, Olivares Unamuno I, Nasi Toso M"
     anio: 2023
@@ -175,12 +176,13 @@ articulos:
     referencia: "44(4)"
     doi: "10.20986/recom.2023.1328/2021"
     estado: "publicado"
+    institucion: "Hospital Gustavo Fricke"
     region: "Valparaíso"
     periodo: "2014-2020"
     casos: 147
     diseno: "retrospectivo; auditoria de fichas"
 
-  - tipo: "nacional"
+  - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Cuéllar Gutiérrez JI, Prats Peña MC, Sanhueza Olea V, Reyes Court DA"
     anio: 2019
@@ -189,12 +191,13 @@ articulos:
     referencia: "71(6)"
     doi: "10.35687/s2452-45492019006393"
     estado: "publicado"
+    institucion: "Hospital de Urgencia Asistencia Pública"
     region: "Metropolitana"
     periodo: "2014-2017"
     casos: 127
     diseno: "retrospectivo; auditoria de fichas"
 
-  - tipo: "nacional"
+  - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Espinosa L, Faúndez C, Sandoval C, Tirado S, Roa I"
     anio: 2019
@@ -203,12 +206,13 @@ articulos:
     referencia: "13(4):379-384"
     doi: "10.4067/s0718-381x2019000400379"
     estado: "publicado"
+    institucion: "Servicio Médico Legal de Curicó"
     region: "O'Higgins"
     periodo: "2017-2018"
     casos: 306
     diseno: "retrospectivo; auditoria de fichas"
 
-  - tipo: "serie_hospitalaria"
+  - tipo: "nacional"
     modulo: "cancer_oral"
     autores: "Ramirez V, Vásquez-Rozas P, Ramírez-Eyraud P"
     anio: 2015
@@ -220,7 +224,7 @@ articulos:
     periodo: "2002-2010"
     diseno: "DEIS 2002-2010"
 
-  - tipo: "serie_hospitalaria"
+  - tipo: "nacional"
     modulo: "cancer_oral"
     autores: "Herrera-Serna B, Lara-Carrillo E, Toral-Rizo V, Do Amaral RC"
     anio: 2020
