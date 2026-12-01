@@ -280,3 +280,18 @@ articulos:
     periodo: "2009-2011"
     casos: 283
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Venegas R Ó, Nicola S M, Barrera C R, Zambra R M, Olivos B B, Tovar O R"
+    anio: 2013
+    titulo: "Estudio descriptivo del traumatismo máxilofacial en el Hospital de La Serena entre los años 2004-2011: experience in 343 patients"
+    revista: "Rev Chil Cir"
+    referencia: "65(6):525-529"
+    doi: "10.4067/s0718-40262013000600009"
+    estado: "publicado"
+    institucion: "Hospital de La Serena"
+    region: "Metropolitana"
+    periodo: "2004-2011"
+    casos: 343
+    diseno: "retrospectivo; auditoria de fichas"
