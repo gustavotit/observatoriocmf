@@ -152,3 +152,16 @@ articulos:
     periodo: "2002-2003"
     casos: 742
     diseno: "retrospectivo; auditoría de fichas"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Ortega Ceavichay A, Villarroel Pulgar J, Martínez Rondanelli B"
+    anio: 2023
+    titulo: "Mortalidad por cáncer oral y orofaringeo en Chile entre los años 1955 al 2021"
+    revista: "Rev. méd. Chile"
+    referencia: "151(10):1303-1308"
+    doi: "10.4067/s0034-98872023001001303"
+    estado: "publicado"
+    region: "Varias regiones"
+    periodo: "1955-2021"
+    diseno: "DEIS 1955-2021"
