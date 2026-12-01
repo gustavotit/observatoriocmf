@@ -340,3 +340,18 @@ articulos:
     periodo: "1990-1996"
     casos: 160
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Secchi-A A, Vázquez-D J, Moreno-V J, Astorga-M F, Amorín-T P"
+    anio: 2021
+    titulo: "Características del Trauma Maxilofacial de Tercio Medio Atendido en Unidad de Emergencia del Complejo Asistencial Barros Luco"
+    revista: "Int. J. Odontostomat."
+    referencia: "15(1):94-101"
+    doi: "10.4067/s0718-381x2021000100094"
+    estado: "publicado"
+    institucion: "Hospital Barros Luco Trudeau"
+    region: "Metropolitana"
+    periodo: "2018-2019"
+    casos: 189
+    diseno: "retrospectivo; auditoria de fichas"
