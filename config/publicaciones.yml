@@ -310,3 +310,18 @@ articulos:
     periodo: "2020"
     casos: 41
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Raposo A, Preisler G, Salinas F, Muñoz C, Monsalves MJ"
+    anio: 2013
+    titulo: "Epidemiología de las fracturas maxilofaciales tratadas quirúrgicamente en Valdivia, Chile: 5 años de revisión"
+    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    referencia: "35(1):18-22"
+    doi: "10.1016/j.maxilo.2012.08.002"
+    estado: "publicado"
+    institucion: "Hospital Base de Valdivia"
+    region: "Los Ríos"
+    periodo: "2005-2010"
+    casos: 149
+    diseno: "retrospectivo; auditoria de fichas"
