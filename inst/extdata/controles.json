@@ -402,7 +402,8 @@
     "tolerancia": 18,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 1: total de defunciones",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1771,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -415,7 +416,8 @@
     "tolerancia": 3,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: labio (C00)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 59,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -428,7 +430,8 @@
     "tolerancia": 8,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: lengua (C01-C02) + paladar (C05) + otras partes de la boca (C06)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 536,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -441,7 +444,8 @@
     "tolerancia": 4,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: encía (C03) + piso de boca (C04)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 182,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -454,7 +458,8 @@
     "tolerancia": 5,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: glándulas salivales mayores (C07-C08)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 266,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -467,7 +472,8 @@
     "tolerancia": 6,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: orofaringe (C09-C10)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 303,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -480,7 +486,8 @@
     "tolerancia": 8,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Tabla 3: nasofaringe, hipofaringe y otros sitios de la faringe (C11-C14)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 425,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -493,7 +500,8 @@
     "tolerancia": 0.05,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Resultados: tasa cruda del período en hombres",
     "sexo": "Hombre",
-    "estado": "sin datos"
+    "obtenido": 1.70985733165709,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -506,7 +514,8 @@
     "tolerancia": 0.05,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Resultados: tasa cruda del período en mujeres",
     "sexo": "Mujer",
-    "estado": "sin datos"
+    "obtenido": 0.711223328724107,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -519,7 +528,8 @@
     "tolerancia": 0.05,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2002 (leída del gráfico)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1.22994951280298,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -532,7 +542,8 @@
     "tolerancia": 0.05,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2006, mínimo del período",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1.12552751455998,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -545,7 +556,8 @@
     "tolerancia": 0.05,
     "referencia": "Ramírez 2015 (DEIS 2002-2010, C00-C14), Figura 1: tasa cruda 2007, máximo del período",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1.25923746028029,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -558,7 +570,8 @@
     "tolerancia": 0.08,
     "referencia": "Ortega Ceavichay 2023, Discusión: tasa cruda 2014 (INE, población de los anuarios)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1.2368154767443,
+    "estado": "coincide"
   },
   {
     "modulo": "cancer_oral",
@@ -571,6 +584,7 @@
     "tolerancia": 0.08,
     "referencia": "Ortega Ceavichay 2023, Discusión: tasa cruda 2021 (INE, población de los anuarios)",
     "sexo": "",
-    "estado": "sin datos"
+    "obtenido": 1.68205048356919,
+    "estado": "difiere"
   }
 ]

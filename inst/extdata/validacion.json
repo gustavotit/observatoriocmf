@@ -1,11 +1,9 @@
 {
-  "fecha": "2026-12-01 17:15:42 UTC",
+  "fecha": "2026-12-01 19:30:19 UTC",
   "errores": [],
   "advertencias": [
     "egresos_deis 2023: 8.75% sin región resuelta",
     "egresos_deis 2025: 7.97% sin región resuelta",
-    "defunciones_deis DEFUNCIONES_FUENTE_DEIS_2024_2026_CIFRAS_OFICIALES.csv: columnas no encontradas: sexo, comuna, region",
-    "defunciones_deis DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv: columnas no encontradas: sexo, comuna, region",
     "Años sin población INE (sin tasas): 2001"
   ],
   "fuentes": {
@@ -1428,7 +1426,7 @@
     },
     "33": {
       "fuente": "defunciones_deis",
-      "version": "DEFUNCIONES_FUENTE_DEIS_2024_2026_CIFRAS_OFICIALES.csv",
+      "version": "DEFUNCIONES_FUENTE_DEIS_2024_2026_PRELIMINAR.csv",
       "n_leidos": 366194,
       "casos_por_modulo": {
         "cancer_oral": 1036
@@ -1438,12 +1436,8 @@
         2025,
         2026
       ],
-      "campos_faltantes": [
-        "sexo",
-        "comuna",
-        "region"
-      ],
-      "preliminar": false,
+      "campos_faltantes": [],
+      "preliminar": true,
       "cobertura": {
         "2024": "2024-12-31",
         "2025": "2025-12-31",
@@ -1453,7 +1447,10 @@
         2024,
         2025
       ],
-      "anios_preliminares": [],
+      "anios_preliminares": [
+        2024,
+        2025
+      ],
       "anios_excluidos": {
         "2026": "año incompleto (última defunción registrada el 21-11-2026)"
       }
@@ -1463,7 +1460,7 @@
       "version": "DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv",
       "n_leidos": 3182446,
       "casos_por_modulo": {
-        "cancer_oral": 6776
+        "cancer_oral": 6037
       },
       "anios": [
         2001,
@@ -1490,11 +1487,7 @@
         2022,
         2023
       ],
-      "campos_faltantes": [
-        "sexo",
-        "comuna",
-        "region"
-      ],
+      "campos_faltantes": [],
       "preliminar": false,
       "cobertura": {
         "1990": "1990-12-31",
