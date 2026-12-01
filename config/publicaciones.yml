@@ -295,3 +295,18 @@ articulos:
     periodo: "2004-2011"
     casos: 343
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Raposo A, Nuñez C, Quezada G, Quezada L, Carraso A"
+    anio: 2021
+    titulo: "Estudio Descriptivo de las Cirugías y Hospitalizaciones en Cirugía Maxilofacial Durante la Pandemia en Chile. Experiencia del Hospital Barros Luco Trudeau"
+    revista: "Int. J. Odontostomat."
+    referencia: "15(1):71-76"
+    doi: "10.4067/s0718-381x2021000100071"
+    estado: "publicado"
+    institucion: "Hospital Barros Luco Trudeau"
+    region: "Metropolitana"
+    periodo: "2020"
+    casos: 41
+    diseno: "retrospectivo; auditoria de fichas"
