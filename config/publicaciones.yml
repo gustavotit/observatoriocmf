@@ -444,3 +444,16 @@ articulos:
     periodo: "2002-2012"
     casos: 1611
     diseno: "Instituto Nacional de Estadisticas"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Riera S P, Martínez R B"
+    anio: 2005
+    titulo: "Morbilidad y mortalidad por cáncer oral y faríngeo en Chile"
+    revista: "Rev. méd. Chile"
+    referencia: "133(5)"
+    doi: "10.4067/s0034-98872005000500007"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "1955-2002"
+    diseno: "Instituto Nacional de Estadisticas"
