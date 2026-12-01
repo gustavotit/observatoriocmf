@@ -250,3 +250,18 @@ articulos:
     periodo: "2010-2014"
     casos: 230
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "de-la-Fuente-Escalona M, Moris-Vidal H, Bravo-Ahumada R, Mardones-Muñoz M"
+    anio: 2023
+    titulo: "Actualización de la Epidemiología de Tratamientos Quirúrgicos Maxilofaciales en Hospital Público de Santiago de Chile: Estudio Comparativo - Retrospectivo de 4 Años"
+    revista: "Int. J. Odontostomat."
+    referencia: "17(3):268-273"
+    doi: "10.4067/s0718-381x2023000300268"
+    estado: "publicado"
+    institucion: "Hospital San José de Santiago"
+    region: "Metropolitana"
+    periodo: "2018-2021"
+    casos: 607
+    diseno: "retrospectivo; auditoria de fichas"
