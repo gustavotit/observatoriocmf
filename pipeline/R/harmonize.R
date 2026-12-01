@@ -316,8 +316,17 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
     out[, actividad := data.table::fifelse(hospitalizacion, "Hospitalización", data.table::fifelse(es_cma, "CMA", NA_character_))]
     pab_num <- as_num(g("uso_pabellon")); pab_txt <- normalize_value(g("uso_pabellon"))
     pab <- (!is.na(pab_num) & pab_num > 0) | pab_txt %in% c("SI", "S", "YES", "TRUE")
-    # USOSPABELLON vino vacío en 2020 y 2025: se usa la fecha de intervención como respaldo.
-    if (!any(pab) && has("fecha_intervencion")) pab <- !is.na(g("fecha_intervencion")) & nzchar(g("fecha_intervencion"))
+    # USOSPABELLON vino vacío en 2025 y lleno solo en algunos hospitales en 2020. Si menos de la mitad de las filas
+    # lo informa, cada fila sin dato usa la fecha de intervención como respaldo (las que lo informan lo conservan).
+    # Los años con el campo completo no cambian.
+    pab_informado <- !is.na(pab_num) | (!is.na(pab_txt) & nzchar(pab_txt))
+    if (mean(pab_informado) < 0.5 && has("fecha_intervencion")) {
+      fint <- g("fecha_intervencion")
+      con_fecha <- !is.na(fint) & nzchar(trimws(fint))
+      pab <- data.table::fifelse(pab_informado, pab, con_fecha)
+      log_msg("  GRD: USOSPABELLON informado en ", round(100 * mean(pab_informado), 1),
+              "% de las filas; el resto usa FECHAINTERV1 (", round(100 * mean(pab), 1), "% con pabellón)")
+    }
     out[, pabellon := pab]
     out[, cod_hospital := suppressWarnings(as.integer(g("cod_hospital")))]
     out[, grd_peso := as_num(g("grd_peso"))]

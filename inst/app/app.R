@@ -524,10 +524,14 @@ perdida_ui <- function() {
   if (is.null(validacion) || !length(validacion$fuentes)) return(NULL)
   q <- validacion$fuentes
   num <- function(x) if (is.null(x)) NA_real_ else as.numeric(x)
+  # Un registro por archivo leído. Los egresos traen un año por archivo; las defunciones, varios años por archivo
+  # (oficial y preliminar), así que se cuentan los años distintos usados, no los archivos.
   d <- data.table::rbindlist(lapply(q, function(x) list(fuente = x$fuente %||% NA_character_, n = num(x$n_leidos),
                                                        reg = num(x$pct_sin_region), edad = num(x$pct_sin_edad),
                                                        sexo = num(x$pct_sin_sexo))), fill = TRUE)
-  d <- d[!is.na(fuente), .(anios = .N, rango_reg = paste0(fmt_num(min(reg, na.rm = TRUE), 1), "-", fmt_num(max(reg, na.rm = TRUE), 1)),
+  anios_de <- function(f) unique(unlist(lapply(Filter(function(x) identical(x$fuente, f), q),
+                                               function(x) x$anios_usados %||% x$anios)))
+  d <- d[!is.na(fuente), .(anios = length(anios_de(fuente[1])), rango_reg = paste0(fmt_num(min(reg, na.rm = TRUE), 1), "-", fmt_num(max(reg, na.rm = TRUE), 1)),
                            rango_edad = paste0(fmt_num(min(edad, na.rm = TRUE), 1), "-", fmt_num(max(edad, na.rm = TRUE), 1)),
                            rango_sexo = paste0(fmt_num(min(sexo, na.rm = TRUE), 1), "-", fmt_num(max(sexo, na.rm = TRUE), 1))), by = fuente]
   tags$table(class = "tabla-simple",

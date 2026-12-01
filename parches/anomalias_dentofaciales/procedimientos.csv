@@ -1,0 +1,10 @@
+codigo,descripcion,grupo,incluir,nota
+76.61,Osteoplastía cerrada [osteotomía] de rama mandibular,Osteotomía mandibular,TRUE,
+76.62,Osteoplastía abierta [osteotomía] de rama mandibular,Osteotomía mandibular,TRUE,Incluye la osteotomía sagital de rama
+76.63,Osteoplastía [osteotomía] del cuerpo mandibular,Osteotomía mandibular,TRUE,
+76.64,Otra cirugía ortognática de la mandíbula,Osteotomía mandibular,TRUE,"Osteotomía segmentaria o subapical; también se usa para la ostectomía de terceros molares, por eso exige diagnóstico K07"
+76.65,Osteoplastía segmentaria [osteotomía] del maxilar,Osteotomía maxilar,TRUE,"También se usa en dientes incluidos, por eso exige diagnóstico K07"
+76.66,Osteoplastía total [osteotomía] del maxilar,Osteotomía maxilar,TRUE,Le Fort I
+76.67,Genioplastía de reducción,Genioplastía,TRUE,
+76.68,Genioplastía de aumento,Genioplastía,TRUE,
+76.69,Otra reparación de hueso facial,Otra osteoplastía facial,TRUE,"Osteoplastía de hueso facial sin otra especificación; en el GRD acompaña a otras osteotomías en 151 egresos K07"

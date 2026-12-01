@@ -59,13 +59,6 @@ K09.8,"Otros quistes de la región bucal, no clasificados en otra parte",patolog
 K10.0,Trastornos del desarrollo de los maxilares,patologia_maxilar,Otras enfermedades de los maxilares,TRUE,FALSE,,"Sensibilidad: torus, quiste de Stafne"
 K10.9,"Enfermedad de los maxilares, no especificada",patologia_maxilar,Otras enfermedades de los maxilares,TRUE,FALSE,,Sensibilidad
 K10.8,Otras enfermedades especificadas de los maxilares,patologia_maxilar,Otras enfermedades de los maxilares,FALSE,FALSE,,"Excluido: GRD 2022-2023 lo usa sobre todo con artroplastía de ATM (76.5, 56%) y osteoplastías (76.6x): hiperplasia condílea; evaluar para ATM o anomalías dentofaciales"
-K07.0,Anomalías evidentes del tamaño de los maxilares,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.1,Anomalías de la relación maxilobasilar,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.2,Anomalías de la relación entre los arcos dentarios,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.4,Maloclusión de tipo no especificado,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.5,Anomalías dentofaciales funcionales,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.8,Otras anomalías dentofaciales,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
-K07.9,"Anomalía dentofacial, no especificada",anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.6,Trastornos de la articulación temporomaxilar,atm,Trastornos de la ATM,TRUE,FALSE,,"En la CIE-10 OMS incluye anquilosis, desarreglo interno, síndrome de dolor-disfunción y luxación recurrente o habitual"
 S03.0,Luxación del maxilar,atm,Luxación aguda de la ATM,TRUE,FALSE,,"También en trauma GRD (otras lesiones faciales, cualquier posición): no sumar ambos módulos"
 K10.8,Otras enfermedades especificadas de los maxilares,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con 76.5 o 76.93-76.96: hiperplasia condílea. Sin procedimiento queda fuera (displasia fibrosa, exostosis, querubismo)"
@@ -100,3 +93,14 @@ C13,Tumor maligno de la hipofaringe,cancer_oral,"Nasofaringe, hipofaringe y fari
 C14,"Tumor maligno de otros sitios y de los mal definidos del labio, de la cavidad bucal y de la faringe",cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: C00-C14
 C41.0,Tumor maligno de los huesos del cráneo y de la cara,cancer_oral,Huesos de cráneo y cara,TRUE,FALSE,,"Sensibilidad: sobre todo sarcomas, incluye base de cráneo"
 C41.1,Tumor maligno del hueso del maxilar inferior,cancer_oral,Mandíbula,TRUE,FALSE,,Sensibilidad: sobre todo sarcomas
+K07.0,Anomalías evidentes del tamaño de los maxilares,anomalias_dentofaciales,Anomalías del tamaño de los maxilares,TRUE,FALSE,,"Hiperplasia, hipoplasia, macro y micrognatia maxilar o mandibular. GRD: con osteotomía; sin ella pasa a sensibilidad"
+K07.1,Anomalías de la relación maxilobasilar,anomalias_dentofaciales,Anomalías de la relación maxilobasilar,TRUE,FALSE,,"Asimetría, prognatismo y retrognatismo. GRD: con osteotomía; sin ella pasa a sensibilidad"
+K07.2,Anomalías de la relación entre los arcos dentarios,anomalias_dentofaciales,Anomalías de la relación entre los arcos,TRUE,FALSE,,"Mordida abierta, mordida cruzada, distoclusión y mesioclusión. GRD: con osteotomía; sin ella pasa a sensibilidad"
+K07.4,Maloclusión de tipo no especificado,anomalias_dentofaciales,Otras anomalías dentofaciales y no especificadas,TRUE,FALSE,,GRD: con osteotomía; sin ella pasa a sensibilidad
+K07.5,Anomalías dentofaciales funcionales,anomalias_dentofaciales,Otras anomalías dentofaciales y no especificadas,TRUE,FALSE,,"Cierre mandibular anormal, deglución atípica, respiración bucal. GRD: con osteotomía; sin ella pasa a sensibilidad"
+K07.8,Otras anomalías dentofaciales,anomalias_dentofaciales,Otras anomalías dentofaciales y no especificadas,TRUE,FALSE,,GRD: con osteotomía; sin ella pasa a sensibilidad
+K07.9,"Anomalía dentofacial, no especificada",anomalias_dentofaciales,Otras anomalías dentofaciales y no especificadas,TRUE,FALSE,,Código más frecuente en el DEIS. GRD: con osteotomía; sin ella pasa a sensibilidad
+Q35,Fisura del paladar,anomalias_dentofaciales,Osteotomía ortognática en fisura,TRUE,TRUE,,"Solo GRD, con osteotomía ortognática: secuela maxilar de la fisura. También en fisuras (0-4 años): no sumar ambos módulos"
+Q36,Labio leporino,anomalias_dentofaciales,Osteotomía ortognática en fisura,TRUE,TRUE,,Solo GRD con osteotomía ortognática
+Q37,Fisura del paladar con labio leporino,anomalias_dentofaciales,Osteotomía ortognática en fisura,TRUE,TRUE,,Solo GRD con osteotomía ortognática
+G47.3,Apnea del sueño,anomalias_dentofaciales,Osteotomía ortognática en apnea del sueño,TRUE,TRUE,,"Solo GRD, con osteotomía ortognática: avance maxilomandibular"

@@ -22,14 +22,6 @@ codigo,descripcion,modulo,grupo,incluir,nota
 27.0,Drenaje de cara y suelo de la boca,infecciones,,TRUE,
 24.0,Incisión de encía o hueso alveolar,infecciones,,TRUE,
 28.0,Incisión y drenaje de estructura amigdalina y periamigdalina,infecciones,,TRUE,
-76.61,Osteoplastia cerrada [osteotomía] de rama mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.62,Osteoplastia abierta [osteotomía] de rama mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.63,Osteoplastia [osteotomía] del cuerpo mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.64,Otra cirugía ortognática de la mandíbula,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.65,Osteoplastia segmentaria [osteotomía] del maxilar,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.66,Osteoplastia total [osteotomía] del maxilar,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.67,Genioplastia de reducción,anomalias_dentofaciales,,TRUE,Semilla: revisar
-76.68,Genioplastia de aumento,anomalias_dentofaciales,,TRUE,Semilla: revisar
 27.54,Reparación de labio fisurado,fisuras,,TRUE,
 27.62,Corrección de paladar fisurado,fisuras,,TRUE,
 27.63,Revisión de reparación de paladar fisurado,fisuras,,TRUE,
@@ -84,3 +76,12 @@ codigo,descripcion,modulo,grupo,incluir,nota
 76.43,Otra reconstrucción de la mandíbula,cancer_oral,Reconstrucción,TRUE,
 76.46,Otra reconstrucción de otro hueso facial,cancer_oral,Reconstrucción,TRUE,
 29.4,Operación plástica de la faringe,cancer_oral,Reconstrucción,TRUE,
+76.61,Osteoplastía cerrada [osteotomía] de rama mandibular,anomalias_dentofaciales,Osteotomía mandibular,TRUE,
+76.62,Osteoplastía abierta [osteotomía] de rama mandibular,anomalias_dentofaciales,Osteotomía mandibular,TRUE,Incluye la osteotomía sagital de rama
+76.63,Osteoplastía [osteotomía] del cuerpo mandibular,anomalias_dentofaciales,Osteotomía mandibular,TRUE,
+76.64,Otra cirugía ortognática de la mandíbula,anomalias_dentofaciales,Osteotomía mandibular,TRUE,"Osteotomía segmentaria o subapical; también se usa para la ostectomía de terceros molares, por eso exige diagnóstico K07"
+76.65,Osteoplastía segmentaria [osteotomía] del maxilar,anomalias_dentofaciales,Osteotomía maxilar,TRUE,"También se usa en dientes incluidos, por eso exige diagnóstico K07"
+76.66,Osteoplastía total [osteotomía] del maxilar,anomalias_dentofaciales,Osteotomía maxilar,TRUE,Le Fort I
+76.67,Genioplastía de reducción,anomalias_dentofaciales,Genioplastía,TRUE,
+76.68,Genioplastía de aumento,anomalias_dentofaciales,Genioplastía,TRUE,
+76.69,Otra reparación de hueso facial,anomalias_dentofaciales,Otra osteoplastía facial,TRUE,Osteoplastía de hueso facial sin otra especificación; en el GRD acompaña a otras osteotomías en 151 egresos K07

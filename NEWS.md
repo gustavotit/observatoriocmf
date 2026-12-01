@@ -4,6 +4,20 @@
 
 # observatoriocmf (desarrollo)
 
+## Anomalías dentofaciales y cirugía ortognática
+
+- Módulo **anomalías dentofaciales y cirugía ortognática** (`parches/anomalias_dentofaciales/`, en construcción): cuatro
+  subgrupos por diagnóstico K07. DEIS: hospitalización con K07 principal (sin procedimientos), público y privado. GRD:
+  hospitalización + CMA con osteotomía ortognática (76.61-76.69); los K07 sin ella quedan como sensibilidad. Fisura y apnea
+  del sueño con osteotomía, solo GRD. Indicador de osteotomía y valor GRD.
+- Nuevo ajuste de módulo `subgrupo_sin_proc` (por fuente): los casos sin procedimiento del módulo pasan a un subgrupo propio,
+  fuera de la definición principal.
+- Corrección: **pabellón GRD 2020** salía 0% en todos los módulos. `USOSPABELLON` viene informado solo en algunos
+  hospitales ese año y el respaldo con `FECHAINTERV1` solo se activaba si el año venía vacío entero. Ahora se aplica fila
+  por fila cuando menos de la mitad lo informa. Requiere reclasificar el GRD 2020 (parche de cada módulo o actualización anual).
+- Corrección: la tabla de pérdida de datos (*Métodos*) contaba los archivos de defunciones (2) como años. Ahora cuenta
+  los años distintos usados (25). En el panel, la tabla de fuentes separa archivos y años publicados.
+
 ## Cáncer oral y orofaríngeo y mortalidad DEIS
 
 - Nueva fuente **defunciones DEIS** (`defunciones_deis`, causa básica DIAG1): mapa de columnas del archivo

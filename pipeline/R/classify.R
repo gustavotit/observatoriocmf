@@ -161,6 +161,14 @@ classify_module <- function(h, mod, fuente, dicts, cfg) {
   if (is.null(h$proc)) n_proc <- rep(NA_integer_, n)
   sg <- d$subgrupo[best_row[idx]]
   sg[secundario[idx]] <- paste0(sg[secundario[idx]], SUFIJO_SECUNDARIO)
+  # subgrupo_sin_proc (por fuente; solo si la fuente trae procedimientos): los casos de códigos que no exigen
+  # procedimiento y no tienen ninguno del módulo pasan a ese subgrupo, que queda fuera de los principales.
+  # Anomalías dentofaciales GRD: K07 sin osteotomía ortognática.
+  sin_proc <- mod_get(mod, "subgrupo_sin_proc", fuente)
+  if (is.character(sin_proc) && nzchar(sin_proc[1]) && !is.null(h$proc) && length(idx)) {
+    rel <- !d$requiere_proc[best_row[idx]] & !tiene_proc[idx] & !secundario[idx]
+    sg[rel] <- sin_proc[1]
+  }
   casos <- data.table::data.table(idx = idx, subgrupo = sg,
                                   codigo_dict = d$codigo[best_row[idx]], n_proc = n_proc[idx])
 

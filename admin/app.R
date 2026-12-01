@@ -250,9 +250,16 @@ server <- function(input, output, session) {
 
   output$tabla_fuentes <- renderTable({
     s <- sources()$fuentes
+    # Años publicados según el manifiesto: las defunciones traen varios años por archivo, así que el número de
+    # archivos no equivale al de años.
+    rango <- manifest()$anios %||% list()
     data.frame(
       Fuente = vapply(s, `[[`, "", "nombre"),
-      Versiones = vapply(s, function(x) length(x$versiones %||% list()), 0L),
+      Archivos = vapply(s, function(x) length(x$versiones %||% list()), 0L),
+      `Años publicados` = vapply(names(s), function(id) {
+        r <- unlist(rango[[id]])
+        if (length(r) == 2) paste0(r[1], "-", r[2], " (", r[2] - r[1] + 1L, ")") else ""
+      }, ""),
       `Última versión` = vapply(s, function(x) {
         v <- x$versiones %||% list()
         if (length(v)) as.character(v[[length(v)]]$version) else ""

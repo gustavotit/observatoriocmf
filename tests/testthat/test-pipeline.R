@@ -223,3 +223,40 @@ test_that("actividad GRD desde TIPO_ACTIVIDAD", {
   cma <- !hosp & contains_any(act, unlist(rc$actividad_cma))
   expect_equal(hosp, c(TRUE, FALSE, FALSE, FALSE)); expect_equal(cma, c(FALSE, TRUE, FALSE, FALSE))
 })
+
+test_that("anomalías dentofaciales: GRD exige osteotomía, DEIS sin procedimientos; fisura y apnea solo GRD", {
+  mod <- Filter(function(m) m$id == "anomalias_dentofaciales", cfg$modules)[[1]]
+  dx1 <- c("K071", "K071", "K079", "Q370", "G473", "K010", "K073", "K076", "K072")
+  proc <- list(c("7666", NA, "7662", "7666", "7664", "7665", "7662", "7662", "7668"), c("7662", NA, NA, NA, NA, NA, NA, NA, NA))
+  h <- list(ev = data.table(hospitalizacion = TRUE, actividad = c(rep("Hospitalización", 8), "CMA"),
+                            edad_min = 20, edad_max = 20, diag1 = dx1), dx = list(dx1), proc = proc)
+  cl <- classify_module(h, mod, "grd", dicts, cfg)
+  # 6: dientes incluidos con 76.65 (patología maxilar) no cuenta; 7: K07.3 y 8: K07.6 (ATM) fuera; 9: CMA cuenta.
+  expect_equal(cl$casos$idx, c(1L, 2L, 3L, 4L, 5L, 9L))
+  expect_equal(cl$casos$subgrupo, c("Anomalías de la relación maxilobasilar", "Anomalía dentofacial sin osteotomía",
+                                    "Otras anomalías dentofaciales y no especificadas", "Osteotomía ortognática en fisura",
+                                    "Osteotomía ortognática en apnea del sueño", "Anomalías de la relación entre los arcos"))
+  # DEIS: los K07 cuentan sin procedimiento y en su subgrupo por diagnóstico; fisura y apnea no.
+  hd <- list(ev = h$ev[1:5][, actividad := "Hospitalización"], dx = list(dx1[1:5]), proc = NULL)
+  cd <- classify_module(hd, mod, "egresos_deis", dicts, cfg)
+  expect_equal(cd$casos$idx, 1:3)
+  expect_equal(cd$casos$subgrupo, c("Anomalías de la relación maxilobasilar", "Anomalías de la relación maxilobasilar",
+                                    "Otras anomalías dentofaciales y no especificadas"))
+})
+
+test_that("pabellón GRD: si USOSPABELLON viene incompleto, las filas sin dato usan FECHAINTERV1", {
+  grd_raw <- function(uso) data.table(
+    COD_HOSPITAL = "112100", TIPO_ACTIVIDAD = "HOSPITALIZACIÓN", SEXO = "HOMBRE", FECHA_NACIMIENTO = "01-01-1990",
+    FECHA_INGRESO = "01-03-2020", FECHAALTA = "03-03-2020", COMUNA = "13101", PREVISION = "FONASA", TIPOALTA = "DOMICILIO",
+    USOSPABELLON = uso, FECHAINTERV1 = c("01-03-2020", "", "02-03-2020", "01-03-2020"),
+    DIAGNOSTICO1 = "K071", PROCEDIMIENTO1 = "7666")
+  # 2020: informado en una de cuatro filas; las demás según la fecha de intervención.
+  h <- harmonize_events(grd_raw(c("0", "", "", "")), cfg$colmaps$grd, cfg, dicts, "grd", 2020L)
+  expect_equal(h$ev$pabellon, c(FALSE, FALSE, TRUE, TRUE))
+  # Años con el campo completo: no cambia.
+  h <- harmonize_events(grd_raw(c("1", "0", "0", "2")), cfg$colmaps$grd, cfg, dicts, "grd", 2021L)
+  expect_equal(h$ev$pabellon, c(TRUE, FALSE, FALSE, TRUE))
+  # 2025: vacío entero, todo desde la fecha.
+  h <- harmonize_events(grd_raw(""), cfg$colmaps$grd, cfg, dicts, "grd", 2025L)
+  expect_equal(h$ev$pabellon, c(TRUE, FALSE, TRUE, TRUE))
+})

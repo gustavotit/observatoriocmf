@@ -1,0 +1,6 @@
+fuente,metrica,subgrupo,anio_desde,anio_hasta,valor,tolerancia,referencia
+egresos_deis,conteo,principales,2001,2025,22759,0,"Anomalías dentofaciales DEIS: semilla v1 (K07.0-K07.2, K07.4, K07.5, K07.8, K07.9, diagnóstico principal); el parche no cambia los códigos del DEIS"
+egresos_deis,conteo,Anomalías del tamaño de los maxilares,2001,2025,3701,0,Anomalías dentofaciales DEIS: K07.0 en la semilla v1
+egresos_deis,conteo,Anomalías de la relación maxilobasilar,2001,2025,3965,0,Anomalías dentofaciales DEIS: K07.1 en la semilla v1
+egresos_deis,conteo,Anomalías de la relación entre los arcos,2001,2025,568,0,Anomalías dentofaciales DEIS: K07.2 en la semilla v1
+egresos_deis,conteo,Otras anomalías dentofaciales y no especificadas,2001,2025,14525,0,"Anomalías dentofaciales DEIS: K07.4, K07.5, K07.8 y K07.9 en la semilla v1"

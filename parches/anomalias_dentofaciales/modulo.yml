@@ -1,0 +1,49 @@
+# Anomalías dentofaciales y cirugía ortognática. Aplicar con notebooks/parche_modulo.ipynb,
+# MODULO = "anomalias_dentofaciales".
+#
+# Por qué dos definiciones:
+# - El DEIS no trae códigos de procedimiento (INTERV_Q es solo sí/no y viene vacío desde 2021), pero cubre los
+#   prestadores públicos y privados. En él, el caso es la hospitalización con anomalía dentofacial como diagnóstico
+#   principal, como aproximación a la cirugía ortognática.
+# - El GRD trae los procedimientos CIE-9-MC. En él, el caso es la anomalía dentofacial como diagnóstico principal
+#   con una osteotomía ortognática (76.61-76.69). En el GRD 2019-2025 (semilla, solo hospitalización) el 91% de
+#   las hospitalizaciones K07 la trae, lo que valida el DEIS como aproximación en la red pública; en 2023 el DEIS
+#   público (626) y el GRD (631) casi coinciden. Los K07 sin osteotomía quedan aparte, como sensibilidad.
+# - El procedimiento solo no basta: 76.64 y 76.65 aparecen en más de 2.000 episodios GRD de dientes incluidos y
+#   quistes (patología maxilar), así que la osteotomía siempre va anclada a un diagnóstico.
+# K07.3 (posición dentaria) queda fuera y K07.6 está en ATM. Los K07.0, K07.1, K07.8 y K07.9 con cirugía de ATM
+# también cuentan en el subgrupo GRD "Cirugía de ATM con otro diagnóstico" de ATM: no sumar ambos módulos.
+- id: anomalias_dentofaciales
+  color: "#80796B"          # color del módulo (pestaña y series de una sola línea)
+  tipo: eventos
+  nombre: Anomalías dentofaciales y cirugía ortognática
+  descripcion: Hospitalizaciones por anomalías dentofaciales como diagnóstico principal (DEIS 2001-2025, prestadores públicos y privados, como aproximación a la cirugía ortognática) y cirugía ortognática en la red pública (GRD 2019-2025, hospitalización y cirugía mayor ambulatoria, anomalía dentofacial con osteotomía), con valor GRD por episodio.
+  fuentes: [egresos_deis, grd]
+  posicion: {egresos_deis: dx1, grd: dx1}
+  actividades:
+    egresos_deis: [Hospitalización]
+    grd: [Hospitalización, CMA]
+  # Mismos subgrupos en ambas fuentes (por diagnóstico). En el GRD exigen la osteotomía: los K07 sin ella pasan al
+  # subgrupo de sensibilidad "Anomalía dentofacial sin osteotomía" (subgrupo_sin_proc, solo fuentes con
+  # procedimientos). Fisura y apnea del sueño con osteotomía son sensibilidad solo GRD (requiere_proc).
+  subgrupos_principales: [Anomalías del tamaño de los maxilares, Anomalías de la relación maxilobasilar,
+                          Anomalías de la relación entre los arcos, Otras anomalías dentofaciales y no especificadas]
+  subgrupo_sin_proc:
+    grd: Anomalía dentofacial sin osteotomía
+  # Egresos GRD con alguna osteotomía del diccionario de procedimientos del módulo.
+  indicador_proc: Osteotomía ortognática
+  # Los mismos grupos de patología maxilar y ATM: calzan con los tramos decenales del DEIS (tasa poblacional en
+  # ambas fuentes). La semilla usaba 0-14, que en el DEIS recibía entero el tramo "10 a 19".
+  grupos_edad:
+    - {etiqueta: "0-9", min: 0, max: 9}
+    - {etiqueta: "10-19", min: 10, max: 19}
+    - {etiqueta: "20-29", min: 20, max: 29}
+    - {etiqueta: "30-49", min: 30, max: 49}
+    - {etiqueta: "50+", min: 50, max: 150}
+  metricas:
+    egresos_deis: [cruda, egresos, ajustada_chile, conteo]
+    grd: [cruda, ajustada, egresos, conteo]
+  desagregar_mecanismo: false
+  estado: en_construccion
+  publicaciones:
+    - "[Anomalías dentofaciales y cirugía ortognática en Chile: DEIS 2001-2025 y GRD 2019-2025]"
