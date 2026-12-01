@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-01 19:30:19 UTC",
+  "fecha": "2026-12-01 21:45:17 UTC",
   "errores": [],
   "advertencias": [
     "egresos_deis 2023: 8.75% sin región resuelta",
@@ -37,21 +37,14 @@
       },
       "pct_sin_edad": 3.71,
       "pct_sin_grupo_quinquenal": 89.45,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 3.71,
       "pct_sin_sexo": 3.71,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis2": {
       "fuente": "egresos_deis",
@@ -83,21 +76,14 @@
       },
       "pct_sin_edad": 13.43,
       "pct_sin_grupo_quinquenal": 92.62,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 13.43,
       "pct_sin_sexo": 13.43,
       "pct_sin_estada": 13.43,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis3": {
       "fuente": "egresos_deis",
@@ -129,21 +115,14 @@
       },
       "pct_sin_edad": 0,
       "pct_sin_grupo_quinquenal": 89.02,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "20-29",
-        "50-59",
-        "60-69",
-        "10-19",
-        "70-79",
-        "30-39",
-        "40-49"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "20-29", "50-59", "60-69", "10-19", "70-79", "30-39", "40-49"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 0.4,
       "pct_sin_estada": 0.04,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis4": {
       "fuente": "egresos_deis",
@@ -175,21 +154,14 @@
       },
       "pct_sin_edad": 1.09,
       "pct_sin_grupo_quinquenal": 89.08,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.09,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis5": {
       "fuente": "egresos_deis",
@@ -221,21 +193,14 @@
       },
       "pct_sin_edad": 1.14,
       "pct_sin_grupo_quinquenal": 88.89,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.14,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis6": {
       "fuente": "egresos_deis",
@@ -267,21 +232,14 @@
       },
       "pct_sin_edad": 1.09,
       "pct_sin_grupo_quinquenal": 88.94,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.09,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis7": {
       "fuente": "egresos_deis",
@@ -313,21 +271,14 @@
       },
       "pct_sin_edad": 1.9,
       "pct_sin_grupo_quinquenal": 88.65,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.9,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis8": {
       "fuente": "egresos_deis",
@@ -359,21 +310,14 @@
       },
       "pct_sin_edad": 3,
       "pct_sin_grupo_quinquenal": 88.07,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 3,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis9": {
       "fuente": "egresos_deis",
@@ -405,21 +349,14 @@
       },
       "pct_sin_edad": 1.58,
       "pct_sin_grupo_quinquenal": 88.47,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.58,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis10": {
       "fuente": "egresos_deis",
@@ -451,21 +388,14 @@
       },
       "pct_sin_edad": 1.68,
       "pct_sin_grupo_quinquenal": 88.04,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.68,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis11": {
       "fuente": "egresos_deis",
@@ -497,21 +427,14 @@
       },
       "pct_sin_edad": 2.46,
       "pct_sin_grupo_quinquenal": 88.58,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.46,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis12": {
       "fuente": "egresos_deis",
@@ -529,10 +452,7 @@
         "atm": 151
       },
       "anios": 2012,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.92,
       "pct_region_por_comuna": 99.08,
@@ -552,7 +472,9 @@
       "pct_sin_sexo": 0.66,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis13": {
       "fuente": "egresos_deis",
@@ -584,21 +506,14 @@
       },
       "pct_sin_edad": 2.72,
       "pct_sin_grupo_quinquenal": 88.93,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.72,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis14": {
       "fuente": "egresos_deis",
@@ -630,21 +545,14 @@
       },
       "pct_sin_edad": 2.89,
       "pct_sin_grupo_quinquenal": 88.9,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.89,
       "pct_sin_estada": 0.02,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis15": {
       "fuente": "egresos_deis",
@@ -676,21 +584,14 @@
       },
       "pct_sin_edad": 2.38,
       "pct_sin_grupo_quinquenal": 88.76,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.39,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis16": {
       "fuente": "egresos_deis",
@@ -722,21 +623,14 @@
       },
       "pct_sin_edad": 2,
       "pct_sin_grupo_quinquenal": 88.79,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis17": {
       "fuente": "egresos_deis",
@@ -768,21 +662,14 @@
       },
       "pct_sin_edad": 2.15,
       "pct_sin_grupo_quinquenal": 88.62,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.15,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis18": {
       "fuente": "egresos_deis",
@@ -814,21 +701,14 @@
       },
       "pct_sin_edad": 2.94,
       "pct_sin_grupo_quinquenal": 88.6,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.94,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis19": {
       "fuente": "egresos_deis",
@@ -860,21 +740,14 @@
       },
       "pct_sin_edad": 2.63,
       "pct_sin_grupo_quinquenal": 88.44,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.63,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis20": {
       "fuente": "egresos_deis",
@@ -906,21 +779,14 @@
       },
       "pct_sin_edad": 2.82,
       "pct_sin_grupo_quinquenal": 89.35,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.82,
       "pct_sin_estada": 0.04,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis21": {
       "fuente": "egresos_deis",
@@ -938,10 +804,7 @@
         "atm": 425
       },
       "anios": 2021,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.71,
       "pct_region_por_comuna": 99.29,
@@ -960,7 +823,9 @@
       "pct_sin_sexo": 0,
       "pct_sin_estada": 0.04,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis22": {
       "fuente": "egresos_deis",
@@ -978,10 +843,7 @@
         "atm": 690
       },
       "anios": 2022,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.73,
       "pct_region_por_comuna": 99.27,
@@ -995,21 +857,14 @@
       },
       "pct_sin_edad": 2.48,
       "pct_sin_grupo_quinquenal": 88.96,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.48,
       "pct_sin_estada": 0.03,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis23": {
       "fuente": "egresos_deis",
@@ -1027,10 +882,7 @@
         "atm": 705
       },
       "anios": 2023,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 8.75,
       "pct_region_por_comuna": 91.25,
@@ -1044,21 +896,14 @@
       },
       "pct_sin_edad": 7.95,
       "pct_sin_grupo_quinquenal": 89.73,
-      "etiquetas_edad_sin_grupo": [
-        "1-9",
-        "10-19",
-        "20-29",
-        "30-39",
-        "40-49",
-        "50-59",
-        "60-69",
-        "70-79"
-      ],
+      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 7.95,
       "pct_sin_estada": 0.04,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis24": {
       "fuente": "egresos_deis",
@@ -1076,10 +921,7 @@
         "atm": 600
       },
       "anios": 2024,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 2.88,
       "pct_region_por_comuna": 97.12,
@@ -1098,7 +940,9 @@
       "pct_sin_sexo": 1.7,
       "pct_sin_estada": 0.04,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "egresos_deis25": {
       "fuente": "egresos_deis",
@@ -1116,10 +960,7 @@
         "atm": 779
       },
       "anios": 2025,
-      "campos_faltantes": [
-        "servicio_salud_estab",
-        "intervencion"
-      ],
+      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
       "valores_no_reconocidos": [],
       "pct_sin_region": 7.97,
       "pct_region_por_comuna": 92.03,
@@ -1133,16 +974,7 @@
       },
       "pct_sin_edad": 6.98,
       "pct_sin_grupo_quinquenal": 89.65,
-      "etiquetas_edad_sin_grupo": [
-        "70-79",
-        "60-69",
-        "50-59",
-        "10-19",
-        "20-29",
-        "1-9",
-        "40-49",
-        "30-39"
-      ],
+      "etiquetas_edad_sin_grupo": ["70-79", "60-69", "50-59", "10-19", "20-29", "1-9", "40-49", "30-39"],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 6.98,
       "pct_sin_estada": 0.04,
@@ -1152,7 +984,9 @@
           "danados": 63876
         }
       },
-      "codificacion_archivo": "UTF-8"
+      "codificacion_archivo": "UTF-8",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd1": {
       "fuente": "grd",
@@ -1162,12 +996,12 @@
       "casos_por_modulo": {
         "trauma": 5427,
         "infecciones": 2956,
+        "fisuras": 443,
         "craneosinostosis": 124,
         "patologia_maxilar": 1719,
         "cancer_oral": 667,
-        "anomalias_dentofaciales": 525,
-        "atm": 204,
-        "fisuras": 443
+        "anomalias_dentofaciales": 635,
+        "atm": 204
       },
       "anios": 2019,
       "campos_faltantes": [],
@@ -1191,7 +1025,9 @@
       "pct_sin_sexo": 0.01,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-8"
+      "codificacion_archivo": "UTF-8",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd2": {
       "fuente": "grd",
@@ -1201,12 +1037,12 @@
       "casos_por_modulo": {
         "trauma": 5635,
         "infecciones": 1941,
+        "fisuras": 384,
         "craneosinostosis": 64,
         "patologia_maxilar": 1071,
         "cancer_oral": 523,
-        "anomalias_dentofaciales": 219,
-        "atm": 110,
-        "fisuras": 384
+        "anomalias_dentofaciales": 282,
+        "atm": 110
       },
       "anios": 2020,
       "campos_faltantes": [],
@@ -1230,7 +1066,9 @@
       "pct_sin_sexo": 0.02,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-8"
+      "codificacion_archivo": "UTF-8",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd3": {
       "fuente": "grd",
@@ -1240,12 +1078,12 @@
       "casos_por_modulo": {
         "trauma": 5360,
         "infecciones": 1666,
+        "fisuras": 341,
         "craneosinostosis": 97,
         "patologia_maxilar": 1243,
         "cancer_oral": 565,
-        "anomalias_dentofaciales": 256,
-        "atm": 174,
-        "fisuras": 341
+        "anomalias_dentofaciales": 420,
+        "atm": 174
       },
       "anios": 2021,
       "campos_faltantes": [],
@@ -1269,7 +1107,9 @@
       "pct_sin_sexo": 0.01,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-8"
+      "codificacion_archivo": "UTF-8",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd4": {
       "fuente": "grd",
@@ -1279,12 +1119,12 @@
       "casos_por_modulo": {
         "trauma": 5741,
         "infecciones": 2030,
+        "fisuras": 409,
         "craneosinostosis": 66,
         "patologia_maxilar": 1456,
         "cancer_oral": 711,
-        "anomalias_dentofaciales": 471,
-        "atm": 193,
-        "fisuras": 409
+        "anomalias_dentofaciales": 718,
+        "atm": 193
       },
       "anios": 2022,
       "campos_faltantes": [],
@@ -1308,7 +1148,9 @@
       "pct_sin_sexo": 0.01,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-16LE"
+      "codificacion_archivo": "UTF-16LE",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd5": {
       "fuente": "grd",
@@ -1318,12 +1160,12 @@
       "casos_por_modulo": {
         "trauma": 6266,
         "infecciones": 2733,
+        "fisuras": 422,
         "craneosinostosis": 84,
         "patologia_maxilar": 1829,
         "cancer_oral": 704,
-        "anomalias_dentofaciales": 631,
-        "atm": 205,
-        "fisuras": 422
+        "anomalias_dentofaciales": 959,
+        "atm": 205
       },
       "anios": 2023,
       "campos_faltantes": [],
@@ -1347,7 +1189,9 @@
       "pct_sin_sexo": 0,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-16LE"
+      "codificacion_archivo": "UTF-16LE",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd6": {
       "fuente": "grd",
@@ -1357,12 +1201,12 @@
       "casos_por_modulo": {
         "trauma": 6560,
         "infecciones": 3807,
+        "fisuras": 352,
         "craneosinostosis": 102,
         "patologia_maxilar": 2264,
         "cancer_oral": 876,
-        "anomalias_dentofaciales": 628,
-        "atm": 239,
-        "fisuras": 352
+        "anomalias_dentofaciales": 984,
+        "atm": 239
       },
       "anios": 2024,
       "campos_faltantes": [],
@@ -1386,7 +1230,9 @@
       "pct_sin_sexo": 0.01,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "Latin-1"
+      "codificacion_archivo": "Latin-1",
+      "preliminar": null,
+      "cobertura": null
     },
     "grd7": {
       "fuente": "grd",
@@ -1396,12 +1242,12 @@
       "casos_por_modulo": {
         "trauma": 6695,
         "infecciones": 3924,
+        "fisuras": 317,
         "craneosinostosis": 73,
         "patologia_maxilar": 2307,
         "cancer_oral": 883,
-        "anomalias_dentofaciales": 708,
-        "atm": 295,
-        "fisuras": 317
+        "anomalias_dentofaciales": 1060,
+        "atm": 295
       },
       "anios": 2025,
       "campos_faltantes": [],
@@ -1422,21 +1268,39 @@
       "pct_sin_sexo": 0.01,
       "pct_sin_estada": 0.01,
       "textos_codificacion": [],
-      "codificacion_archivo": "UTF-8"
+      "codificacion_archivo": "UTF-8",
+      "preliminar": null,
+      "cobertura": null
     },
-    "33": {
+    "defunciones_deis1": {
       "fuente": "defunciones_deis",
       "version": "DEFUNCIONES_FUENTE_DEIS_2024_2026_PRELIMINAR.csv",
       "n_leidos": 366194,
+      "n_hospitalizacion": 366194,
       "casos_por_modulo": {
         "cancer_oral": 1036
       },
-      "anios": [
-        2024,
-        2025,
-        2026
-      ],
+      "anios": [2024, 2025, 2026],
       "campos_faltantes": [],
+      "valores_no_reconocidos": [],
+      "pct_sin_region": 0.03,
+      "pct_region_por_comuna": 99.97,
+      "region_fuente": {
+        "comuna": 366093,
+        "sin resolver": 101
+      },
+      "comuna_fuente": {
+        "código": 366093,
+        "sin dato": 101
+      },
+      "pct_sin_edad": 0,
+      "pct_sin_grupo_quinquenal": 0,
+      "etiquetas_edad_sin_grupo": [],
+      "pct_fallecido_na": 0,
+      "pct_sin_sexo": 0,
+      "pct_sin_estada": 100,
+      "textos_codificacion": [],
+      "codificacion_archivo": "Latin-1",
       "preliminar": true,
       "cobertura": {
         "2024": "2024-12-31",
@@ -1455,52 +1319,37 @@
         "2026": "año incompleto (última defunción registrada el 21-11-2026)"
       }
     },
-    "34": {
+    "defunciones_deis2": {
       "fuente": "defunciones_deis",
       "version": "DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv",
       "n_leidos": 3182446,
+      "n_hospitalizacion": 2326173,
       "casos_por_modulo": {
         "cancer_oral": 6037
       },
-      "anios": [
-        2001,
-        2002,
-        2003,
-        2004,
-        2005,
-        2006,
-        2007,
-        2008,
-        2009,
-        2010,
-        2011,
-        2012,
-        2013,
-        2014,
-        2015,
-        2016,
-        2017,
-        2018,
-        2019,
-        2020,
-        2021,
-        2022,
-        2023
-      ],
+      "anios": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
       "campos_faltantes": [],
+      "valores_no_reconocidos": [],
+      "pct_sin_region": 0,
+      "pct_region_por_comuna": 100,
+      "region_fuente": {
+        "comuna": 2326112,
+        "sin resolver": 61
+      },
+      "comuna_fuente": {
+        "código": 2326112,
+        "sin dato": 61
+      },
+      "pct_sin_edad": 0,
+      "pct_sin_grupo_quinquenal": 0,
+      "etiquetas_edad_sin_grupo": [],
+      "pct_fallecido_na": 0,
+      "pct_sin_sexo": 0.01,
+      "pct_sin_estada": 100,
+      "textos_codificacion": [],
+      "codificacion_archivo": "Latin-1",
       "preliminar": false,
       "cobertura": {
-        "1990": "1990-12-31",
-        "1991": "1991-12-31",
-        "1992": "1992-12-31",
-        "1993": "1993-12-31",
-        "1994": "1994-12-31",
-        "1995": "1995-12-31",
-        "1996": "1996-12-31",
-        "1997": "1997-12-31",
-        "1998": "1998-12-31",
-        "1999": "1999-12-31",
-        "2000": "2000-12-31",
         "2001": "2001-12-31",
         "2002": "2002-12-31",
         "2003": "2003-12-31",
