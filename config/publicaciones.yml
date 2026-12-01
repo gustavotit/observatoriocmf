@@ -179,3 +179,17 @@ articulos:
     periodo: "2014-2020"
     casos: 147
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "nacional"
+    modulo: "trauma"
+    autores: "Cuéllar Gutiérrez JI, Prats Peña MC, Sanhueza Olea V, Reyes Court DA"
+    anio: 2019
+    titulo: "Epidemiología del Trauma Maxilofacial, tratado quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 3 años de revisión."
+    revista: "Rev. Cirugia"
+    referencia: "71(6)"
+    doi: "10.35687/s2452-45492019006393"
+    estado: "publicado"
+    region: "Metropolitana"
+    periodo: "2014-2017"
+    casos: 127
+    diseno: "retrospectivo; auditoria de fichas"
