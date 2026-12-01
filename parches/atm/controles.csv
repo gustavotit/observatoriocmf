@@ -1,0 +1,4 @@
+fuente,metrica,subgrupo,anio_desde,anio_hasta,valor,tolerancia,referencia
+egresos_deis,conteo,principales,2001,2025,6691,0,"ATM DEIS: semilla v1 (K07.6 + S03.0, diagnóstico principal); el parche no cambia el DEIS"
+egresos_deis,conteo,Trastornos de la ATM,2001,2025,5936,0,ATM DEIS: K07.6 en la semilla v1
+egresos_deis,conteo,Luxación aguda de la ATM,2001,2025,755,0,ATM DEIS: S03.0 en la semilla v1

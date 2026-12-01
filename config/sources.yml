@@ -23,6 +23,13 @@ fuentes:
     mapa_columnas: grd
     versiones: []
 
+  defunciones_deis:
+    nombre: Defunciones por causa, datos abiertos (DEIS-MINSAL), causa básica
+    rol: defunciones
+    formato_esperado: "DEFUNCIONES_FUENTE_DEIS_1990_{año}_CIFRAS_OFICIALES.csv, separador ';' (un archivo con todos los años)"
+    mapa_columnas: defunciones_deis
+    versiones: []
+
   poblacion_ine:
     nombre: Estimaciones y proyecciones de población 2002-2035 por comuna y área (INE, base Censo 2017)
     rol: poblacion

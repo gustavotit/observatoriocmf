@@ -7,7 +7,8 @@
 #   Rscript pipeline/parche_modulo.R config_local.json patologia_maxilar
 #
 # Qué hace:
-#   1. Registra en memoria los archivos DEIS y GRD de config_local.json (no reescribe config/sources.yml).
+#   1. Registra en memoria los archivos DEIS, GRD y de defunciones DEIS de config_local.json (no reescribe
+#      config/sources.yml). Defunciones: "defunciones": "C:/datos/DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv".
 #   2. Por cada año lee solo las columnas necesarias y, ANTES de armonizar, se queda con los egresos cuyo
 #      diagnóstico principal (o cualquier posición, si el módulo la usa) calza con un código del módulo. Esa es
 #      la parte lenta de la fase 1, y aquí se hace sobre unos pocos miles de filas por año.
@@ -47,12 +48,20 @@ por_anio <- function(dir, patron, rango) {
   out
 }
 
+# Defunciones DEIS: un archivo con todos los años (o varios); "defunciones" en config_local.json es una ruta o una lista.
+archivos_defunciones <- function(x) {
+  out <- list()
+  for (f in unlist(x)) if (!is.null(f) && file.exists(f)) out[[length(out) + 1]] <- list(version = basename(f), archivo = P(f))
+  out
+}
+
 log_msg("Parche del módulo ", MID)
 cfg <- load_config(root)
 cfg$sources$egresos_deis$versiones <- por_anio(loc$deis_dir, loc$deis_patron %||% "EGRE_DATOS_ABIERTOS_{anio}.csv",
                                                loc$anios_deis %||% list(2001, NULL))
 cfg$sources$grd$versiones <- por_anio(loc$grd_dir, loc$grd_patron %||% "GRD_PUBLICO_{anio}.txt",
                                       loc$anios_grd %||% list(2019, NULL))
+cfg$sources$defunciones_deis$versiones <- archivos_defunciones(loc$defunciones)
 dicts <- load_dictionaries(cfg)
 dicts$dx <- apply_official_catalog(dicts$dx, cfg, "catalogo_dx")
 dicts$proc <- apply_official_catalog(dicts$proc, cfg, "catalogo_proc")
@@ -76,21 +85,41 @@ cols_dx <- function(raw, map, fuente, posicion) {
     names(raw)[hit[!is.na(hit)][1]]
   }
 }
+col_campo <- function(raw, map, campo) {
+  nm <- normalize_names(names(raw)); hit <- match(normalize_names(unlist(map[[campo]])), nm)
+  if (any(!is.na(hit))) names(raw)[hit[!is.na(hit)][1]] else NA_character_
+}
 col_act <- function(raw, map) {
   nm <- normalize_names(names(raw)); hit <- match(normalize_names(unlist(map$tipo_actividad)), nm)
   if (any(!is.na(hit))) names(raw)[hit[!is.na(hit)][1]] else NA_character_
 }
 
-nuevos <- list(); tot_cma <- list(); qc_n <- list(); procesados <- character()
-for (id in intersect(unlist(mod$fuentes), c("egresos_deis", "grd"))) {
+nuevos <- list(); tot_cma <- list(); qc_n <- list(); procesados <- character(); qc_def <- list()
+for (id in intersect(unlist(mod$fuentes), c("egresos_deis", "grd", "defunciones_deis"))) {
   src <- cfg$sources[[id]]
+  if (!length(source_versions(cfg, id))) {
+    log_msg("Aviso: el módulo usa ", id, " pero config_local.json no trae esos archivos; se conservan sus casos")
+    next
+  }
   map <- cfg$colmaps[[src$mapa_columnas]]
-  fuente <- if (identical(src$mapa_columnas, "grd")) "grd" else "deis"
+  fuente <- source_kind(src)
   posicion <- mod$posicion[[id]] %||% "dx1"
   suma_cma <- "CMA" %in% unlist(mod_get(mod, "actividades", id))
   for (v in source_versions(cfg, id)) {
     raw <- read_version(id, v, cfg, map)
     n_leidos <- nrow(raw)
+    # Defunciones: cobertura de cada año sobre el archivo completo (no solo las del módulo).
+    cob <- NULL
+    if (fuente == "defunciones") {
+      ca <- col_campo(raw, map, "anio"); cf <- col_campo(raw, map, "fecha_defuncion")
+      fe <- if (!is.na(cf)) parse_date_any(raw[[cf]]) else rep(as.Date(NA), nrow(raw))
+      an <- derive_year(if (!is.na(ca)) raw[[ca]] else rep(NA_character_, nrow(raw)),
+                        if (!is.na(cf)) raw[[cf]] else rep(NA_character_, nrow(raw)))
+      cob <- cobertura_anual(an, fe)
+      anios_archivo <- sort(unique(stats::na.omit(an)))
+      anios_archivo <- anios_archivo[anios_archivo >= (cfg$params$anios$desde %||% 1900)]
+      rm(fe, an)
+    }
     dxc <- cols_dx(raw, map, fuente, posicion)
     keep <- rep(FALSE, nrow(raw))
     for (cc in dxc) keep <- keep | !is.na(match_prefix(normalize_cie(raw[[cc]]), cod_mod))
@@ -107,6 +136,7 @@ for (id in intersect(unlist(mod$fuentes), c("egresos_deis", "grd"))) {
     rm(raw); invisible(gc(verbose = FALSE))
     anio_archivo <- if (length(v$anios) == 1) as.integer(v$anios[[1]]) else NA_integer_
     h <- harmonize_events(sub_, map, cfg, dicts, fuente, anio_archivo)
+    if ("fecha_def" %in% names(h$ev)) h$ev[, fecha_def := NULL]
     mc <- mechanism_cfg(cfg$params, id)
     h$ev[, mecanismo := classify_mechanism(h$dx, dicts$ce, mc$columna %||% "mecanismo",
                                            solo_etiologicos = !isFALSE(mc$solo_etiologicos),
@@ -122,11 +152,35 @@ for (id in intersect(unlist(mod$fuentes), c("egresos_deis", "grd"))) {
     }
     qc_n[[paste(id, v$version)]] <- r$n
     procesados <- c(procesados, paste(id, unique(stats::na.omit(h$ev$anio))))
+    if (fuente == "defunciones") {
+      procesados <- c(procesados, paste(id, anios_archivo))
+      qc_def[[v$version]] <- list(fuente = id, version = v$version, n_leidos = n_leidos,
+                                  casos_por_modulo = stats::setNames(list(r$n), MID), anios = as.list(anios_archivo),
+                                  campos_faltantes = h$faltantes, preliminar = es_preliminar(v), cobertura = cob)
+    }
     log_msg(id, " ", v$version, ": ", n_leidos, " leídos, ", sum(keep), " con código del módulo, ", r$n, " casos",
             if (fuente == "grd" && suma_cma) paste0(" (", sum(es_cma), " egresos CMA para totales)"))
   }
 }
 if (!length(procesados)) stop("No se leyó ninguna base: revisa las rutas de config_local.json")
+# Defunciones con varios archivos: cada año desde uno solo (oficial primero) y sin el año en curso incompleto.
+plan_def <- plan_anios_defunciones(unname(qc_def))
+for (i in seq_len(nrow(plan_def))) {
+  if (plan_def$usar[i]) next
+  log_msg("Defunciones ", plan_def$version[i], ": se omite ", plan_def$anio[i], ", ", plan_def$motivo[i])
+}
+for (k in names(nuevos)) {
+  x <- nuevos[[k]]
+  if (!nrow(x) || x$fuente[1] != "defunciones_deis") next
+  ok <- plan_def[version == x$version[1] & usar == TRUE]$anio
+  nuevos[[k]] <- x[anio %in% ok]
+}
+for (vv in names(qc_def)) {
+  p <- plan_def[version == vv]
+  qc_def[[vv]]$anios_usados <- as.list(p[usar == TRUE]$anio)
+  qc_def[[vv]]$anios_preliminares <- if (isTRUE(qc_def[[vv]]$preliminar)) as.list(p[usar == TRUE]$anio) else list()
+  qc_def[[vv]]$anios_excluidos <- if (any(!p$usar)) stats::setNames(as.list(p[usar == FALSE]$motivo), p[usar == FALSE]$anio) else list()
+}
 nuevos <- if (length(nuevos)) rbindlist(nuevos, use.names = TRUE, fill = TRUE) else data.table(fuente = character(), anio = integer())
 
 # Respaldo y reemplazo en data-casos/ --------------------------------------------------------------------
@@ -182,11 +236,15 @@ if (file.exists(ft)) {
   fwrite(tt, ft)
 }
 qf <- file.path(dir_c, "qc.json")
-if (file.exists(qf)) {
-  qc <- jsonlite::read_json(qf)
+if (file.exists(qf) || length(qc_def)) {
+  qc <- if (file.exists(qf)) jsonlite::read_json(qf) else list()
   for (i in seq_along(qc)) {
     k <- paste(qc[[i]]$fuente, qc[[i]]$version)
     if (!is.null(qc_n[[k]])) qc[[i]]$casos_por_modulo[[MID]] <- qc_n[[k]]
+  }
+  # Defunciones: el control de calidad de cada archivo se reemplaza completo (puede ser una fuente nueva).
+  if (length(qc_def)) {
+    qc <- c(Filter(function(q) !identical(q$fuente, "defunciones_deis"), qc), unname(qc_def))
   }
   jsonlite::write_json(qc, qf, auto_unbox = TRUE, pretty = TRUE, null = "null", na = "null")
 }
@@ -198,6 +256,7 @@ log_msg("data-casos/ actualizado: ", nrow(nuevos), " casos de ", MID, " en ", ro
 src <- yaml::read_yaml("config/sources.yml", fileEncoding = "UTF-8")
 src$fuentes$egresos_deis$versiones <- cfg$sources$egresos_deis$versiones
 src$fuentes$grd$versiones <- cfg$sources$grd$versiones
+if (length(cfg$sources$defunciones_deis$versiones)) src$fuentes$defunciones_deis$versiones <- cfg$sources$defunciones_deis$versiones
 un <- function(f, v = "local") if (!is.null(f) && file.exists(f)) list(list(version = v, archivo = P(f))) else NULL
 sin_version <- function(id) !length(src$fuentes[[id]]$versiones)
 if (sin_version("poblacion_ine") && !is.null(un(loc$ine))) src$fuentes$poblacion_ine$versiones <- un(loc$ine)

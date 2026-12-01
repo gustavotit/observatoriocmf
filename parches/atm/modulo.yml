@@ -1,0 +1,32 @@
+# ATM: trastornos (K07.6) y luxación aguda (S03.0) como diagnóstico principal. Definición por defecto idéntica
+# en DEIS y GRD para que ambas series sean comparables. Aplicar con notebooks/parche_modulo.ipynb, MODULO = "atm".
+- id: atm
+  color: "#80796B"          # color del módulo (pestaña y series de una sola línea)
+  tipo: eventos
+  nombre: Articulación temporomandibular
+  descripcion: Trastornos de la ATM (incluidos anquilosis, desarreglo interno y luxación recurrente) y luxación aguda como diagnóstico principal. DEIS 2001-2025 (hospitalización, público y privado) y GRD 2019-2025 (hospitalización y cirugía mayor ambulatoria de la red pública), con valor GRD por episodio.
+  fuentes: [egresos_deis, grd]
+  posicion: {egresos_deis: dx1, grd: dx1}
+  # La artrocentesis y parte de la artroscopia son ambulatorias; el DEIS no registra la CMA de la red pública.
+  actividades:
+    egresos_deis: [Hospitalización]
+    grd: [Hospitalización, CMA]
+  # Definición por defecto igual en ambas fuentes. La cirugía de ATM con diagnóstico de hiperplasia condílea (K10.8)
+  # o de anomalía dentofacial (K07.0, K07.1, K07.8, K07.9) es un subgrupo seleccionable solo GRD (requiere 76.5 o
+  # 76.93-76.96, y el DEIS no trae procedimientos).
+  subgrupos_principales: [Trastornos de la ATM, Luxación aguda de la ATM]
+  # Los mismos grupos de patología maxilar: calzan con los tramos decenales del DEIS (tasa poblacional en ambas
+  # fuentes) y dejan aparte la anquilosis infantil (0-9).
+  grupos_edad:
+    - {etiqueta: "0-9", min: 0, max: 9}
+    - {etiqueta: "10-19", min: 10, max: 19}
+    - {etiqueta: "20-29", min: 20, max: 29}
+    - {etiqueta: "30-49", min: 30, max: 49}
+    - {etiqueta: "50+", min: 50, max: 150}
+  metricas:
+    egresos_deis: [cruda, egresos, ajustada_chile, conteo]
+    grd: [cruda, ajustada, egresos, conteo]
+  desagregar_mecanismo: false
+  estado: en_construccion
+  publicaciones:
+    - "[Hospitalizaciones y cirugía de la articulación temporomandibular en Chile: DEIS 2001-2025 y GRD 2019-2025]"

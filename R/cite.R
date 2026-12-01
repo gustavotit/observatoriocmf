@@ -17,6 +17,8 @@ describe_filters <- function(q) {
   sexo <- if (length(f$sexo) == 1) tolower(paste0(f$sexo, "s")) else "ambos sexos"
   edad <- if (length(f$grupo_edad)) paste(f$grupo_edad, collapse = ", ") else NULL
   sg <- if (length(f$agrupacion)) paste(f$agrupacion, collapse = " + ")
+        else if (length(f$subgrupo) > 4 && setequal(f$subgrupo, unlist(mod_get(cmf_module(f$modulo), "subgrupos_principales", f$fuente))))
+          "definición principal"
         else if (length(f$subgrupo)) paste(f$subgrupo, collapse = " + ")
   extra <- c(
     if (length(f$prevision)) paste("previsión", paste(f$prevision, collapse = "/")),
@@ -69,8 +71,10 @@ cmf_methods <- function(q) {
            if (any(as.logical(dx$requiere_proc))) " (los marcados como tales, solo con un procedimiento del módulo)" else "")
   } else "[códigos]"
   pos <- mod$posicion[[f$fuente]] %||% "dx1"
-  donde <- if (pos == "cualquiera") "en cualquier posición diagnóstica" else "como diagnóstico principal"
+  muertes <- identical(f$fuente, "defunciones_deis")
+  donde <- if (muertes) "como causa básica de muerte (DIAG1)" else if (pos == "cualquiera") "en cualquier posición diagnóstica" else "como diagnóstico principal"
   fuente <- c(egresos_deis = "egresos hospitalarios de los datos abiertos del Departamento de Estadísticas e Información de Salud (DEIS)",
+              defunciones_deis = "defunciones de los datos abiertos del Departamento de Estadísticas e Información de Salud (DEIS)",
               grd = if ("CMA" %in% (f$actividad %||% unlist(mod_get(mod, "actividades", "grd"))))
                       "egresos de hospitalización y de cirugía mayor ambulatoria (CMA) de las bases GRD públicas (FONASA/MINSAL)"
                     else "egresos de hospitalización de las bases GRD públicas (FONASA/MINSAL)")[[f$fuente]]
@@ -86,7 +90,7 @@ cmf_methods <- function(q) {
   tasa <- switch(meta$metric,
     conteo = "Se reportan conteos absolutos.",
     cruda = "Las tasas crudas usan como denominador las estimaciones y proyecciones de población del INE por comuna (base Censo 2017), con intervalos de confianza exactos de Poisson.",
-    ajustada_chile = "Las tasas se estandarizaron por edad por el método directo con la distribución etaria chilena agrupada 2002-2025 (población INE) en los grupos etarios del módulo, con intervalos de confianza gamma de Fay-Feuer; los egresos sin edad conocida se excluyeron del numerador.",
+    ajustada_chile = "Las tasas se estandarizaron por edad por el método directo con la distribución etaria chilena agrupada 2002-2025 (población INE) en los grupos etarios del módulo, con intervalos de confianza gamma de Fay-Feuer; los casos sin edad conocida se excluyeron del numerador.",
     ajustada = "Las tasas se estandarizaron por edad por el método directo con la población estándar mundial de la OMS (2000-2025; grupos desde 80 años agregados), con denominadores INE por comuna e intervalos de confianza gamma de Fay-Feuer.",
     nacidos_vivos = paste0("El denominador es la población INE de 0 años calibrada a los nacidos vivos regionales del mismo año (DEIS); intervalos de confianza exactos de Poisson. La tasa expresa egresos por ", format(meta$por %||% 1000, big.mark = ".", decimal.mark = ","), " nacidos vivos, no prevalencia al nacimiento."),
     universo = "Las tasas se expresan por 1.000 egresos del universo de referencia del módulo, con intervalos de confianza exactos de Poisson.",
@@ -121,10 +125,14 @@ cmf_methods <- function(q) {
       estada_media = " Se reporta la estada media en días entre los egresos con estada conocida.")
   } else ""
   if (nzchar(eco)) tasa <- NULL
+  prel <- if (muertes) cmf_anios_preliminares(f$fuente, f$anio) else integer()
+  prel_txt <- if (length(prel)) paste0(" Las defunciones de ", rango_txt(prel),
+                                       " corresponden a cifras preliminares del DEIS y pueden cambiar.") else ""
   paste0("Se analizaron ", fuente, anios, edad, " con códigos CIE-10 ", codigos, " ", donde, universo,
          ", obtenidos mediante el Observatorio CMF Chile (versión ", meta$version, "). ", geo, edad_txt, mec, if (length(tasa)) paste0(" ", tasa), sev, valor, eco,
-         perdida_datos(q),
-         " La unidad de análisis es el egreso, no la persona. Las celdas con menos de ", meta$n_min,
+         prel_txt, perdida_datos(q),
+         if (muertes) " La unidad de análisis es la defunción. Las celdas con menos de " else
+           " La unidad de análisis es el egreso, no la persona. Las celdas con menos de ", meta$n_min,
          " casos fueron suprimidas.")
 }
 
@@ -141,7 +149,7 @@ perdida_datos <- function(q) {
   partes <- c(if (any(sin_reg)) paste0("el ", pc(sin_reg), "% sin región de residencia"),
               if (any(sin_edad)) paste0("el ", pc(sin_edad), "% sin edad registrada"))
   if (!length(partes)) return("")
-  paste0(" Del total de egresos, ", paste(partes, collapse = " y "),
+  paste0(" Del total de ", tolower(cmf_unidad(f$fuente)), ", ", paste(partes, collapse = " y "),
          " se excluyó solo de las desagregaciones por esas variables.")
 }
 
@@ -177,4 +185,10 @@ cmf_code <- function(q, plot = NULL, its_break = NULL, file = NULL, width = "1 c
     if (!is.null(file)) code <- paste0(code, '\ncmf_save(p, "', file, '", width = "', width, '")')
   }
   code
+}
+
+# "2024" o "2024-2025" (años consecutivos) o "2022, 2024".
+rango_txt <- function(a) {
+  a <- sort(unique(a))
+  if (length(a) > 1 && all(diff(a) == 1)) paste0(min(a), "-", max(a)) else paste(a, collapse = ", ")
 }

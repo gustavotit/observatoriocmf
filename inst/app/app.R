@@ -37,8 +37,9 @@ eco_ok <- if (nrow(modulos)) stats::setNames(vapply(modulos$id, function(id) cmf
                                                        any(cubo0$modulo == id & cubo0$fuente == "grd"), TRUE), modulos$id) else logical()
 estudios <- cmf_estudios()
 
-FUENTES_LBL <- c(egresos_deis = "DEIS, egresos de todos los prestadores", grd = "GRD, hospitales públicos")
-FUENTES_CORTO <- c(egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Transparencia) y Visor Ciudadano LE")
+FUENTES_LBL <- c(defunciones_deis = "DEIS, defunciones por causa básica", egresos_deis = "DEIS, egresos de todos los prestadores",
+                 grd = "GRD, hospitales públicos")
+FUENTES_CORTO <- c(defunciones_deis = "Defunciones DEIS", egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Transparencia) y Visor Ciudadano LE")
 METRICAS_LBL <- c(ajustada = "Tasa ajustada por edad, por 100.000",
                   ajustada_chile = "Tasa ajustada por edad (población chilena), por 100.000",
                   cruda = "Tasa cruda, por 100.000", nacidos_vivos = "Por 1.000 nacidos vivos",
@@ -554,11 +555,12 @@ ui <- page_navbar(
     div(class = "pagina",
       h2("Métodos"),
       tags$ol(
-        tags$li("Unidad de análisis: el egreso hospitalario (reingresos y traslados cuentan por separado)."),
+        tags$li("Unidad de análisis: el egreso hospitalario (reingresos y traslados cuentan por separado); en mortalidad, la defunción según su causa básica."),
         tags$li("DEIS cubre todos los prestadores; GRD, los hospitales públicos con GRD. Sus cifras no son intercambiables."),
         tags$li("Región y Servicio de Salud de residencia, reconstruidos desde la comuna (códigos previos a Arica y Parinacota, Los Ríos y Ñuble); en GRD 2025, desde la provincia."),
         tags$li("Grupos etarios de cada artículo, asignados por el límite inferior del tramo registrado."),
-        tags$li("GRD: tasas ajustadas por edad por método directo (población OMS 2000-2025) con IC gamma de Fay-Feuer. DEIS: tasas crudas, por egresos o ajustadas a la población chilena 2002-2025. IC exactos de Poisson para tasas crudas."),
+        tags$li("GRD y defunciones DEIS: tasas ajustadas por edad por método directo (población OMS 2000-2025) con IC gamma de Fay-Feuer. Egresos DEIS: tasas crudas, por egresos o ajustadas a la población chilena 2002-2025. IC exactos de Poisson para tasas crudas."),
+        tags$li("Cáncer oral y orofaríngeo: base de lengua, amígdala lingual, paladar blando y úvula se clasifican como orofaringe. Cirugía oncológica (GRD) = resección, disección cervical o reconstrucción del diccionario CIE-9-MC del módulo."),
         tags$li("Trauma GRD: RISS derivado de CIE-10 (ICDPIC-R 1.0.1, método NIS); trauma mayor, RISS ≥ 16."),
         tags$li("Fisuras, por 1.000 nacidos vivos; craneosinostosis, por 10.000 nacidos vivos."),
         tags$li(paste0("Economía: valor GRD = peso GRD × precio base del clúster del hospital, con la estructura de precios ",
@@ -707,6 +709,7 @@ server <- function(input, output, session) {
       lbl[met == "nacidos_vivos"] <- paste0("Por ", fmt_num(m$por$nacidos_vivos), " nacidos vivos")
     }
     if ("universo" %in% met && identical(m$id, "trauma")) lbl[met == "universo"] <- "Por 1.000 egresos por trauma"
+    if (input$fuente == "defunciones_deis") lbl[met == "conteo"] <- "Defunciones, n"
     updateRadioButtons(session, "metrica", choices = stats::setNames(met, lbl), selected = met[1])
     ge <- cmf_age_groups(input$modulo, input$fuente)$etiqueta
     updateSelectizeInput(session, "edad", choices = ge, selected = character(0))
@@ -788,7 +791,10 @@ server <- function(input, output, session) {
   output$aviso_tasa <- renderUI({
     if (es_eco()) return(NULL)
     m <- attr(q_trend(), "cmf_query")$motivo_sin_tasa
-    if (!is.null(m)) div(class = "aviso", paste0("Sin tasa para esta selección: ", m, ". Se muestran conteos."))
+    prel <- if (identical(input$fuente, "defunciones_deis")) cmf_anios_preliminares(input$fuente, seq(input$anios[1], input$anios[2])) else integer()
+    tagList(
+      if (!is.null(m)) div(class = "aviso", paste0("Sin tasa para esta selección: ", m, ". Se muestran conteos.")),
+      if (length(prel)) div(class = "aviso", paste0("Defunciones de ", rango_txt(prel), ": cifras preliminares del DEIS, pueden cambiar.")))
   })
   pantalla <- function(p, size = 14) {
     if (inherits(p, "patchwork")) return(p & ggplot2::theme(text = ggplot2::element_text(size = size - 2)))
@@ -799,19 +805,32 @@ server <- function(input, output, session) {
   output$p_bars <- renderPlot(pantalla(plot_territorio(q_bars()), 13), res = 96)
   output$p_comp <- renderPlot(pantalla(cmf_plot_composition(q_comp(), estilo = input$estilo)), res = 96)
 
+  # Período de las cifras: con tasas poblacionales se excluyen los años sin población INE (p. ej. 2001).
+  periodo_kpi <- function(q) {
+    a <- seq(input$anios[1], input$anios[2])
+    a <- setdiff(a, attr(q, "cmf_query")$anios_sin_poblacion)
+    paste(unique(range(a)), collapse = "-")
+  }
+  n_anios_kpi <- function(q) length(setdiff(seq(input$anios[1], input$anios[2]), attr(q, "cmf_query")$anios_sin_poblacion))
   output$kpis <- renderUI({
     if (es_eco()) return(kpis_eco())
     q <- q_total()
     con_tasa <- input$metrica != "conteo" && !is.na(q$tasa)
     grd <- input$fuente == "grd"
+    muertes <- input$fuente == "defunciones_deis"
+    unidad <- cmf_unidad(input$fuente)
+    ind_proc <- modulo_cfg()$indicador_proc
     k <- function(t, v, s) div(class = "kpi", div(class = "rotulo", t), div(class = "v", v), div(class = "s", s))
     boxes <- list(
-      k("Egresos", fmt_num(q$n), paste(input$anios, collapse = "-")),
-      if (con_tasa) k("Tasa del período", fmt_num(q$tasa, 1),
-                      paste0("IC 95% ", fmt_num(q$tasa_li, 1), "-", fmt_num(q$tasa_ls, 1)))
-      else k("Promedio anual", fmt_num(q$n / (diff(input$anios) + 1), 0), "egresos por año"),
-      k("Estada media", paste(fmt_num(q$estada_media, 1), "d"), paste0(fmt_num(q$pct_estada_5, 1), "% ≥ 5 días")),
-      if (!is.na(q$letalidad_pct)) k("Letalidad", paste0(fmt_num(q$letalidad_pct, 2), "%"), "intrahospitalaria"),
+      k(unidad, fmt_num(q$n), periodo_kpi(q)),
+      if (con_tasa) k("Tasa del período", fmt_num(q$tasa, if (q$tasa < 10) 2 else 1),
+                      paste0("IC 95% ", fmt_num(q$tasa_li, if (q$tasa < 10) 2 else 1), "-", fmt_num(q$tasa_ls, if (q$tasa < 10) 2 else 1)))
+      else k("Promedio anual", fmt_num(q$n / (diff(input$anios) + 1), 0), paste(tolower(unidad), "por año")),
+      if (muertes && con_tasa) k("Promedio anual", fmt_num(q$n / n_anios_kpi(q), 0), "defunciones por año"),
+      if (!muertes) k("Estada media", paste(fmt_num(q$estada_media, 1), "d"), paste0(fmt_num(q$pct_estada_5, 1), "% ≥ 5 días")),
+      if (!muertes && !is.na(q$letalidad_pct)) k("Letalidad", paste0(fmt_num(q$letalidad_pct, 2), "%"), "intrahospitalaria"),
+      if (grd && length(ind_proc) && "pct_proc_mod" %in% names(q) && !is.na(q$pct_proc_mod))
+        k(ind_proc, paste0(fmt_num(q$pct_proc_mod, 1), "%"), paste0("de los egresos (", fmt_num(q$n_proc_mod), ")")),
       if (grd && "pct_trauma_mayor" %in% names(q) && !is.na(q$pct_trauma_mayor))
         k("Trauma mayor", paste0(fmt_num(q$pct_trauma_mayor, 1), "%"), paste0("RISS ≥ 16; media ", fmt_num(q$riss_medio, 1))),
       if (!is.na(q$pct_pabellon)) k(if (grd) "Pabellón" else "Cirugía", paste0(fmt_num(q$pct_pabellon, 1), "%"), "de los egresos")
@@ -848,13 +867,20 @@ server <- function(input, output, session) {
                                     `Valor medio por egreso, miles de CLP` = fmt_num(d$valor_grd_medio / 1e3, 0),
                                     `Días cama` = fmt_num(d$dias_estada), `Estada media, d` = fmt_num(d$estada_media, 1)))
     }
-    out <- data.table::data.table(Año = d$anio, `Egresos, n` = fmt_num(d$n))
+    out <- data.table::data.table(Año = d$anio, n = fmt_num(d$n))
+    data.table::setnames(out, "n", paste0(cmf_unidad(input$fuente), ", n"))
+    muertes <- input$fuente == "defunciones_deis"
     if (meta$metric != "conteo" && "tasa" %in% names(d)) {
       out[, (METRICAS_LBL[[meta$metric]] %||% "Tasa") := paste0(fmt_num(d$tasa, 1), " (", fmt_num(d$tasa_li, 1), "-", fmt_num(d$tasa_ls, 1), ")")]
     }
+    if (muertes) return(out)
     if ("estada_media" %in% names(d)) out[, `Estada media, d` := fmt_num(d$estada_media, 1)]
     if ("pct_estada_5" %in% names(d)) out[, `Estada ≥ 5 d, %` := fmt_num(d$pct_estada_5, 1)]
     if ("letalidad_pct" %in% names(d) && input$fuente != "grd") out[, `Letalidad, %` := fmt_num(d$letalidad_pct, 2)]
+    ind_proc <- modulo_cfg()$indicador_proc
+    if (input$fuente == "grd" && length(ind_proc) && "pct_proc_mod" %in% names(d) && any(!is.na(d$pct_proc_mod))) {
+      out[, (paste0(ind_proc, ", %")) := fmt_num(d$pct_proc_mod, 1)]
+    }
     if ("pct_pabellon" %in% names(d) && any(!is.na(d$pct_pabellon))) out[, `Pabellón, %` := fmt_num(d$pct_pabellon, 1)]
     if ("pct_trauma_mayor" %in% names(d) && any(!is.na(d$pct_trauma_mayor))) out[, `RISS ≥ 16, %` := fmt_num(d$pct_trauma_mayor, 1)]
     out

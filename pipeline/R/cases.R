@@ -7,14 +7,30 @@
 # reprocesan en GitHub sin volver a tocar las bases pesadas.
 
 CASOS_DIR <- "data-casos"
-CASOS_DESCARTAR <- c("comuna_fuente", "region_fuente", "hospitalizacion", "version")
+CASOS_DESCARTAR <- c("comuna_fuente", "region_fuente", "hospitalizacion", "version", "fecha_def")
 CASOS_TEXTO <- c("subgrupo", "codigo_dict", "sexo", "grupo_edad_5", "comuna", "sector", "prevision", "diag1",
                  "mecanismo", "modulo", "grupo_edad", "procedimientos_txt", "fuente", "actividad")
 CASOS_LOGICO <- c("aislado", "fallecido", "pabellon")
 
-save_cases <- function(eventos, universo, totales, qc, root = ".") {
+save_cases <- function(eventos, universo, totales, qc, root = ".", fuentes = NULL) {
   dir <- file.path(root, CASOS_DIR)
-  unlink(list.files(dir, full.names = TRUE))
+  # Fuentes no procesadas en esta corrida (p. ej. defunciones sin archivo en config_local.json): se conservan sus
+  # casos, universos, totales y control de calidad en vez de borrarlos.
+  if (length(fuentes) && has_cases(root)) {
+    prev <- load_cases(root)
+    otras <- function(d) if (nrow(d) && "fuente" %in% names(d)) d[!(fuente %in% fuentes)] else d[0]
+    universo <- data.table::rbindlist(list(universo, otras(prev$universo)), use.names = TRUE, fill = TRUE)
+    totales <- data.table::rbindlist(list(totales, otras(prev$totales)), use.names = TRUE, fill = TRUE)
+    qc_prev <- Filter(function(x) !(x$fuente %in% fuentes), prev$qc)
+    qc <- c(qc, qc_prev)
+    guardar <- list.files(dir, "^casos_.*\\.csv(\\.gz)?$", full.names = TRUE)
+    guardar <- guardar[!(sub("^casos_(.*)_[0-9]{4}\\.csv(\\.gz)?$", "\\1", basename(guardar)) %in% fuentes)]
+    if (length(guardar)) log_msg("Se conservan los casos de ", paste(unique(sub("^casos_(.*)_[0-9]{4}.*$", "\\1", basename(guardar))), collapse = ", "),
+                                 " (fuente no procesada en esta corrida)")
+    unlink(setdiff(list.files(dir, full.names = TRUE), guardar))
+  } else {
+    unlink(list.files(dir, full.names = TRUE))
+  }
   dir.create(dir, recursive = TRUE, showWarnings = FALSE)
   if (!is.null(eventos) && nrow(eventos)) {
     ev <- eventos[, setdiff(names(eventos), CASOS_DESCARTAR), with = FALSE]

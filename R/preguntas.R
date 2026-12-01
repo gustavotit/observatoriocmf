@@ -30,6 +30,7 @@ PQ_MODULOS <- list(
   patologia_maxilar = c("patologia (quirurgica )?maxilar", "incluid", "impactad", "terceros? molar", "cordal",
                         "muelas? del juicio", "quiste", "tumor(es)? benign", "queratoquist", "ameloblastom",
                         "odontoma", "supernumerari", "lesiones de los maxilares"),
+  cancer_oral = c("cancer", "carcinoma", "malign", "neoplasia", "orofaring", "oncolog"),
   oferta = c("especialistas?", "cirujanos? maxilofacial", " fte ", "dotacion", "listas? de espera",
              " espera ", "capacidad instalada", "esperando")
 )
@@ -58,11 +59,20 @@ PQ_SUBGRUPOS <- list(
     "Dientes incluidos e impactados" = c("incluid", "impactad", "terceros? molar", "cordal", "muelas? del juicio"),
     "Quistes de los maxilares" = c("quiste", "queratoquist"),
     "Tumores benignos de los maxilares" = c("tumor", "ameloblastom", "odontoma"),
-    "Dientes supernumerarios" = "supernumerari")
+    "Dientes supernumerarios" = "supernumerari"),
+  cancer_oral = list(
+    "Labio" = " labios? ",
+    "Lengua móvil" = "lengua",
+    "Base de lengua y amígdala lingual" = c("base de (la )?lengua", "amigdala lingual"),
+    "Amígdala" = c("amigdala", "tonsil"),
+    "Piso de boca" = "piso de (la )?boca",
+    "Encía" = c("encia", "gingiv"),
+    "Glándulas salivales mayores" = c("salival", "parotid"))
 )
 PQ_AGRUPACIONES <- list(
   trauma = list("Tejidos duros" = "tejidos? duros?"),
-  patologia_maxilar = list("Lesiones de los maxilares" = "lesiones de los maxilares")
+  patologia_maxilar = list("Lesiones de los maxilares" = "lesiones de los maxilares"),
+  cancer_oral = list("Orofaringe" = "orofaring", "Cavidad oral" = c("cavidad (oral|bucal)", "solo oral"))
 )
 
 PQ_REGIONES_EXTRA <- list(`13` = c(" rm ", "santiago", "region metropolitana"), `6` = c("o ?higgins", "libertador"),
@@ -130,6 +140,9 @@ cmf_preguntas_sugeridas <- function() {
     "Fracturas faciales por mecanismo en GRD",
     "¿Ha aumentado la patología quirúrgica maxilar ambulatoria desde 2019?",
     "Letalidad de las infecciones de cuello profundo",
+    if ("cancer_oral" %in% disp$id) c("¿Cuál es la mortalidad ajustada por cáncer oral y orofaríngeo en Chile?",
+                                      "Mortalidad por cáncer oral y orofaríngeo por región",
+                                      "Defunciones por cáncer de lengua por año"),
     "Tasa de fisuras labiopalatinas por año",
     "Trauma mayor (RISS 16 o más) en GRD por año",
     "¿Cuántos especialistas CMF hay en Chile?",
@@ -160,6 +173,8 @@ pq_modulo <- function(txt, disponibles) {
 
 pq_subgrupo <- function(txt, modulo, fuente) {
   disp <- cmf_subgroups(modulo, fuente)$subgrupo
+  # "Cáncer oral y orofaríngeo" nombra el módulo: no filtra por orofaringe.
+  if (modulo == "cancer_oral") txt <- gsub("(oral|bucal|de (la )?boca) y (de (la )?)?orofaring[a-z]*", " ", txt)
   ag <- PQ_AGRUPACIONES[[modulo]]
   agr <- names(ag)[vapply(ag, function(p) pq_has(txt, p), TRUE)]
   agr <- intersect(agr, names(mod_get(cmf_module(modulo), "agrupaciones", fuente)))
@@ -168,6 +183,9 @@ pq_subgrupo <- function(txt, modulo, fuente) {
   hit <- names(sg)[vapply(sg, function(p) pq_has(txt, p), TRUE)]
   # La palabra que nombra el módulo no filtra: "infecciones orales" sí, "infecciones maxilofaciales" no.
   hit <- intersect(hit, disp)
+  if (modulo == "cancer_oral" && grepl("base de (la )?lengua|amigdala lingual", txt)) {
+    hit <- setdiff(hit, c("Lengua móvil", "Amígdala"))
+  }
   if (modulo == "craneosinostosis" && grepl("sindromic", txt)) {
     hit <- intersect(c("Q75.1 Sindrómica (Crouzon)", "Q87.0 Sindrómica con cirugía craneal"), disp)
   }
@@ -177,10 +195,14 @@ pq_subgrupo <- function(txt, modulo, fuente) {
 pq_fuente <- function(txt, modulo) {
   fu <- unlist(cmf_module(modulo)$fuentes)
   if (pq_has(txt, c(" grd ", "red publica", "hospitales? publicos?", " fonasa ")) && "grd" %in% fu) return(list(f = "grd", explicita = TRUE))
+  if (pq_has(txt, PQ_MORTALIDAD) && !pq_has(txt, PQ_LETALIDAD) && "defunciones_deis" %in% fu) {
+    return(list(f = "defunciones_deis", explicita = TRUE))
+  }
   if (pq_has(txt, c(" deis ", "todos los prestadores", "publicos? y privados?")) && "egresos_deis" %in% fu) {
     return(list(f = "egresos_deis", explicita = TRUE))
   }
-  list(f = fu[1], explicita = FALSE)
+  # Sin palabras de mortalidad, la pregunta es por egresos aunque el módulo liste primero las defunciones.
+  list(f = setdiff(fu, "defunciones_deis")[1] %||% fu[1], explicita = FALSE)
 }
 
 pq_territorio <- function(txt) {
@@ -312,7 +334,11 @@ pq_lugar <- function(region, ss) {
   }
   "en todo Chile"
 }
+# Mortalidad poblacional (defunciones DEIS) frente a letalidad hospitalaria (egresos fallecidos).
+PQ_MORTALIDAD <- c("mortalidad", "fallec", "muert", "murieron", "defuncion")
+PQ_LETALIDAD <- c("letalidad", "intrahospitalari", "hospitalari")
 pq_fuente_lbl <- function(f, actividad = NULL) {
+  if (f == "defunciones_deis") return("defunciones DEIS, causa básica")
   if (f == "grd") paste0("GRD, red pública", if (length(actividad) && "CMA" %in% actividad) ", incluida la cirugía mayor ambulatoria" else "")
   else "DEIS, todos los prestadores"
 }
@@ -454,6 +480,12 @@ cmf_preguntar <- function(pregunta) {
   m <- cmf_module(modulo)
   fu <- pq_fuente(txt, modulo)
   medida <- pq_medida(txt)
+  # En módulos con defunciones, "mortalidad" es la tasa poblacional de mortalidad, no la letalidad hospitalaria.
+  if (fu$f == "defunciones_deis" && identical(medida$col, "letalidad_pct")) {
+    medida <- if (pq_has(txt, c("cuant", "numero de", "cantidad")) && !pq_has(txt, c(" tasa"))) list(tipo = "epi", metric = "conteo")
+              else if (pq_has(txt, c("tasa cruda", " cruda"))) list(tipo = "epi", metric = "cruda")
+              else list(tipo = "epi", metric = "ajustada")
+  }
   notas <- character()
   # Valor GRD, pabellón, severidad y cirugía ambulatoria solo existen en GRD.
   necesita_grd <- medida$tipo == "eco" || identical(medida$col, "pct_pabellon") || identical(medida$col, "pct_trauma_mayor") ||
@@ -473,7 +505,7 @@ cmf_preguntar <- function(pregunta) {
   an <- pq_anios(txt, rango)
   anios <- an$anios[an$anios >= rango[1] & an$anios <= rango[2]]
   if (!length(anios)) {
-    otra <- setdiff(unlist(m$fuentes), fuente)
+    otra <- setdiff(unlist(m$fuentes), c(fuente, if (fuente != "defunciones_deis") "defunciones_deis"))
     if (!fu$explicita && length(otra) && !necesita_grd) {
       r2 <- range(cubo$anio[cubo$modulo == modulo & cubo$fuente == otra[1]], na.rm = TRUE)
       a2 <- an$anios[an$anios >= r2[1] & an$anios <= r2[2]]
@@ -562,19 +594,19 @@ cmf_preguntar <- function(pregunta) {
                  Medida = if (medida$tipo == "eco") cmf_eco_label(medida$ind)
                           else if (medida$tipo == "clinico") c(estada_media = "Estada media", letalidad_pct = "Letalidad hospitalaria",
                                                               pct_pabellon = "Uso de pabellón", pct_trauma_mayor = "Trauma mayor (RISS 16 o más)")[[medida$col]]
-                          else if (metric == "conteo") "Egresos" else paste(PQ_MEDIDAS_LBL[[metric]], pq_unidad(metric, por, modulo)),
+                          else if (metric == "conteo") cmf_unidad(fuente) else paste(PQ_MEDIDAS_LBL[[metric]], pq_unidad(metric, por, modulo)),
                  `Desagregación` = if (length(by)) paste(c(anio = "año", region = "región", servicio_salud = "Servicio de Salud", sexo = "sexo",
                                                           grupo_edad = "grupo etario", mecanismo = "mecanismo", subgrupo = "subgrupo",
                                                           actividad = "actividad")[by], collapse = " y ") else NA)
   entendido <- entendido[!is.na(entendido)]
 
-  sujeto <- paste0("egresos por ", pq_nombre(modulo, filt),
+  sujeto <- paste0(tolower(cmf_unidad(fuente)), " por ", pq_nombre(modulo, filt),
                    if (!is.null(sexo)) c(Hombre = " en hombres", Mujer = " en mujeres")[[sexo]] else "",
                    if (length(grupo_edad)) paste0(" de ", paste(grupo_edad, collapse = " y "), " años") else "",
                    if (length(mecanismo)) paste0(" por ", tolower(paste(mecanismo, collapse = " o "))) else "",
                    " ", pq_lugar(terr$region, terr$servicio_salud))
   fuente_txt <- paste0(" (", pq_fuente_lbl(fuente, actividad %||% unlist(mod_get(m, "actividades", fuente))), ")")
-  supr_txt <- paste0("Hay menos de ", meta$n_min, " egresos en esa combinación: la cifra se omite para proteger la confidencialidad.")
+  supr_txt <- paste0("Hay menos de ", meta$n_min, " ", tolower(cmf_unidad(fuente)), " en esa combinación: la cifra se omite para proteger la confidencialidad.")
 
   valor_de <- function(r, ic = TRUE) {
     v <- valor_de0(r, ic)

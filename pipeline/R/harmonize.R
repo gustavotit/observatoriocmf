@@ -226,7 +226,8 @@ death_from_tipo_alta <- function(x, rc) {
   out
 }
 
-# Pasa una tabla cruda de egresos (DEIS o GRD) al formato estándar común.
+# Pasa una tabla cruda de egresos (DEIS o GRD) o de defunciones (DEIS) al formato estándar común.
+# fuente: "deis" | "grd" | "defunciones" (ver source_kind()).
 harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_integer_) {
   cm <- apply_column_map(raw, map)
   std <- cm$std; n <- cm$n
@@ -246,7 +247,7 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
 
   fecha_ref <- if (has("fecha_ingreso")) g("fecha_ingreso") else rep(NA_character_, n)
   # GRD no trae año: se usa el año del archivo (GRD_PUBLICO_{año}); sin él, el año de la fecha de alta.
-  anio <- if (has("anio")) derive_year(g("anio"), rep(NA_character_, n), anio_archivo)
+  anio <- if (has("anio")) derive_year(g("anio"), g("fecha_defuncion"), anio_archivo)
           else if (!is.na(anio_archivo)) rep(as.integer(anio_archivo), n)
           else derive_year(rep(NA_character_, n), g("fecha_alta"), anio_archivo)
 
@@ -254,7 +255,17 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
   lo <- hi <- rep(NA_real_, n)
   if (has("fecha_nacimiento")) { lo <- hi <- age_from_dates(g("fecha_nacimiento"), fecha_ref) }
   if (has("edad")) {
-    e <- as_num(g("edad")); fill <- is.na(lo) & !is.na(e) & e >= 0 & e <= 120
+    e <- as_num(g("edad"))
+    # Defunciones DEIS: EDAD_CANT está en la unidad de EDAD_TIPO; los menores de 1 año (meses, días, horas) tienen 0 años.
+    if (has("edad_tipo")) {
+      # EDAD_TIPO 0 = ignorado (edad desconocida); 2, 3 y 4 = meses, días y horas (0 años).
+      et <- normalize_value(g("edad_tipo"))
+      en_anios <- et %in% normalize_value(unlist(rc$edad_tipo_anios %||% c("1", "ANOS")))
+      ignorado <- et %in% normalize_value(unlist(rc$edad_tipo_ignorado %||% c("0", "9")))
+      e[ignorado] <- NA
+      e[!is.na(et) & nzchar(et) & !en_anios & !ignorado & !is.na(e)] <- 0
+    }
+    fill <- is.na(lo) & !is.na(e) & e >= 0 & e <= 120
     lo[fill] <- hi[fill] <- floor(e[fill])
   }
   for (k in c("grupo_edad", "tramo_edad")) if (has(k)) {
@@ -288,7 +299,7 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
     comuna = com$codigo, comuna_fuente = com$fuente,
     region = reg$region, region_fuente = reg$fuente,
     servicio_salud = ss,
-    sector = if (fuente == "grd") "Público" else recode_values(g("sector"), rc$sector),
+    sector = if (fuente == "grd") "Público" else if (fuente == "defunciones") NA_character_ else recode_values(g("sector"), rc$sector),
     prevision = recode_values(g("prevision"), rc$prevision)
   )
 
@@ -311,6 +322,13 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
     out[, cod_hospital := suppressWarnings(as.integer(g("cod_hospital")))]
     out[, grd_peso := as_num(g("grd_peso"))]
     out[, grd_severidad := suppressWarnings(as.integer(g("grd_severidad")))]
+  } else if (fuente == "defunciones") {
+    # Defunciones DEIS: una fila por defunción; DIAG1 es la causa básica. Sin estada, sector ni pabellón.
+    out[, diag1 := normalize_cie(g("diag1"))]
+    out[, `:=`(dias_estada = NA_real_, fallecido = TRUE, hospitalizacion = TRUE, actividad = "Defunción",
+               pabellon = NA, cod_hospital = NA_integer_, grd_peso = NA_real_, grd_severidad = NA_integer_)]
+    # Fecha solo para medir la cobertura de cada año (año en curso incompleto); no se guarda en data-casos/.
+    out[, fecha_def := parse_date_any(g("fecha_defuncion"))]
   } else {
     out[, diag1 := normalize_cie(g("diag1"))]
     out[, dias_estada := as_num(g("dias_estada"))]
@@ -337,7 +355,7 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
   }
   procs <- if (!is.null(cm$multi$procedimientos)) lapply(cm$multi$procedimientos, function(col) normalize_cie(col)[keep]) else NULL
   # Campos alternativos: si uno del grupo está, no se informa la falta de los otros.
-  alternativas <- list(c("comuna", "provincia", "region"), c("fecha_nacimiento", "tramo_edad", "edad", "grupo_edad"),
+  alternativas <- list(c("comuna", "provincia", "region"), c("anio", "fecha_defuncion"), c("fecha_nacimiento", "tramo_edad", "edad", "grupo_edad"),
                        c("uso_pabellon", "fecha_intervencion"))
   falt <- cm$faltantes
   for (a in alternativas) if (any(vapply(a, has, TRUE))) falt <- setdiff(falt, a)

@@ -4,6 +4,29 @@
 
 # observatoriocmf (desarrollo)
 
+## Cáncer oral y orofaríngeo y mortalidad DEIS
+
+- Nueva fuente **defunciones DEIS** (`defunciones_deis`, causa básica DIAG1): mapa de columnas del archivo
+  `DEFUNCIONES_FUENTE_DEIS_1990_{año}_CIFRAS_OFICIALES.csv`, edad según `EDAD_TIPO`, tasas crudas y ajustadas por edad
+  (OMS, Fay-Feuer) y por región y Servicio de Salud de residencia. Se registra con `"defunciones"` en
+  `config_local.json` (notebooks de actualización anual y de parche): el archivo oficial y el preliminar semanal.
+  Cada año se toma de un solo archivo (el oficial primero), se omite el año en curso incompleto y los años del
+  archivo preliminar quedan marcados en el manifiesto, en el párrafo de métodos y en la app. `EDAD_TIPO` 0 = edad
+  ignorada.
+- Módulo **cáncer oral y orofaríngeo** (`parches/cancer_oral/`, en construcción hasta revisar los controles con el
+  archivo real): 13 subgrupos por sitio CIE-10; base de lengua, amígdala lingual, paladar blando y úvula pasan a
+  orofaringe; glándulas salivales (GBD C00-C08), resto de la faringe (C00-C14) y huesos maxilofaciales como
+  sensibilidad. Tres fuentes: defunciones DEIS, egresos DEIS y GRD (hospitalización + CMA) con indicador de cirugía
+  oncológica (resección, disección cervical o reconstrucción, CIE-9-MC).
+- Controles: Ramírez et al. 2015 (defunciones DEIS 2002-2010, conteos por sitio y tasas por sexo) y Ortega
+  Ceavichay et al. 2023 (tasas crudas 2014 y 2021). `controles_publicaciones.csv` acepta una columna final `sexo` (opcional) y varios
+  subgrupos separados por `;`.
+- Correcciones: `cmf_query(agrupacion = ...)` sin `by = "agrupacion"` devolvía el total del módulo (afectaba a
+  "Tejidos duros" y "Lesiones de los maxilares" en la pregunta al observatorio); las tasas poblacionales de un
+  período ya no suman en el numerador los años sin población INE (2001).
+- La actualización anual conserva los casos de las fuentes que no se procesan en esa corrida (p. ej. defunciones
+  sin archivo registrado) en vez de borrarlos.
+
 ## Valor GRD en pesos de octubre de 2025
 
 - El valor GRD de todos los módulos se expresa en pesos de octubre de 2025 (estructura de precios 2024 × factor IPC

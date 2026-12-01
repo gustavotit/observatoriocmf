@@ -25,7 +25,7 @@ version_cache_key <- function(id, v, cfg, code_hash) {
 modules_for_key <- function(cfg, id) {
   lapply(modules_for_source(cfg, id), function(m) {
     m[c("nombre", "descripcion", "publicaciones", "estado", "metricas", "por", "agrupaciones")] <- NULL
-    lapply(m, function(v) if (is.list(v) && !is.null(names(v)) && any(names(v) %in% c("egresos_deis", "grd"))) v[[id]] else v)
+    lapply(m, function(v) if (is.list(v) && !is.null(names(v)) && any(names(v) %in% FUENTES_EVENTOS)) v[[id]] else v)
   })
 }
 
@@ -49,10 +49,16 @@ process_event_version <- function(id, v, cfg, dicts, code_hash, cache = "data-ca
   n_leidos <- nrow(raw)
   raw_enc <- structure(list(), enc = attr(raw, "codificacion"))
   anio_archivo <- if (length(v$anios) == 1) as.integer(v$anios[[1]]) else NA_integer_
-  fuente <- if (identical(src$mapa_columnas, "grd")) "grd" else "deis"
+  fuente <- source_kind(src)
   h <- harmonize_events(raw, map, cfg, dicts, fuente, anio_archivo)
   rm(raw); invisible(gc(verbose = FALSE))
   ev <- h$ev
+  # Defunciones: cobertura de cada año (para omitir el año en curso incompleto) y si el archivo es preliminar.
+  cobertura <- NULL
+  if (fuente == "defunciones") {
+    cobertura <- cobertura_anual(ev$anio, ev$fecha_def)
+    ev[, fecha_def := NULL]
+  }
 
   mc <- mechanism_cfg(cfg$params, id)
   ev[, mecanismo := classify_mechanism(h$dx, dicts$ce, mc$columna %||% "mecanismo",
@@ -62,6 +68,7 @@ process_event_version <- function(id, v, cfg, dicts, code_hash, cache = "data-ca
   # Totales por actividad: los módulos de solo hospitalización usan "Hospitalización"; los que suman CMA, ambas.
   totales <- ev[!is.na(actividad), .(n_total = .N), by = .(anio, region, sexo, grupo_edad_5, actividad)]
   totales[, fuente := id]
+  if (fuente == "defunciones") totales[, version := v$version]
 
   casos_l <- list(); univ_l <- list(); qc_mod <- list()
   for (mod in modules_for_source(cfg, id)) {
@@ -96,7 +103,9 @@ process_event_version <- function(id, v, cfg, dicts, code_hash, cache = "data-ca
       pct_sin_sexo = round(100 * mean(!ev$sexo %in% c("Hombre", "Mujer")), 2),
       pct_sin_estada = round(100 * mean(is.na(ev$dias_estada)), 2),
       textos_codificacion = h$calidad_texto,
-      codificacion_archivo = attr(raw_enc, "enc") %||% NA_character_
+      codificacion_archivo = attr(raw_enc, "enc") %||% NA_character_,
+      preliminar = if (fuente == "defunciones") es_preliminar(v) else NULL,
+      cobertura = cobertura
     )
   )
   dir.create(dirname(cache_file), recursive = TRUE, showWarnings = FALSE)
@@ -151,6 +160,7 @@ process_event_source <- function(id, cfg, dicts, code_hash) {
   vers <- source_versions(cfg, id)
   if (!length(vers)) return(NULL)
   res <- lapply(vers, function(v) process_event_version(id, v, cfg, dicts, code_hash))
+  if (identical(cfg$sources[[id]]$rol, "defunciones")) res <- aplicar_plan_defunciones(res)
   bind <- function(k) data.table::rbindlist(lapply(res, `[[`, k), use.names = TRUE, fill = TRUE)
   list(eventos = bind("eventos"), universo = bind("universo"), totales = bind("totales"),
        qc = lapply(res, `[[`, "qc"))
@@ -166,7 +176,7 @@ build_cube <- function(eventos, modules_cfg) {
   names(mec_mod) <- vapply(modules_cfg, `[[`, character(1), "id")
   ev <- data.table::copy(eventos)
   ev[!(modulo %in% names(mec_mod)[mec_mod]), mecanismo := NA_character_]
-  for (k in c("valor_grd", "valor_grd_nominal_real", "costo_mai", "costo_indirecto", "riss", "riss_excl")) {
+  for (k in c("valor_grd", "valor_grd_nominal_real", "costo_mai", "costo_indirecto", "riss", "riss_excl", "n_proc")) {
     if (!k %in% names(ev)) ev[, (k) := NA_real_]
   }
   ev[, .(
@@ -179,6 +189,9 @@ build_cube <- function(eventos, modules_cfg) {
     fallecidos      = sum(fallecido, na.rm = TRUE),
     n_con_pabellon  = sum(!is.na(pabellon)),
     n_pabellon      = sum(pabellon, na.rm = TRUE),
+    # Procedimientos del módulo (diccionario CIE-9-MC; p. ej. cirugía oncológica): solo fuentes con procedimientos.
+    n_con_proc      = sum(!is.na(n_proc)),
+    n_proc_mod      = sum(n_proc > 0, na.rm = TRUE),
     n_con_aislado   = sum(!is.na(aislado)),
     n_aislado       = sum(aislado, na.rm = TRUE),
     n_con_peso      = sum(!is.na(grd_peso)),

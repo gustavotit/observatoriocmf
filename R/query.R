@@ -5,7 +5,7 @@ DIM_EDAD0 <- c("anio", "region", "servicio_salud")
 DIM_UNIVERSO <- c("anio", "region", "servicio_salud", "sexo", "grupo_edad", "grupo_edad_5", "prevision", "sector")
 DIM_TOTALES <- c("anio", "region", "sexo")
 MEDIDAS <- c("n", "n_con_estada", "dias_estada", "n_estada_5", "n_estada_7", "n_con_condicion", "fallecidos", "n_con_pabellon",
-             "n_pabellon", "n_con_aislado", "n_aislado", "n_con_peso", "peso_grd", "n_con_valor", "valor_grd",
+             "n_pabellon", "n_con_proc", "n_proc_mod", "n_con_aislado", "n_aislado", "n_con_peso", "peso_grd", "n_con_valor", "valor_grd",
              "valor_grd_nominal_real", "costo_mai", "costo_indirecto", "n_con_riss", "riss", "n_riss_0_3", "n_riss_4_8",
              "n_riss_9_15", "n_riss_16_24", "n_riss_25", "n_trauma_mayor", "riss_excl", "n_trauma_mayor_excl")
 
@@ -45,7 +45,8 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
   mod <- cmf_module(modulo)
   params <- cmf_manifest()$parametros
   n_min <- n_min %||% params$supresion$n_min %||% 5
-  if (is.null(subgrupo)) subgrupo <- unlist(mod_get(mod, "subgrupos_principales", fuente))
+  # Con agrupación explícita y sin subgrupos, la agrupación completa (puede incluir subgrupos de sensibilidad).
+  if (is.null(subgrupo)) subgrupo <- if (length(agrupacion)) "todos" else unlist(mod_get(mod, "subgrupos_principales", fuente))
   if (identical(subgrupo, "todos")) subgrupo <- NULL
 
   filtros <- list(modulo = modulo, fuente = fuente, anio = years, subgrupo = subgrupo, region = region,
@@ -58,13 +59,26 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
     if (!"actividad" %in% names(cubo)) cubo[, actividad := "Hospitalización"] else cubo[is.na(actividad), actividad := "Hospitalización"]
   }
   d <- filter_table(cubo, filtros)
+  # Tasas poblacionales: los años sin población INE (p. ej. 2001, antes de la serie 2002-2035) se excluyen del
+  # numerador; si no, la tasa de un período que los incluye quedaría sobreestimada.
+  sin_pob <- integer()
+  if (metric %in% c("cruda", "ajustada", "ajustada_chile") && nrow(d)) {
+    pob_anios <- unique(cmf_load("poblacion")$anio)
+    sin_pob <- sort(setdiff(unique(d$anio), pob_anios))
+    if (length(sin_pob) && length(pob_anios)) {
+      d <- d[!(anio %in% sin_pob)]
+      if (length(filtros$anio)) filtros$anio <- setdiff(filtros$anio, sin_pob)
+    } else sin_pob <- integer()
+  }
   if ("agrupacion" %in% by || length(agrupacion)) {
     ag <- mod_get(mod, "agrupaciones", fuente)
     if (!length(ag)) stop("El módulo ", modulo, " no define agrupaciones para ", fuente)
     mapa <- data.table::data.table(subgrupo = unlist(ag, use.names = FALSE),
                                    agrupacion = rep(names(ag), lengths(ag)))
     d <- merge(d, mapa, by = "subgrupo")
-    if (length(agrupacion)) d <- d[d$agrupacion %in% agrupacion]
+    # Variable local: dentro de d[...] el nombre "agrupacion" sería la columna, no el argumento.
+    agr_sel <- agrupacion
+    if (length(agr_sel)) d <- d[d$agrupacion %in% agr_sel]
   }
 
   medidas <- intersect(MEDIDAS, names(d))
@@ -78,6 +92,7 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
              letalidad_pct = 100 * fallecidos / n_con_condicion, pct_pabellon = 100 * n_pabellon / n_con_pabellon,
              pct_aislado = 100 * n_aislado / n_con_aislado, peso_grd_medio = peso_grd / n_con_peso,
              valor_grd_medio = valor_grd / n_con_valor)]
+  if ("n_con_proc" %in% names(res)) res[, pct_proc_mod := 100 * n_proc_mod / n_con_proc]
   if ("n_con_riss" %in% names(res)) {
     res[, `:=`(riss_medio = riss / n_con_riss, pct_trauma_mayor = 100 * n_trauma_mayor / n_con_riss,
                riss_excl_medio = riss_excl / n_con_riss, pct_trauma_mayor_excl = 100 * n_trauma_mayor_excl / n_con_riss,
@@ -105,6 +120,7 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
   if (length(by)) data.table::setorderv(res, by)
   data.table::setattr(res, "cmf_query", list(filtros = filtros, by = by, metric = metric, suppress = suppress,
                                              n_min = n_min, version = cmf_version(), motivo_sin_tasa = motivo,
+                                             anios_sin_poblacion = if (length(sin_pob)) sin_pob,
                                              por = rate_scale(metric, params, mod)))
   res[]
 }
@@ -126,10 +142,30 @@ rate_scale <- function(metric, params, mod = NULL) {
          params$tasas$por %||% 1e5)
 }
 
+# Fuentes de eventos que pueden llevar un ajuste propio en un módulo ({egresos_deis: ..., grd: ..., defunciones_deis: ...}).
+FUENTES_EVENTOS <- c("egresos_deis", "grd", "defunciones_deis")
+
+#' Años con cifras preliminares de una fuente
+#'
+#' Las defunciones DEIS de los años posteriores al último archivo oficial vienen del archivo preliminar semanal.
+#' @param anios Años de la consulta (NULL = todos).
+#' @export
+cmf_anios_preliminares <- function(fuente, anios = NULL) {
+  p <- as.integer(unlist(cmf_manifest()$preliminares[[fuente]]))
+  if (length(anios)) p <- intersect(p, anios)
+  sort(p)
+}
+
+#' Unidad de conteo de una fuente
+#'
+#' "Defunciones" para las defunciones DEIS (causa básica) y "Egresos" para el DEIS y el GRD.
+#' @export
+cmf_unidad <- function(fuente) if (identical(fuente, "defunciones_deis")) "Defunciones" else "Egresos"
+
 # Ajuste común o por fuente ({egresos_deis: ..., grd: ...}) de un módulo.
 mod_get <- function(mod, key, fuente) {
   v <- mod[[key]]
-  if (is.list(v) && !is.null(names(v)) && any(names(v) %in% c("egresos_deis", "grd"))) v <- v[[fuente]]
+  if (is.list(v) && !is.null(names(v)) && any(names(v) %in% FUENTES_EVENTOS)) v <- v[[fuente]]
   v
 }
 

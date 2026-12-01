@@ -59,19 +59,6 @@ K09.8,"Otros quistes de la región bucal, no clasificados en otra parte",patolog
 K10.0,Trastornos del desarrollo de los maxilares,patologia_maxilar,Otras enfermedades de los maxilares,TRUE,FALSE,,"Sensibilidad: torus, quiste de Stafne"
 K10.9,"Enfermedad de los maxilares, no especificada",patologia_maxilar,Otras enfermedades de los maxilares,TRUE,FALSE,,Sensibilidad
 K10.8,Otras enfermedades especificadas de los maxilares,patologia_maxilar,Otras enfermedades de los maxilares,FALSE,FALSE,,"Excluido: GRD 2022-2023 lo usa sobre todo con artroplastía de ATM (76.5, 56%) y osteoplastías (76.6x): hiperplasia condílea; evaluar para ATM o anomalías dentofaciales"
-C00,Tumor maligno del labio,cancer_oral,Labio,TRUE,FALSE,,Semilla: revisar
-C01,Tumor maligno de la base de la lengua,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C02,Tumor maligno de otras partes y de las no especificadas de la lengua,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C03,Tumor maligno de la encía,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C04,Tumor maligno del piso de la boca,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C05,Tumor maligno del paladar,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C06,Tumor maligno de otras partes y de las no especificadas de la boca,cancer_oral,Cavidad oral,TRUE,FALSE,,Semilla: revisar
-C09,Tumor maligno de la amígdala,cancer_oral,Orofaringe,TRUE,FALSE,,Semilla: revisar
-C10,Tumor maligno de la orofaringe,cancer_oral,Orofaringe,TRUE,FALSE,,Semilla: revisar
-C41.0,Tumor maligno de los huesos del cráneo y de la cara,cancer_oral,Huesos maxilofaciales,TRUE,FALSE,,Semilla: revisar
-C41.1,Tumor maligno del hueso del maxilar inferior,cancer_oral,Huesos maxilofaciales,TRUE,FALSE,,Semilla: revisar
-C07,Tumor maligno de la glándula parótida,cancer_oral,Glándulas salivales,FALSE,FALSE,,Opcional
-C08,Tumor maligno de otras glándulas salivales mayores y de las no especificadas,cancer_oral,Glándulas salivales,FALSE,FALSE,,Opcional
 K07.0,Anomalías evidentes del tamaño de los maxilares,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.1,Anomalías de la relación maxilobasilar,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.2,Anomalías de la relación entre los arcos dentarios,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
@@ -81,3 +68,30 @@ K07.8,Otras anomalías dentofaciales,anomalias_dentofaciales,Anomalías dentofac
 K07.9,"Anomalía dentofacial, no especificada",anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.6,Trastornos de la articulación temporomaxilar,atm,Trastornos de la ATM,TRUE,FALSE,,Semilla: revisar
 S03.0,Luxación del maxilar,atm,Luxación,TRUE,FALSE,,También en trauma (otras lesiones faciales)
+C00,Tumor maligno del labio,cancer_oral,Labio,TRUE,FALSE,,Labio y cavidad oral (C00-C06): GLOBOCAN y CIE-O
+C02.0,Tumor maligno de la cara dorsal de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,Dos tercios anteriores
+C02.1,Tumor maligno del borde de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,
+C02.2,Tumor maligno de la cara ventral de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,
+C02.3,"Tumor maligno de los dos tercios anteriores de la lengua, parte no especificada",cancer_oral,Lengua móvil,TRUE,FALSE,,
+C02.8,Lesión de sitios contiguos de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,
+C02.9,"Tumor maligno de la lengua, parte no especificada",cancer_oral,Lengua móvil,TRUE,FALSE,,Por convención se asigna a cavidad oral
+C03,Tumor maligno de la encía,cancer_oral,Encía,TRUE,FALSE,,
+C04,Tumor maligno del piso de la boca,cancer_oral,Piso de boca,TRUE,FALSE,,
+C05.0,Tumor maligno del paladar duro,cancer_oral,Paladar duro y otras partes de la boca,TRUE,FALSE,,
+C05.8,Lesión de sitios contiguos del paladar,cancer_oral,Paladar duro y otras partes de la boca,TRUE,FALSE,,
+C05.9,"Tumor maligno del paladar, parte no especificada",cancer_oral,Paladar duro y otras partes de la boca,TRUE,FALSE,,
+C06,Tumor maligno de otras partes y de las no especificadas de la boca,cancer_oral,Paladar duro y otras partes de la boca,TRUE,FALSE,,"Mucosa yugal, vestíbulo, trígono retromolar"
+C01,Tumor maligno de la base de la lengua,cancer_oral,Base de lengua y amígdala lingual,TRUE,FALSE,,Orofaringe (sitio asociado a VPH); la semilla lo ponía en cavidad oral
+C02.4,Tumor maligno de la amígdala lingual,cancer_oral,Base de lengua y amígdala lingual,TRUE,FALSE,,Orofaringe (sitio asociado a VPH)
+C05.1,Tumor maligno del paladar blando,cancer_oral,Paladar blando y úvula,TRUE,FALSE,,Orofaringe
+C05.2,Tumor maligno de la úvula,cancer_oral,Paladar blando y úvula,TRUE,FALSE,,Orofaringe
+C09,Tumor maligno de la amígdala,cancer_oral,Amígdala,TRUE,FALSE,,Orofaringe (sitio asociado a VPH)
+C10,Tumor maligno de la orofaringe,cancer_oral,"Orofaringe, otras partes",TRUE,FALSE,,
+C07,Tumor maligno de la glándula parótida,cancer_oral,Glándulas salivales mayores,TRUE,FALSE,,Sensibilidad: GBD labio y cavidad oral (C00-C08)
+C08,Tumor maligno de otras glándulas salivales mayores y de las no especificadas,cancer_oral,Glándulas salivales mayores,TRUE,FALSE,,Sensibilidad: GBD labio y cavidad oral (C00-C08)
+C11,Tumor maligno de la nasofaringe,cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: agrupación C00-C14 de las series de mortalidad chilenas
+C12,Tumor maligno del seno piriforme,cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: C00-C14
+C13,Tumor maligno de la hipofaringe,cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: C00-C14
+C14,"Tumor maligno de otros sitios y de los mal definidos del labio, de la cavidad bucal y de la faringe",cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: C00-C14
+C41.0,Tumor maligno de los huesos del cráneo y de la cara,cancer_oral,Huesos de cráneo y cara,TRUE,FALSE,,"Sensibilidad: sobre todo sarcomas, incluye base de cráneo"
+C41.1,Tumor maligno del hueso del maxilar inferior,cancer_oral,Mandíbula,TRUE,FALSE,,Sensibilidad: sobre todo sarcomas

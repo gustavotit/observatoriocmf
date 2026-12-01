@@ -1,0 +1,8 @@
+codigo,descripcion,subgrupo,incluir,requiere_proc,excluir_si_proc,nota
+K07.6,Trastornos de la articulación temporomaxilar,Trastornos de la ATM,TRUE,FALSE,,"En la CIE-10 OMS incluye anquilosis, desarreglo interno, síndrome de dolor-disfunción y luxación recurrente o habitual"
+S03.0,Luxación del maxilar,Luxación aguda de la ATM,TRUE,FALSE,,"También en trauma GRD (otras lesiones faciales, cualquier posición): no sumar ambos módulos"
+K10.8,Otras enfermedades especificadas de los maxilares,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con 76.5 o 76.93-76.96: hiperplasia condílea. Sin procedimiento queda fuera (displasia fibrosa, exostosis, querubismo)"
+K07.0,Anomalías evidentes del tamaño de los maxilares,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: hiperplasia o hipoplasia condílea codificada como anomalía dentofacial"
+K07.1,Anomalías de la relación maxilobasilar,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: asimetría mandibular por hiperplasia condílea"
+K07.8,Otras anomalías dentofaciales,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM
+K07.9,"Anomalía dentofacial, no especificada",Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM

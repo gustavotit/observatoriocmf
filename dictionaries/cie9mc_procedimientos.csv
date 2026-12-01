@@ -22,15 +22,6 @@ codigo,descripcion,modulo,grupo,incluir,nota
 27.0,Drenaje de cara y suelo de la boca,infecciones,,TRUE,
 24.0,Incisión de encía o hueso alveolar,infecciones,,TRUE,
 28.0,Incisión y drenaje de estructura amigdalina y periamigdalina,infecciones,,TRUE,
-76.31,Mandibulectomía parcial,cancer_oral,,TRUE,Semilla: revisar
-76.39,Ostectomía parcial de otro hueso facial,cancer_oral,,TRUE,Semilla: revisar
-76.41,Mandibulectomía total con reconstrucción simultánea,cancer_oral,,TRUE,Semilla: revisar
-76.42,Otra mandibulectomía total,cancer_oral,,TRUE,Semilla: revisar
-76.43,Otra reconstrucción de mandíbula,cancer_oral,,TRUE,Semilla: revisar
-25.2,Glosectomía parcial,cancer_oral,,TRUE,Semilla: revisar
-25.3,Glosectomía completa,cancer_oral,,TRUE,Semilla: revisar
-40.41,"Disección radical de cuello, unilateral",cancer_oral,,TRUE,Semilla: revisar
-40.42,"Disección radical de cuello, bilateral",cancer_oral,,TRUE,Semilla: revisar
 76.61,Osteoplastia cerrada [osteotomía] de rama mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
 76.62,Osteoplastia abierta [osteotomía] de rama mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
 76.63,Osteoplastia [osteotomía] del cuerpo mandibular,anomalias_dentofaciales,,TRUE,Semilla: revisar
@@ -64,3 +55,30 @@ codigo,descripcion,modulo,grupo,incluir,nota
 76.91,Injerto óseo en hueso facial,patologia_maxilar,Reconstrucción,TRUE,Descriptivo: no define caso
 76.92,Inserción de implante sintético en hueso facial,patologia_maxilar,Reconstrucción,TRUE,Descriptivo: no define caso
 76.6,Otra osteoplastia facial (osteotomías),patologia_maxilar,Osteotomía u osteoplastía facial,TRUE,Descriptivo: no define caso
+25.1,Escisión o destrucción de lesión o tejido de la lengua,cancer_oral,Resección,TRUE,Escisión local de tumores pequeños; excluye biopsia (25.0)
+25.2,Glosectomía parcial,cancer_oral,Resección,TRUE,
+25.3,Glosectomía completa,cancer_oral,Resección,TRUE,
+25.4,Glosectomía radical,cancer_oral,Resección,TRUE,
+24.31,Escisión de lesión o tejido de la encía,cancer_oral,Resección,TRUE,
+27.31,Escisión o destrucción local de lesión del paladar óseo,cancer_oral,Resección,TRUE,
+27.32,Escisión o destrucción amplia de lesión del paladar óseo,cancer_oral,Resección,TRUE,
+27.42,Escisión amplia de lesión del labio,cancer_oral,Resección,TRUE,
+27.43,Otra escisión de lesión o tejido del labio,cancer_oral,Resección,TRUE,
+27.49,Otra escisión de la boca,cancer_oral,Resección,TRUE,"Mucosa yugal, piso de boca, trígono"
+27.72,Escisión de la úvula,cancer_oral,Resección,TRUE,
+28.2,Amigdalectomía sin adenoidectomía,cancer_oral,Resección,TRUE,Orofaringe (diagnóstica o terapéutica)
+28.92,Escisión de lesión de amígdala y adenoides,cancer_oral,Resección,TRUE,
+29.3,Escisión o destrucción de lesión o tejido de la faringe,cancer_oral,Resección,TRUE,Incluye faringectomía parcial (29.33)
+76.31,Mandibulectomía parcial,cancer_oral,Resección,TRUE,
+76.39,Ostectomía parcial de otro hueso facial,cancer_oral,Resección,TRUE,Maxilectomía parcial
+76.41,Mandibulectomía total con reconstrucción simultánea,cancer_oral,Resección,TRUE,
+76.42,Otra mandibulectomía total,cancer_oral,Resección,TRUE,
+76.44,Ostectomía total de otro hueso facial con reconstrucción simultánea,cancer_oral,Resección,TRUE,
+76.45,Otra ostectomía total de otro hueso facial,cancer_oral,Resección,TRUE,
+40.3,Escisión de ganglios linfáticos regionales,cancer_oral,Disección cervical,TRUE,
+40.4,Escisión radical de ganglios linfáticos cervicales,cancer_oral,Disección cervical,TRUE,Disección radical y radical modificada (40.40-40.42)
+86.7,Injertos pediculados o colgajos,cancer_oral,Reconstrucción,TRUE,"Colgajos locales, regionales y libres"
+27.57,Fijación de injerto pediculado o colgajo al labio y la boca,cancer_oral,Reconstrucción,TRUE,
+76.43,Otra reconstrucción de la mandíbula,cancer_oral,Reconstrucción,TRUE,
+76.46,Otra reconstrucción de otro hueso facial,cancer_oral,Reconstrucción,TRUE,
+29.4,Operación plástica de la faringe,cancer_oral,Reconstrucción,TRUE,

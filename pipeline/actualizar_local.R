@@ -12,6 +12,7 @@
 #    "ine": "C:/datos/estimaciones-y-proyecciones-2002-2035-comuna-y-area-urbana-y-rural.xlsx",
 #    "ipc": "C:/datos/Indicador.xls",
 #    "nacimientos_extra": ["C:/datos/nacidos_vivos_2026.csv"],
+#    "defunciones": "C:/datos/DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv",
 #    "anios_deis": [2001, 2025], "anios_grd": [2019, 2026]}
 #
 # Corre sobre una COPIA del repositorio: reescribe config/sources.yml de esa copia con rutas absolutas.
@@ -48,6 +49,11 @@ src$fuentes$egresos_deis$versiones <- por_anio(loc$deis_dir, loc$deis_patron %||
                                                loc$anios_deis %||% list(2001, NULL))
 src$fuentes$grd$versiones <- por_anio(loc$grd_dir, loc$grd_patron %||% "GRD_PUBLICO_{anio}.txt",
                                       loc$anios_grd %||% list(2019, NULL))
+# Defunciones DEIS (opcional): un archivo con todos los años, o una lista de archivos.
+if (!is.null(loc$defunciones) && !is.null(src$fuentes$defunciones_deis)) {
+  fd <- Filter(file.exists, unlist(loc$defunciones))
+  src$fuentes$defunciones_deis$versiones <- lapply(fd, function(f) list(version = basename(f), archivo = P(f)))
+}
 un <- function(f, v = "local") if (!is.null(f) && file.exists(f)) list(list(version = v, archivo = P(f))) else NULL
 # Parámetros: por defecto se usan los registrados en el repositorio (data-small/parametros/, actualizables desde
 # el panel). Las rutas locales solo se usan si el repositorio aún no tiene versión de esa fuente.
@@ -61,7 +67,8 @@ for (f in unlist(loc$nacimientos_extra)) {
 }
 n_deis <- length(src$fuentes$egresos_deis$versiones); n_grd <- length(src$fuentes$grd$versiones)
 if (!n_deis && !n_grd) stop("No encontré archivos DEIS ni GRD con las rutas y patrones indicados")
-message("Registrados: ", n_deis, " años DEIS, ", n_grd, " años GRD")
+message("Registrados: ", n_deis, " años DEIS, ", n_grd, " años GRD, ",
+        length(src$fuentes$defunciones_deis$versiones %||% list()), " archivo(s) de defunciones DEIS")
 yaml::write_yaml(src, "config/sources.yml", fileEncoding = "UTF-8")
 
 Sys.setenv(CMF_PERMITIR_SIN_EVENTOS = "1")

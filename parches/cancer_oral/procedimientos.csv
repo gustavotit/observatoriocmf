@@ -1,0 +1,28 @@
+codigo,descripcion,grupo,incluir,nota
+25.1,Escisión o destrucción de lesión o tejido de la lengua,Resección,TRUE,Escisión local de tumores pequeños; excluye biopsia (25.0)
+25.2,Glosectomía parcial,Resección,TRUE,
+25.3,Glosectomía completa,Resección,TRUE,
+25.4,Glosectomía radical,Resección,TRUE,
+24.31,Escisión de lesión o tejido de la encía,Resección,TRUE,
+27.31,Escisión o destrucción local de lesión del paladar óseo,Resección,TRUE,
+27.32,Escisión o destrucción amplia de lesión del paladar óseo,Resección,TRUE,
+27.42,Escisión amplia de lesión del labio,Resección,TRUE,
+27.43,Otra escisión de lesión o tejido del labio,Resección,TRUE,
+27.49,Otra escisión de la boca,Resección,TRUE,"Mucosa yugal, piso de boca, trígono"
+27.72,Escisión de la úvula,Resección,TRUE,
+28.2,Amigdalectomía sin adenoidectomía,Resección,TRUE,Orofaringe (diagnóstica o terapéutica)
+28.92,Escisión de lesión de amígdala y adenoides,Resección,TRUE,
+29.3,Escisión o destrucción de lesión o tejido de la faringe,Resección,TRUE,Incluye faringectomía parcial (29.33)
+76.31,Mandibulectomía parcial,Resección,TRUE,
+76.39,Ostectomía parcial de otro hueso facial,Resección,TRUE,Maxilectomía parcial
+76.41,Mandibulectomía total con reconstrucción simultánea,Resección,TRUE,
+76.42,Otra mandibulectomía total,Resección,TRUE,
+76.44,Ostectomía total de otro hueso facial con reconstrucción simultánea,Resección,TRUE,
+76.45,Otra ostectomía total de otro hueso facial,Resección,TRUE,
+40.3,Escisión de ganglios linfáticos regionales,Disección cervical,TRUE,
+40.4,Escisión radical de ganglios linfáticos cervicales,Disección cervical,TRUE,"Disección radical y radical modificada (40.40-40.42)"
+86.7,Injertos pediculados o colgajos,Reconstrucción,TRUE,"Colgajos locales, regionales y libres"
+27.57,Fijación de injerto pediculado o colgajo al labio y la boca,Reconstrucción,TRUE,
+76.43,Otra reconstrucción de la mandíbula,Reconstrucción,TRUE,
+76.46,Otra reconstrucción de otro hueso facial,Reconstrucción,TRUE,
+29.4,Operación plástica de la faringe,Reconstrucción,TRUE,

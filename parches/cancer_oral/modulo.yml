@@ -1,0 +1,44 @@
+# Cáncer oral y orofaríngeo. Aplicar con notebooks/parche_modulo.ipynb, MODULO = "cancer_oral".
+# Base: Ortega Ceavichay et al. Rev Med Chile 2023 (mortalidad 1955-2021, tasas crudas) y Ramírez et al. Rev Clin
+# Periodoncia Implantol Rehabil Oral 2015 (defunciones DEIS 2002-2010, C00-C14). Mejoras: sitios CIE-10 separando
+# cavidad oral de orofaringe (base de lengua, amígdala lingual y paladar blando pasan a orofaringe), tasas ajustadas
+# por edad, territorio, egresos DEIS, GRD con cirugía oncológica y valor GRD.
+- id: cancer_oral
+  color: "#925E9F"
+  tipo: eventos
+  nombre: Cáncer oral y orofaríngeo
+  descripcion: Mortalidad por causa básica (defunciones DEIS), egresos hospitalarios (DEIS, todos los prestadores) y hospitalización y cirugía mayor ambulatoria de la red pública (GRD) por cáncer de labio, cavidad oral y orofaringe, con sitios CIE-10, tasas ajustadas por edad, cirugía oncológica y valor GRD.
+  fuentes: [defunciones_deis, egresos_deis, grd]
+  posicion: {defunciones_deis: dx1, egresos_deis: dx1, grd: dx1}
+  actividades:
+    egresos_deis: [Hospitalización]
+    grd: [Hospitalización, CMA]
+  # Definición principal: labio, cavidad oral y orofaringe (C00-C06, C09-C10). Glándulas salivales (GBD C00-C08),
+  # resto de la faringe (series chilenas C00-C14) y huesos maxilofaciales quedan como sensibilidad seleccionable.
+  subgrupos_principales: [Labio, Lengua móvil, Encía, Piso de boca, Paladar duro y otras partes de la boca,
+                          Base de lengua y amígdala lingual, Amígdala, Paladar blando y úvula, "Orofaringe, otras partes"]
+  # Sitios sin superposición (la composición los apila).
+  agrupaciones:
+    Labio: [Labio]
+    Cavidad oral: [Lengua móvil, Encía, Piso de boca, Paladar duro y otras partes de la boca]
+    Orofaringe: [Base de lengua y amígdala lingual, Amígdala, Paladar blando y úvula, "Orofaringe, otras partes"]
+    Glándulas salivales mayores: [Glándulas salivales mayores]
+    Otras localizaciones de la faringe: ["Nasofaringe, hipofaringe y faringe no especificada"]
+    Huesos maxilofaciales: [Huesos de cráneo y cara, Mandíbula]
+  # Calzan con los tramos decenales del DEIS y con los quinquenios INE (tasa poblacional por grupo en las tres fuentes).
+  grupos_edad:
+    - {etiqueta: "0-39", min: 0, max: 39}
+    - {etiqueta: "40-59", min: 40, max: 59}
+    - {etiqueta: "60-79", min: 60, max: 79}
+    - {etiqueta: "80+", min: 80, max: 150}
+  metricas:
+    defunciones_deis: [ajustada, cruda, ajustada_chile, conteo]
+    egresos_deis: [cruda, ajustada_chile, egresos, conteo]
+    grd: [ajustada, cruda, egresos, conteo]
+  # Egresos GRD con algún procedimiento de dictionaries/cie9mc_procedimientos.csv del módulo.
+  indicador_proc: Cirugía oncológica
+  desagregar_mecanismo: false
+  estado: en_construccion
+  publicaciones:
+    - "Ramírez V, et al. Rev Clin Periodoncia Implantol Rehabil Oral. 2015;8(2):133-8 (defunciones DEIS 2002-2010, C00-C14; control)"
+    - "Ortega Ceavichay A, et al. Rev Med Chile. 2023;151(10):1303-8 (mortalidad 1955-2021, tasas crudas; control)"

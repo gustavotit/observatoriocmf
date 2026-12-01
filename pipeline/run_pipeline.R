@@ -37,7 +37,12 @@ if (accesibles > 0 && !nzchar(Sys.getenv("CMF_SOLO_FASE2"))) {
   bind <- function(k) rbindlist(lapply(results, `[[`, k), use.names = TRUE, fill = TRUE)
   eventos <- bind("eventos"); universo <- bind("universo"); totales <- bind("totales")
   qc <- unlist(lapply(results, `[[`, "qc"), recursive = FALSE)
-  save_cases(eventos, universo, totales, qc, root)
+  save_cases(eventos, universo, totales, qc, root, fuentes = names(results))
+  # Si se conservaron casos de otras fuentes, la fase 2 usa el conjunto completo guardado.
+  if (length(setdiff(sub("^casos_(.*)_[0-9]{4}.*$", "\\1", list.files(file.path(root, CASOS_DIR), "^casos_")), names(results)))) {
+    lc <- load_cases(root)
+    eventos <- lc$eventos; universo <- lc$universo; totales <- lc$totales; qc <- lc$qc
+  }
 } else if (has_cases(root)) {
   lc <- load_cases(root)
   eventos <- lc$eventos; universo <- lc$universo; totales <- lc$totales; qc <- lc$qc

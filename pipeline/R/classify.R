@@ -77,7 +77,9 @@ classify_module <- function(h, mod, fuente, dicts, cfg) {
   d[, prioridad := ifelse(subgrupo %in% principales, 1L, 2L)]
 
   # Filtros comunes: actividad (GRD; por defecto solo hospitalización) y rango de edad del módulo.
-  actividades <- unlist(mod_get(mod, "actividades", fuente)) %||% "Hospitalización"
+  # Las defunciones tienen su propia "actividad" (Defunción); los egresos, por defecto solo hospitalización.
+  act_def <- if (identical(cfg$sources[[fuente]]$rol, "defunciones")) "Defunción" else "Hospitalización"
+  actividades <- unlist(mod_get(mod, "actividades", fuente)) %||% act_def
   base <- if ("actividad" %in% names(ev)) ev$actividad %in% actividades else ev$hospitalizacion %in% TRUE
   # El rango de edad puede ser común o por fuente (p. ej. fisuras: DEIS < 1 año, GRD 0-4 años por el TRAMO_EDAD 2025).
   edad <- mod_get(mod, "edad", fuente)
@@ -155,6 +157,8 @@ classify_module <- function(h, mod, fuente, dicts, cfg) {
   if (!is.null(universo)) es_caso <- es_caso & universo
 
   idx <- which(es_caso)
+  # Sin procedimientos en la fuente (DEIS, defunciones) el número de procedimientos del módulo es desconocido, no 0.
+  if (is.null(h$proc)) n_proc <- rep(NA_integer_, n)
   sg <- d$subgrupo[best_row[idx]]
   sg[secundario[idx]] <- paste0(sg[secundario[idx]], SUFIJO_SECUNDARIO)
   casos <- data.table::data.table(idx = idx, subgrupo = sg,

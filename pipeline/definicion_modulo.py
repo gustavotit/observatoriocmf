@@ -19,6 +19,10 @@ TABLAS = {"diagnosticos.csv": "cie10_diagnosticos.csv", "procedimientos.csv": "c
           "controles.csv": "controles_publicaciones.csv"}
 
 
+# Columnas que un parche puede omitir (quedan vacías).
+OPCIONALES = {"sexo", "excluir_si_proc", "grupo", "nota"}
+
+
 def leer_csv(p):
     with open(p, encoding="utf-8-sig", newline="") as f:
         r = csv.DictReader(f)
@@ -63,7 +67,7 @@ def aplicar(parche, destino):
             r["modulo"] = r.get("modulo") or mid
             if r["modulo"] != mid:
                 raise ValueError(f"{origen}: hay filas de otro módulo ({r['modulo']})")
-        faltan = [c for c in campos if c not in (nuevas[0].keys() if nuevas else campos)]
+        faltan = [c for c in campos if c not in (nuevas[0].keys() if nuevas else campos) and c not in OPCIONALES]
         if faltan and nuevas:
             raise ValueError(f"{origen}: faltan las columnas {', '.join(faltan)}")
         shutil.copy(pd_, pd_.with_suffix(".csv.bak"))

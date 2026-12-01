@@ -42,6 +42,21 @@ grd:
   diagnosticos: {patron: "^DIAGNOSTICO_?[0-9]+$"}
   procedimientos: {patron: "^PROCEDIMIENTO_?[0-9]+$"}
 
+# Defunciones DEIS (DEFUNCIONES_FUENTE_DEIS_1990_{año}_CIFRAS_OFICIALES.csv, 27 columnas, Latin-1).
+# DIAG1 es la causa básica de muerte; EDAD_TIPO: 1 años, 2 meses, 3 días, 4 horas.
+defunciones_deis:
+  separador: ";"
+  anio: [ANO_DEF, ANIO_DEF, ANO_DEFUNCION]
+  fecha_defuncion: [FECHA_DEF, FECHA_DEFUNCION]
+  sexo: [GLOSA_SEXO, SEXO, COD_SEXO]
+  edad_tipo: [EDAD_TIPO, TIPO_EDAD]
+  edad: [EDAD_CANT, EDAD_CANTIDAD, EDAD]
+  comuna: [CODIGO_COMUNA_RESIDENCIA, COMUNA_RESIDENCIA, COD_COMUNA_RESIDENCIA, GLOSA_COMUNA_RESIDENCIA]
+  region: [GLOSA_REG_RES, CODIGO_REGION_RESIDENCIA, REGION_RESIDENCIA]
+  diag1: [DIAG1, CAUSA_BASICA]
+  diag2: [DIAG2]
+  lugar_defuncion: [LUGAR_DEFUNCION]
+
 poblacion_ine:
   region: [REGION, CUT_REGION, CODIGO_REGION]
   comuna: [COMUNA, CUT_COMUNA, CODIGO_COMUNA]
@@ -128,6 +143,9 @@ recodificar:
   # GRD: cirugía mayor ambulatoria (TIPO_ACTIVIDAD "CIRUGÍA MAYOR AMBULATORIA (CMA)"). Solo la cuentan los
   # módulos que la declaran en `actividades` (patología maxilar); el resto sigue siendo solo hospitalización.
   actividad_cma: [CIRUGIA MAYOR AMBULATORIA, CMA]
+  # Defunciones DEIS: EDAD_TIPO 1 = años; 2, 3 y 4 = meses, días y horas (edad 0).
+  edad_tipo_anios: ["1", ANOS, ANIOS]
+  edad_tipo_ignorado: ["0", IGNORADO]
   # Claves entre comillas: en YAML, No/Sí sin comillas pueden leerse como valores lógicos.
   intervencion:
     "Sí": ["1", SI, S]

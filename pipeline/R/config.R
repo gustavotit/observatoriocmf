@@ -15,6 +15,11 @@ load_config <- function(root = ".") {
 
 source_versions <- function(cfg, id) cfg$sources[[id]]$versiones %||% list()
 
+# Tipo de base de eventos para la armonización: "grd", "defunciones" o "deis" (egresos DEIS).
+source_kind <- function(src) {
+  if (identical(src$mapa_columnas, "grd")) "grd" else if (identical(src$rol, "defunciones")) "defunciones" else "deis"
+}
+
 sources_by_role <- function(cfg, role) {
   names(Filter(function(s) identical(s$rol, role), cfg$sources))
 }
@@ -23,10 +28,13 @@ event_modules <- function(cfg) {
   Filter(function(m) !identical(m$tipo, "territorial"), cfg$modules)
 }
 
+# Fuentes de eventos que pueden llevar un ajuste propio en un módulo ({egresos_deis: ..., grd: ..., defunciones_deis: ...}).
+FUENTES_EVENTOS <- c("egresos_deis", "grd", "defunciones_deis")
+
 # Ajuste de un módulo que puede ser común o por fuente ({egresos_deis: ..., grd: ...}).
 mod_get <- function(mod, key, fuente) {
   v <- mod[[key]]
-  if (is.list(v) && !is.null(names(v)) && any(names(v) %in% c("egresos_deis", "grd"))) v <- v[[fuente]]
+  if (is.list(v) && !is.null(names(v)) && any(names(v) %in% FUENTES_EVENTOS)) v <- v[[fuente]]
   v
 }
 

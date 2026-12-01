@@ -7,7 +7,10 @@
 run_controls <- function(cfg, out_dir = "inst/extdata") {
   f <- file.path(cfg$root, "dictionaries", "controles_publicaciones.csv")
   if (!file.exists(f)) return(invisible(NULL))
-  ctl <- data.table::fread(f, encoding = "UTF-8")
+  # fill: filas sin la columna final "sexo" (agregada después) se leen igual.
+  ctl <- data.table::fread(f, encoding = "UTF-8", fill = TRUE)
+  if (!"sexo" %in% names(ctl)) ctl[, sexo := NA_character_]
+  for (k in c("subgrupo", "sexo", "referencia")) data.table::set(ctl, j = k, value = as.character(ctl[[k]]))
   env <- new.env()
   for (r in list.files(file.path(cfg$root, "R"), pattern = "\\.R$", full.names = TRUE)) {
     eval(parse(file = r, encoding = "UTF-8", keep.source = FALSE), envir = env)
@@ -16,9 +19,13 @@ run_controls <- function(cfg, out_dir = "inst/extdata") {
   on.exit(options(old), add = TRUE)
   res <- lapply(seq_len(nrow(ctl)), function(i) {
     x <- ctl[i]
-    sg <- if (identical(x$subgrupo, "principales") || !nzchar(x$subgrupo)) NULL else x$subgrupo
+    # subgrupo: "principales" (definición por defecto), "todos", uno o varios separados por ";".
+    sg <- if (is.na(x$subgrupo) || identical(x$subgrupo, "principales") || !nzchar(x$subgrupo)) NULL
+          else trimws(strsplit(x$subgrupo, ";", fixed = TRUE)[[1]])
+    # sexo (opcional): "Hombre" o "Mujer"; vacío = ambos.
+    sx <- if ("sexo" %in% names(x) && !is.na(x$sexo) && nzchar(x$sexo)) x$sexo else NULL
     obtenido <- tryCatch({
-      q <- env$cmf_query(x$modulo, fuente = x$fuente, years = x$anio_desde:x$anio_hasta, subgrupo = sg,
+      q <- env$cmf_query(x$modulo, fuente = x$fuente, years = x$anio_desde:x$anio_hasta, subgrupo = sg, sexo = sx,
                          by = character(0), metric = x$metrica, suppress = FALSE)
       v <- if (x$metrica == "conteo") q$n else q$tasa
       if (!length(v)) NA_real_ else as.numeric(v[1])

@@ -30,7 +30,9 @@ tasas:
   por_universo: 1000
   poblacion_estandar: poblacion_estandar_oms
   calibrar_edad0_a_nacidos_vivos: yes
-  ajuste_edad_fuentes: grd
+  ajuste_edad_fuentes:
+  - grd
+  - defunciones_deis
   por_egresos: 100000
   estandar_chile_anios:
   - 2002

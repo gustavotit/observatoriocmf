@@ -45,18 +45,19 @@ norm_estilo <- function(estilo) {
 }
 
 # Etiqueta del eje: la del indicador (económico o de un estudio) o la de la métrica epidemiológica.
-eje_label <- function(meta) meta$etiqueta %||% metric_label(meta$metric, meta$por %||% 1e5)
+eje_label <- function(meta) meta$etiqueta %||% metric_label(meta$metric, meta$por %||% 1e5, cmf_unidad(meta$filtros$fuente))
 
-metric_label <- function(metric, por = 1e5) {
+metric_label <- function(metric, por = 1e5, unidad = "Egresos") {
   p <- format(por, big.mark = ".", decimal.mark = ",", scientific = FALSE)
+  totales <- if (unidad == "Defunciones") " defunciones totales" else " egresos totales"
   switch(metric,
-         conteo = "Egresos, n",
-         cruda = paste0("Egresos por ", p, " habitantes"),
-         ajustada = paste0("Egresos por ", p, " habitantes, ajustada por edad"),
-         ajustada_chile = paste0("Egresos por ", p, " habitantes, ajustada por edad"),
-         nacidos_vivos = paste0("Egresos por ", p, " nacidos vivos"),
-         universo = paste0("Egresos por ", p, " egresos del universo"),
-         egresos = paste0("Egresos por ", p, " egresos totales"))
+         conteo = paste0(unidad, ", n"),
+         cruda = paste0(unidad, " por ", p, " habitantes"),
+         ajustada = paste0(unidad, " por ", p, " habitantes, ajustada por edad"),
+         ajustada_chile = paste0(unidad, " por ", p, " habitantes, ajustada por edad"),
+         nacidos_vivos = paste0(unidad, " por ", p, " nacidos vivos"),
+         universo = paste0(unidad, " por ", p, " egresos del universo"),
+         egresos = paste0(unidad, " por ", p, totales))
 }
 
 # Pie de figura breve: la descripción completa de los filtros va en la cita y en el párrafo de métodos.
@@ -267,7 +268,7 @@ cmf_plot_composition <- function(q, estilo = "jama") {
   var <- setdiff(meta$by, "anio")[1]
   # En la dimensión económica se reparte el valor GRD (o los días cama), no los egresos.
   medida <- if (!is.null(meta$indicador)) eco_medida(meta$indicador) else "n"
-  ylab <- c(n = "Egresos, %", valor_grd = "Valor GRD, %", dias_estada = "Días cama, %")[[medida]]
+  ylab <- c(n = paste0(cmf_unidad(meta$filtros$fuente), ", %"), valor_grd = "Valor GRD, %", dias_estada = "Días cama, %")[[medida]]
   d <- data.table::copy(q)[!is.na(get(medida)) & !is.na(get(var))]
   if (var == "sexo") d <- d[get(var) %in% c("Hombre", "Mujer")]
   d[, m := get(medida)]
