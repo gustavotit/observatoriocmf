@@ -101,7 +101,14 @@ def publicar_en_repo(trabajo, repo):
             if d.exists():
                 shutil.rmtree(d)
             shutil.copytree(o, d)
-    print("Repositorio actualizado con inst/extdata y data-casos de la copia de trabajo")
+    # La app lee los YAML desde inst/extdata: se copian los vigentes del repositorio (p. ej. un módulo recién pasado
+    # a "disponible" en su parche, o referencias agregadas a la Biblioteca desde el panel), aunque no se haya
+    # vuelto a correr el pipeline.
+    for yml in ["modules.yml", "publicaciones.yml", "estudios_economicos.yml"]:
+        o = Path(repo) / "config" / yml
+        if o.exists():
+            shutil.copy2(o, Path(repo) / "inst" / "extdata" / yml)
+    print("Repositorio actualizado con inst/extdata y data-casos de la copia de trabajo (YAML del repositorio)")
 
 
 def zip_panel(trabajo, salida=None, nombre="datos_procesados_observatorio"):

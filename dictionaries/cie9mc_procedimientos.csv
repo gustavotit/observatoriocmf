@@ -52,6 +52,11 @@ codigo,descripcion,modulo,grupo,incluir,nota
 76.91,Injerto óseo en hueso facial,patologia_maxilar,Reconstrucción,TRUE,Descriptivo: no define caso
 76.92,Inserción de implante sintético en hueso facial,patologia_maxilar,Reconstrucción,TRUE,Descriptivo: no define caso
 76.6,Otra osteoplastia facial (osteotomías),patologia_maxilar,Osteotomía u osteoplastía facial,TRUE,Descriptivo: no define caso
+76.5,Artroplastía temporomandibular,atm,Artroplastía,TRUE,"Incluye condilectomía, eminectomía, discectomía, reposición discal y prótesis total; la CIE-9-MC no las separa"
+76.93,Reducción cerrada de luxación temporomandibular,atm,Reducción de luxación,TRUE,
+76.94,Reducción abierta de luxación temporomandibular,atm,Reducción de luxación,TRUE,
+76.95,Otra manipulación de la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,
+76.96,Inyección de sustancia terapéutica en la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,Artrocentesis con infiltración
 25.1,Escisión o destrucción de lesión o tejido de la lengua,cancer_oral,Resección,TRUE,Escisión local de tumores pequeños; excluye biopsia (25.0)
 25.2,Glosectomía parcial,cancer_oral,Resección,TRUE,
 25.3,Glosectomía completa,cancer_oral,Resección,TRUE,
@@ -79,8 +84,3 @@ codigo,descripcion,modulo,grupo,incluir,nota
 76.43,Otra reconstrucción de la mandíbula,cancer_oral,Reconstrucción,TRUE,
 76.46,Otra reconstrucción de otro hueso facial,cancer_oral,Reconstrucción,TRUE,
 29.4,Operación plástica de la faringe,cancer_oral,Reconstrucción,TRUE,
-76.5,Artroplastía temporomandibular,atm,Artroplastía,TRUE,"Incluye condilectomía, eminectomía, discectomía, reposición discal y prótesis total; la CIE-9-MC no las separa"
-76.93,Reducción cerrada de luxación temporomandibular,atm,Reducción de luxación,TRUE,
-76.94,Reducción abierta de luxación temporomandibular,atm,Reducción de luxación,TRUE,
-76.95,Otra manipulación de la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,
-76.96,Inyección de sustancia terapéutica en la articulación temporomandibular,atm,Manipulación o infiltración,TRUE,Artrocentesis con infiltración

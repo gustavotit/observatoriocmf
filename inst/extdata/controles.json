@@ -350,6 +350,48 @@
     "estado": "coincide"
   },
   {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "principales",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 6691,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: semilla v1 (K07.6 + S03.0, diagnóstico principal); el parche no cambia el DEIS",
+    "sexo": "",
+    "obtenido": 6691,
+    "estado": "coincide"
+  },
+  {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "Trastornos de la ATM",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 5936,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: K07.6 en la semilla v1",
+    "sexo": "",
+    "obtenido": 5936,
+    "estado": "coincide"
+  },
+  {
+    "modulo": "atm",
+    "fuente": "egresos_deis",
+    "metrica": "conteo",
+    "subgrupo": "Luxación aguda de la ATM",
+    "anio_desde": 2001,
+    "anio_hasta": 2025,
+    "valor": 755,
+    "tolerancia": 0,
+    "referencia": "ATM DEIS: S03.0 en la semilla v1",
+    "sexo": "",
+    "obtenido": 755,
+    "estado": "coincide"
+  },
+  {
     "modulo": "cancer_oral",
     "fuente": "defunciones_deis",
     "metrica": "conteo",
@@ -530,47 +572,5 @@
     "referencia": "Ortega Ceavichay 2023, Discusión: tasa cruda 2021 (INE, población de los anuarios)",
     "sexo": "",
     "estado": "sin datos"
-  },
-  {
-    "modulo": "atm",
-    "fuente": "egresos_deis",
-    "metrica": "conteo",
-    "subgrupo": "principales",
-    "anio_desde": 2001,
-    "anio_hasta": 2025,
-    "valor": 6691,
-    "tolerancia": 0,
-    "referencia": "ATM DEIS: semilla v1 (K07.6 + S03.0, diagnóstico principal); el parche no cambia el DEIS",
-    "sexo": "",
-    "obtenido": 6691,
-    "estado": "coincide"
-  },
-  {
-    "modulo": "atm",
-    "fuente": "egresos_deis",
-    "metrica": "conteo",
-    "subgrupo": "Trastornos de la ATM",
-    "anio_desde": 2001,
-    "anio_hasta": 2025,
-    "valor": 5936,
-    "tolerancia": 0,
-    "referencia": "ATM DEIS: K07.6 en la semilla v1",
-    "sexo": "",
-    "obtenido": 5936,
-    "estado": "coincide"
-  },
-  {
-    "modulo": "atm",
-    "fuente": "egresos_deis",
-    "metrica": "conteo",
-    "subgrupo": "Luxación aguda de la ATM",
-    "anio_desde": 2001,
-    "anio_hasta": 2025,
-    "valor": 755,
-    "tolerancia": 0,
-    "referencia": "ATM DEIS: S03.0 en la semilla v1",
-    "sexo": "",
-    "obtenido": 755,
-    "estado": "coincide"
   }
 ]

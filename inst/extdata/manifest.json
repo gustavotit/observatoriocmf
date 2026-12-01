@@ -1,15 +1,15 @@
 {
   "version": "1.0.0",
-  "construido": "2026-12-01 15:49:59 UTC",
+  "construido": "2026-12-01 17:15:42 UTC",
   "commit": null,
   "formato": "csv",
   "tablas": {
-    "cubo": 209138,
+    "cubo": 217982,
     "universo": 87873,
     "totales": 12373,
-    "estada": 976,
+    "estada": 1264,
     "severidad": 35,
-    "conteos_comuna": 92340,
+    "conteos_comuna": 100305,
     "poblacion": 35496,
     "poblacion_edad0": 986,
     "ipc": 9,
@@ -404,7 +404,24 @@
     },
     "defunciones_deis": {
       "nombre": "Defunciones por causa, datos abiertos (DEIS-MINSAL), causa básica",
-      "versiones": []
+      "versiones": [
+        {
+          "version": "DEFUNCIONES_FUENTE_DEIS_2024_2026_CIFRAS_OFICIALES.csv",
+          "anios": null,
+          "url": null,
+          "archivo": "DEFUNCIONES_FUENTE_DEIS_2024_2026_CIFRAS_OFICIALES.csv",
+          "sha256": null,
+          "fecha_carga": null
+        },
+        {
+          "version": "DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv",
+          "anios": null,
+          "url": null,
+          "archivo": "DEFUNCIONES_FUENTE_DEIS_1990_2023_CIFRAS_OFICIALES.csv",
+          "sha256": null,
+          "fecha_carga": null
+        }
+      ]
     },
     "poblacion_ine": {
       "nombre": "Estimaciones y proyecciones de población 2002-2035 por comuna y área (INE, base Censo 2017)",
@@ -496,5 +513,5 @@
     "defunciones_deis": []
   },
   "n_errores": 0,
-  "n_advertencias": 3
+  "n_advertencias": 5
 }

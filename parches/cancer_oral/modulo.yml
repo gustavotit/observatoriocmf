@@ -38,7 +38,7 @@
   # Egresos GRD con algún procedimiento de dictionaries/cie9mc_procedimientos.csv del módulo.
   indicador_proc: Cirugía oncológica
   desagregar_mecanismo: false
-  estado: en_construccion
+  estado: disponible
   publicaciones:
     - "Ramírez V, et al. Rev Clin Periodoncia Implantol Rehabil Oral. 2015;8(2):133-8 (defunciones DEIS 2002-2010, C00-C14; control)"
     - "Ortega Ceavichay A, et al. Rev Med Chile. 2023;151(10):1303-8 (mortalidad 1955-2021, tasas crudas; control)"

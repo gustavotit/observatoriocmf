@@ -66,6 +66,13 @@ K07.4,Maloclusión de tipo no especificado,anomalias_dentofaciales,Anomalías de
 K07.5,Anomalías dentofaciales funcionales,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.8,Otras anomalías dentofaciales,anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
 K07.9,"Anomalía dentofacial, no especificada",anomalias_dentofaciales,Anomalías dentofaciales,TRUE,FALSE,,Semilla: revisar
+K07.6,Trastornos de la articulación temporomaxilar,atm,Trastornos de la ATM,TRUE,FALSE,,"En la CIE-10 OMS incluye anquilosis, desarreglo interno, síndrome de dolor-disfunción y luxación recurrente o habitual"
+S03.0,Luxación del maxilar,atm,Luxación aguda de la ATM,TRUE,FALSE,,"También en trauma GRD (otras lesiones faciales, cualquier posición): no sumar ambos módulos"
+K10.8,Otras enfermedades especificadas de los maxilares,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con 76.5 o 76.93-76.96: hiperplasia condílea. Sin procedimiento queda fuera (displasia fibrosa, exostosis, querubismo)"
+K07.0,Anomalías evidentes del tamaño de los maxilares,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: hiperplasia o hipoplasia condílea codificada como anomalía dentofacial"
+K07.1,Anomalías de la relación maxilobasilar,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: asimetría mandibular por hiperplasia condílea"
+K07.8,Otras anomalías dentofaciales,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM
+K07.9,"Anomalía dentofacial, no especificada",atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM
 C00,Tumor maligno del labio,cancer_oral,Labio,TRUE,FALSE,,Labio y cavidad oral (C00-C06): GLOBOCAN y CIE-O
 C02.0,Tumor maligno de la cara dorsal de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,Dos tercios anteriores
 C02.1,Tumor maligno del borde de la lengua,cancer_oral,Lengua móvil,TRUE,FALSE,,
@@ -93,10 +100,3 @@ C13,Tumor maligno de la hipofaringe,cancer_oral,"Nasofaringe, hipofaringe y fari
 C14,"Tumor maligno de otros sitios y de los mal definidos del labio, de la cavidad bucal y de la faringe",cancer_oral,"Nasofaringe, hipofaringe y faringe no especificada",TRUE,FALSE,,Sensibilidad: C00-C14
 C41.0,Tumor maligno de los huesos del cráneo y de la cara,cancer_oral,Huesos de cráneo y cara,TRUE,FALSE,,"Sensibilidad: sobre todo sarcomas, incluye base de cráneo"
 C41.1,Tumor maligno del hueso del maxilar inferior,cancer_oral,Mandíbula,TRUE,FALSE,,Sensibilidad: sobre todo sarcomas
-K07.6,Trastornos de la articulación temporomaxilar,atm,Trastornos de la ATM,TRUE,FALSE,,"En la CIE-10 OMS incluye anquilosis, desarreglo interno, síndrome de dolor-disfunción y luxación recurrente o habitual"
-S03.0,Luxación del maxilar,atm,Luxación aguda de la ATM,TRUE,FALSE,,"También en trauma GRD (otras lesiones faciales, cualquier posición): no sumar ambos módulos"
-K10.8,Otras enfermedades especificadas de los maxilares,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con 76.5 o 76.93-76.96: hiperplasia condílea. Sin procedimiento queda fuera (displasia fibrosa, exostosis, querubismo)"
-K07.0,Anomalías evidentes del tamaño de los maxilares,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: hiperplasia o hipoplasia condílea codificada como anomalía dentofacial"
-K07.1,Anomalías de la relación maxilobasilar,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,"Solo GRD, con cirugía de ATM: asimetría mandibular por hiperplasia condílea"
-K07.8,Otras anomalías dentofaciales,atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM
-K07.9,"Anomalía dentofacial, no especificada",atm,Cirugía de ATM con otro diagnóstico,TRUE,TRUE,,Solo GRD con cirugía de ATM
