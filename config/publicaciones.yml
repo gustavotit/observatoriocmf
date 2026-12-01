@@ -193,3 +193,17 @@ articulos:
     periodo: "2014-2017"
     casos: 127
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "nacional"
+    modulo: "trauma"
+    autores: "Espinosa L, Faúndez C, Sandoval C, Tirado S, Roa I"
+    anio: 2019
+    titulo: "Lesiones Oro-maxilofaciales en el Servicio Médico Legal de Curicó, Chile: Estudio descriptivo"
+    revista: "Int. J. Odontostomat."
+    referencia: "13(4):379-384"
+    doi: "10.4067/s0718-381x2019000400379"
+    estado: "publicado"
+    region: "O'Higgins"
+    periodo: "2017-2018"
+    casos: 306
+    diseno: "retrospectivo; auditoria de fichas"
