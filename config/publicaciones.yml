@@ -472,3 +472,18 @@ articulos:
     periodo: "2012-2023"
     casos: 178
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Martínez C, Hernández M, Martínez B, Adorno D"
+    anio: 2016
+    titulo: "Frecuencia de displasia epitelial y carcinoma escamoso en mucosa oral y orofaríngea en Chile, entre los años 1990 y 2009"
+    revista: "Rev. méd. Chile"
+    referencia: "144(2):169-174"
+    doi: "10.4067/s0034-98872016000200004"
+    estado: "publicado"
+    institucion: "Facultad de Odontologia, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1990-2009"
+    casos: 389
+    diseno: "retrospectivo; auditoria de fichas"
