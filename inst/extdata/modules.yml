@@ -261,7 +261,7 @@ modulos:
       egresos_deis: [cruda, egresos, ajustada_chile, conteo]
       grd: [cruda, ajustada, egresos, conteo]
     desagregar_mecanismo: false
-    estado: en_construccion
+    estado: disponible
     publicaciones:
       - "[Hospitalizaciones y cirugía de la articulación temporomandibular en Chile: DEIS 2001-2025 y GRD 2019-2025]"
 
