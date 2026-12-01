@@ -457,3 +457,18 @@ articulos:
     region: "Nacional"
     periodo: "1955-2002"
     diseno: "Instituto Nacional de Estadisticas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Carvajal V F, Cardemil F, Vásquez BP, Oliva CE, Barría TA, Bruna MA, et al"
+    anio: 2024
+    titulo: "Epidemiological and clinical description of patients with oropharyngeal cancer treated in a public oncology referral hospital in Chile"
+    revista: "ecancer Journal"
+    referencia: "18:1685"
+    doi: "10.3332/ecancer.2024.1685"
+    estado: "publicado"
+    institucion: "Instituto Nacional del Cancer"
+    region: "Metropolitana"
+    periodo: "2012-2023"
+    casos: 178
+    diseno: "retrospectivo; auditoria de fichas"
