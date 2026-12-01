@@ -385,3 +385,18 @@ articulos:
     periodo: "2017-2022"
     casos: 368
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Vázquez J, Secchi A, Astorga F, Moreno J, Amorin P"
+    anio: 2021
+    titulo: "Descripción y Caracterización de las Fracturas Mandibulares Atendidas en un Servicio de Urgencia de un Hospital Público de Santiago, Chile"
+    revista: "Int. J. Odontostomat."
+    referencia: "15(1):278-285"
+    doi: "10.4067/s0718-381x2021000100278"
+    estado: "publicado"
+    institucion: "Hospital Barros Luco Trudeau"
+    region: "Metropolitana"
+    periodo: "2018-2019"
+    casos: 57
+    diseno: "retrospectivo; auditoria de fichas"
