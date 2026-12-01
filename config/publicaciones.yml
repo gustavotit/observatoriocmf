@@ -415,3 +415,18 @@ articulos:
     periodo: "2016-2017"
     casos: 2485
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Zapata S, Pacheco C, Núñez C, Gazitúa G, Cerda P"
+    anio: 2015
+    titulo: "Epidemiología de las fracturas mandibulares tratadas quirúrgicamente en el Instituto Traumatológico de Santiago (Chile): 10 años de revisión"
+    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    referencia: "37(3):138-143"
+    doi: "10.1016/j.maxilo.2013.09.001"
+    estado: "publicado"
+    institucion: "Instituto Traumatológico Dr. Teodoro Gebauer"
+    region: "Metropolitana"
+    periodo: "2001-2010"
+    casos: 240
+    diseno: "retrospectivo; auditoria de fichas"
