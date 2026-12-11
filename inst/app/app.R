@@ -83,7 +83,8 @@ h1, h2, h3, h4, h5, .navbar, .btn, label, .control-label, .form-control, .form-s
 h1, h2, h3 { font-weight:700; letter-spacing:-.025em; }
 .navbar { background:#fff !important; border-bottom:1px solid var(--regla); }
 .navbar .navbar-brand { font-weight:800; letter-spacing:-.02em; color:var(--tinta) !important; display:flex; align-items:center; gap:10px; }
-.navbar .navbar-brand .sello { width:14px; height:28px; background:var(--mod); transition:background .3s; border-radius:28px 0 0 28px !important; display:inline-block; }
+.navbar .navbar-brand .sello { display:inline-block; height:34px; width:auto; flex:none; }
+.navbar .navbar-brand .sello .medio { fill:var(--mod); transition:fill .3s; }
 .navbar .nav-link { font-size:.86rem; font-weight:600; color:var(--tinta) !important; }
 .navbar .nav-link.active { box-shadow: inset 0 -3px 0 var(--mod); transition:box-shadow .3s; }
 .rotulo { font-family:var(--serif) !important; font-size:.8rem; letter-spacing:.08em; text-transform:uppercase; color:var(--gris); }
@@ -543,11 +544,20 @@ perdida_ui <- function() {
 
 ui <- page_navbar(
   id = "nav",
-  title = tags$span(tags$span(class = "sello"), "Observatorio CMF Chile"),
+  title = tags$span(
+    HTML('<svg class="sello" viewBox="22 -2 26 100" aria-hidden="true"><rect x="26" y="2" width="4" height="92" fill="#141414"/><path d="M30 6 A14 14 0 0 1 30 34 Z" fill="#141414"/><path class="medio" d="M30 34 A14 14 0 0 1 30 62 Z"/><path d="M30 62 A14 14 0 0 1 30 90 Z" fill="#141414"/></svg>'),
+    "Observatorio CMF Chile"),
   theme = tema, fillable = FALSE,
-  header = tags$head(tags$style(HTML(css)), tags$script(HTML(
+  header = tags$head(
+    tags$link(rel = "icon", href = "favicon.svg", type = "image/svg+xml", id = "favicon"),
+    tags$link(rel = "icon", href = "favicon.ico", sizes = "any"),
+    tags$link(rel = "apple-touch-icon", href = "apple-touch-icon.png"),
+    tags$style(HTML(css)), tags$script(HTML(
     "Shiny.addCustomMessageHandler('color_mod', function(x) {
-       var r = document.documentElement.style; r.setProperty('--mod', x.color); r.setProperty('--mod-tinte', x.tinte); });
+       var r = document.documentElement.style; r.setProperty('--mod', x.color); r.setProperty('--mod-tinte', x.tinte);
+       var ico = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" fill=\"#141414\"/><rect x=\"12.5\" y=\"1.5\" width=\"2.5\" height=\"29\" fill=\"#fff\"/><path d=\"M15 2.5 A4.5 4.5 0 0 1 15 11.5 Z\" fill=\"#fff\"/><path d=\"M15 11.5 A4.5 4.5 0 0 1 15 20.5 Z\" fill=\"' + x.color + '\"/><path d=\"M15 20.5 A4.5 4.5 0 0 1 15 29.5 Z\" fill=\"#fff\"/></svg>';
+       var f = document.getElementById('favicon'); if (f) f.href = 'data:image/svg+xml,' + encodeURIComponent(ico);
+       if (window.parent !== window) window.parent.postMessage({ tipo: 'color_mod', color: x.color }, '*'); });
      Shiny.addCustomMessageHandler('set_dimension', function(x) { Shiny.setInputValue('dimension', x); });
      Shiny.addCustomMessageHandler('preg_limpiar', function(x) { var e = document.getElementById('preg_texto'); if (e) e.value = ''; });"))),
   nav_panel("Inicio", value = "inicio", home_ui),
