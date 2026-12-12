@@ -83,7 +83,7 @@ h1, h2, h3, h4, h5, .navbar, .btn, label, .control-label, .form-control, .form-s
 h1, h2, h3 { font-weight:700; letter-spacing:-.025em; }
 .navbar { background:#fff !important; border-bottom:1px solid var(--regla); }
 .navbar .navbar-brand { font-weight:800; letter-spacing:-.02em; color:var(--tinta) !important; display:flex; align-items:center; gap:10px; }
-.navbar .navbar-brand .sello { display:inline-block; height:34px; width:auto; flex:none; }
+.navbar .navbar-brand .sello { display:inline-block; height:40px; width:auto; flex:none; }
 .navbar .navbar-brand .sello .medio { fill:var(--mod); transition:fill .3s; }
 .navbar .nav-link { font-size:.86rem; font-weight:600; color:var(--tinta) !important; }
 .navbar .nav-link.active { box-shadow: inset 0 -3px 0 var(--mod); transition:box-shadow .3s; }
@@ -103,6 +103,10 @@ h1, h2, h3 { font-weight:700; letter-spacing:-.025em; }
 .lamina { margin:0; }
 .lamina img { display:block; width:100%; max-height:560px; object-fit:contain; object-position:left top; background:#fff; }
 .lamina figcaption { font-size:.86rem; line-height:1.45; color:var(--gris); margin-top:10px; max-width:46ch; }
+.patrocinio { margin-top:32px; }
+.patrocinio .logos { display:flex; flex-wrap:wrap; align-items:center; gap:32px; margin-top:12px; }
+.patrocinio img { display:block; height:64px; width:auto; }
+.nota-patrocinio { color:var(--gris); margin-top:18px; }
 .cifras { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); margin-top:28px; }
 .cifras > div { padding:12px 18px 4px 0; border-top:1px solid var(--regla); margin-right:18px; }
 .cifra { font-family:var(--sans); font-size:2.3rem; font-weight:700; letter-spacing:-.03em; line-height:1.05; }
@@ -334,12 +338,23 @@ js_autocompletar <- "
   });
 })();
 "
+# Patrocinios institucionales: para sumar otra sociedad, agrega su logo a www/ y una entrada aquí.
+patrocinios <- list(
+  list(nombre = "Sociedad Chilena de Salud Pública Oral", sigla = "SOCHISPO", logo = "patrocinio_sochispo.svg")
+)
+patrocinio_nombres <- paste(vapply(patrocinios, function(x) paste0("la ", x$nombre, " (", x$sigla, ")"), ""), collapse = " y ")
+patrocinio_ui <- if (length(patrocinios)) div(class = "patrocinio",
+  div(class = "rotulo", "Con el patrocinio institucional de"),
+  div(class = "logos", lapply(patrocinios, function(x)
+    tags$img(src = x$logo, alt = paste0(x$nombre, " (", x$sigla, ")")))))
+
 home_ui <- div(class = "pagina",
   div(class = "portada",
     div(class = "texto",
       div(
         h1("Epidemiología craneomaxilofacial de Chile"),
-        p(class = "bajada", "Egresos hospitalarios del DEIS y episodios GRD de la red pública, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce.")),
+        p(class = "bajada", "Egresos hospitalarios del DEIS y episodios GRD de la red pública, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
+        patrocinio_ui),
       div(class = "cifras",
         div(div(class = "rotulo", "Egresos clasificados"), div(class = "cifra", fmt_num(n_total))),
         div(div(class = "rotulo", "Período"), div(class = "cifra", paste(anios_disp, collapse = "-"))),
@@ -597,6 +612,7 @@ ui <- page_navbar(
     div(class = "pagina",
       h2("Cómo citar"),
       div(class = "bloque-cita", cmf_cite()),
+      if (length(patrocinios)) p(class = "nota-patrocinio", paste0("Con el patrocinio institucional de ", patrocinio_nombres, ".")),
       if (!is.null(pub$repositorio)) p(tags$a(href = pub$repositorio, "Repositorio y paquete R")))),
   nav_panel("Biblioteca", value = "biblioteca", biblioteca_ui),
   nav_spacer(),
