@@ -14,7 +14,7 @@
 # K07.3 (posición dentaria) queda fuera y K07.6 está en ATM. Los K07.0, K07.1, K07.8 y K07.9 con cirugía de ATM
 # también cuentan en el subgrupo GRD "Cirugía de ATM con otro diagnóstico" de ATM: no sumar ambos módulos.
 - id: anomalias_dentofaciales
-  color: "#80796B"          # color del módulo (pestaña y series de una sola línea)
+  color: "#0072B5"          # color del módulo (pestaña y series de una sola línea)
   tipo: eventos
   nombre: Anomalías dentofaciales y cirugía ortognática
   descripcion: Hospitalizaciones por anomalías dentofaciales como diagnóstico principal (DEIS 2001-2025, prestadores públicos y privados, como aproximación a la cirugía ortognática) y cirugía ortognática en la red pública (GRD 2019-2025, hospitalización y cirugía mayor ambulatoria, anomalía dentofacial con osteotomía), con valor GRD por episodio.

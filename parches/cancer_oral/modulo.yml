@@ -4,7 +4,7 @@
 # cavidad oral de orofaringe (base de lengua, amígdala lingual y paladar blando pasan a orofaringe), tasas ajustadas
 # por edad, territorio, egresos DEIS, GRD con cirugía oncológica y valor GRD.
 - id: cancer_oral
-  color: "#925E9F"
+  color: "#7A2048"
   tipo: eventos
   nombre: Cáncer oral y orofaríngeo
   descripcion: Mortalidad por causa básica (defunciones DEIS), egresos hospitalarios (DEIS, todos los prestadores) y hospitalización y cirugía mayor ambulatoria de la red pública (GRD) por cáncer de labio, cavidad oral y orofaringe, con sitios CIE-10, tasas ajustadas por edad, cirugía oncológica y valor GRD.

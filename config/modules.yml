@@ -184,7 +184,7 @@ modulos:
       - "[Patología quirúrgica maxilar en Chile: egresos DEIS 2001-2025 y cirugía mayor ambulatoria GRD 2019-2025]"
 
   - id: cancer_oral
-    color: "#925E9F"
+    color: "#7A2048"
     tipo: eventos
     nombre: Cáncer oral y orofaríngeo
     descripcion: Mortalidad por causa básica (defunciones DEIS), egresos hospitalarios (DEIS, todos los prestadores) y hospitalización y cirugía mayor ambulatoria de la red pública (GRD) por cáncer de labio, cavidad oral y orofaringe, con sitios CIE-10, tasas ajustadas por edad, cirugía oncológica y valor GRD.
@@ -224,7 +224,7 @@ modulos:
       - "Ortega Ceavichay A, et al. Rev Med Chile. 2023;151(10):1303-8 (mortalidad 1955-2021, tasas crudas; control)"
 
   - id: anomalias_dentofaciales
-    color: "#80796B"          # color del módulo (pestaña y series de una sola línea)
+    color: "#0072B5"          # color del módulo (pestaña y series de una sola línea)
     tipo: eventos
     nombre: Anomalías dentofaciales y cirugía ortognática
     descripcion: Hospitalizaciones por anomalías dentofaciales como diagnóstico principal (DEIS 2001-2025, prestadores públicos y privados, como aproximación a la cirugía ortognática) y cirugía ortognática en la red pública (GRD 2019-2025, hospitalización y cirugía mayor ambulatoria, anomalía dentofacial con osteotomía), con valor GRD por episodio.
