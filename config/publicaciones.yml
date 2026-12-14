@@ -397,3 +397,18 @@ articulos:
     periodo: "2012-2023"
     casos: 178
     diseno: "retrospectivo; auditoría de fichas clinicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Araya J, Martinez R, Niklander S, Marshall M, Esguep A"
+    anio: 2015
+    titulo: "Incidence and prevalence of salivary gland tumours in Valparaiso, Chile"
+    revista: "Med Oral"
+    referencia: "20(5):e532-e539"
+    doi: "10.4317/medoral.20337"
+    estado: "publicado"
+    institucion: "Hospital Dr. Gustavo Fricke, Hospital Carlos van Buren, Hospital Naval NEF and the Histopathology Laboratory of the Dentistry Faculty of Universidad Andrés Bello"
+    region: "Valparaíso"
+    periodo: "2000-2011"
+    casos: 279
+    diseno: "retrospectivo; auditoría de fichas clínicas"
