@@ -352,6 +352,7 @@ articulos:
     doi: "10.4067/s0034-98872005000500007"
     estado: "publicado"
     region: "Varias regiones"
+    periodo: "1969-2002"
     diseno: "Instituto Nacional de Estadisticas"
 
   - tipo: "nacional"
