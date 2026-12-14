@@ -1,76 +1,64 @@
 # Biblioteca de epidemiología CMF de Chile (pestaña "Biblioteca" de la app). Se agrega y quita desde el panel de
 # administración (pestaña Biblioteca, con autocompletado por DOI) y basta "Solo redesplegar": no recalcula datos.
 #
-# Campos:
+# Campos (en este orden; los vacíos se omiten):
 #   tipo         observatorio (lo reproduce un módulo) | serie_hospitalaria | nacional | revision
 #   modulo       ámbito del observatorio (id de config/modules.yml), opcional
-#   autores      Vancouver (hasta 6 y "et al"); anio; titulo; revista (abreviatura NLM)
+#   autores      Vancouver (hasta 6 y "et al"); anio; titulo (idioma original, sin punto final); revista (abreviatura NLM)
 #   referencia   volumen(número):páginas o número de artículo; doi (sin https://doi.org/); pmid
 #   estado       publicado | aceptado | en prensa
 #   institucion  hospital o centro (series hospitalarias); region; periodo de los datos; casos (n)
 #   diseno       diseño y fuente, en una línea; datos: fuente y período que reproduce el módulo
 # Un artículo sin doi se muestra sin enlace. Los manuscritos en revisión quedan comentados hasta que se publiquen.
+# Orden: por módulo; dentro de cada uno, observatorio, nacional y series hospitalarias, del más reciente al más antiguo.
 
 articulos:
-  - tipo: observatorio
-    modulo: trauma
+
+  # ---- Trauma ------------------------------------------------------------------------------------------------------
+
+  - tipo: "observatorio"
+    modulo: "trauma"
     autores: "Sáenz-Ravello G, Carrasco García P, Sáenz-Ravello L, Fisher EL"
     anio: 2026
     titulo: "Epidemiology of Craniomaxillofacial Trauma in Chile: A Systematic Review and 24-Year Nationwide Interrupted Time-Series Analysis"
     revista: "Craniomaxillofac Trauma Reconstr"
     referencia: "19(3):32"
     doi: "10.3390/cmtr19030032"
-    estado: publicado
-    datos: "DEIS 2001-2024"
+    pmid: "42496258"
+    estado: "publicado"
     region: "Nacional"
-
-  # - modulo: trauma
-  #   autores: "Sáenz-Ravello G, Carrasco García P, Sáenz-Ravello L, Fisher EL"
-  #   anio: 2027
-  #   titulo: "Epidemiology of Craniomaxillofacial Trauma in Chile: A Systematic Review and 24-Year Nationwide Interrupted Time-Series Analysis"
-  #   revista: ""
-  #   referencia: ""
-  #   doi: null
-  #   estado: publicado
-  #   datos: "GRD 2019-2025"
-
-  # - modulo: infecciones
-  #   autores: "Sáenz-Ravello G, Sáenz-Ravello L, Fisher EL"
-  #   anio: 2027
-  #   titulo: "National Trends in Hospitalizations for Head and Neck Infections in Chile, 2002-2025"
-  #   revista: ""
-  #   referencia: ""
-  #   doi: null
-  #   estado: publicado
-  #   datos: "DEIS 2002-2025"
-
-  # - modulo: oferta
-  #   autores: "Sáenz-Ravello G, Fisher EL"
-  #   anio: 2027
-  #   titulo: "Is greater oral and maxillofacial surgery staffing associated with shorter waiting lists? A nationwide ecological study of Chilean public health services"
-  #   revista: ""
-  #   referencia: ""
-  #   doi: null
-  #   estado: publicado
-  #   datos: "RNPI (Transparencia) y Visor Ciudadano LE, 2026"
+    datos: "DEIS 2001-2024"
 
   - tipo: "observatorio"
     modulo: "trauma"
     autores: "Sáenz-Ravello G, Sáenz-Ravello L, Fisher EL"
     anio: 2026
     titulo: "Economic Burden of Facial Trauma in Chile’s Public Hospitals: Hospital Resource Use and Productivity Loss, 2019–2025"
-    revista: "Craniomaxillofac. Trauma Reconstr."
+    revista: "Craniomaxillofac Trauma Reconstr"
     referencia: "19(4):47"
     doi: "10.3390/cmtr19040047"
     estado: "publicado"
+    region: "Nacional"
     datos: "GRD 2019-2025"
+
+  # Pendiente: el título repetía el del artículo DEIS; reemplazar por el del artículo GRD cuando exista.
+  # - tipo: "observatorio"
+  #   modulo: "trauma"
+  #   autores: "Sáenz-Ravello G, Carrasco García P, Sáenz-Ravello L, Fisher EL"
+  #   anio: 2027
+  #   titulo: ""
+  #   revista: ""
+  #   referencia: ""
+  #   estado: "publicado"
+  #   region: "Nacional"
+  #   datos: "GRD 2019-2025"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Cortez C, Ulloa C, Moris H, Valladares S"
     anio: 2026
     titulo: "Epidemiology of Maxillofacial Fractures over a 5-Year Period in a Chilean Population: A Study Based on the AO CMF Level 2 Classification System"
-    revista: "Craniomaxillofac. Trauma Reconstr."
+    revista: "Craniomaxillofac Trauma Reconstr"
     referencia: "19(4):44"
     doi: "10.3390/cmtr19040044"
     estado: "publicado"
@@ -78,116 +66,125 @@ articulos:
     region: "Metropolitana"
     periodo: "2020-2024"
     casos: 479
-    diseno: "retrospectivo; auditoria de fichas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "fisuras"
-    autores: "Cordero E, Martínez G, Espinoza I, Pantoja R"
-    anio: 2021
-    titulo: "Estudio Retrospectivo de Fisuras Labio-Máxilo-Palatina en Chile, 12 Años de Seguimiento"
-    revista: "Int. J. Odontostomat."
-    referencia: "15(1):88-93"
-    doi: "10.4067/s0718-381x2021000100088"
-    estado: "publicado"
-    institucion: "Hospital Clínico San Borja Arriarán"
-    region: "Metropolitana"
-    periodo: "2005-2017"
-    casos: 255
-    diseno: "retrospectivo; auditoria fichas"
-
-  - tipo: "nacional"
-    modulo: "fisuras"
-    autores: "Inostroza-Allende F, Delgado I, Farías J, Giugliano-Villarroel C, Matute MI, Olea A, et al"
-    anio: 2026
-    titulo: "Evolution of the Hospitalization Burden of Cleft Lip and Palate in Chile: A Nationwide Population-Based Study (2001–2019)"
-    revista: "Journal of Craniofacial Surgery"
-    referencia: "37(9):2257-2261"
-    doi: "10.1097/scs.0000000000012584"
-    estado: "publicado"
-    region: "Varias regiones"
-    periodo: "2001-2019"
-    casos: 23880
-    diseno: "DEIS 2001-2019"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "craneosinostosis"
-    autores: "Mittersteiner D, Olate S"
-    anio: 2013
-    titulo: "Malformaciones Craneofaciales en un Hospital Regional de Alta Complejidad"
-    revista: "Int. J. Odontostomat."
-    referencia: "7(2):179-184"
-    doi: "10.4067/s0718-381x2013000200003"
-    estado: "publicado"
-    institucion: "Hospital Hernan Henriquez Aravena"
-    region: "La Araucanía"
-    periodo: "2006-2010"
-    casos: 44
-    diseno: "retrospectivo; auditoria de fichas"
+    diseno: "retrospectivo; auditoría de fichas clínicas"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
-    autores: "Collao-Gonzalez C, Carrasco-Labra A, Sung-Hsieh H, Cortes-Araya J"
-    anio: 2014
-    titulo: "Epidemiology of pediatric facial trauma in Chile: A retrospective study of 7,617 cases in 3 years"
-    revista: "Med Oral"
-    referencia: "19(2):e99-e105"
-    doi: "10.4317/medoral.19035"
+    autores: "Werlinger F, Villalón M, Duarte V"
+    anio: 2025
+    titulo: "Falls and Interpersonal Violence, the Main Patterns of Maxillofacial Trauma in Older Adults in Chile"
+    revista: "Gerodontology"
+    referencia: "42(4):554-561"
+    doi: "10.1111/ger.12825"
+    pmid: "40464304"
     estado: "publicado"
-    institucion: "Hospital Exequiel Gonzalez Cortes"
-    region: "Metropolitana"
-    periodo: "2001-2007"
-    casos: 7617
-    diseno: "retrospectivo; auditoría de fichas"
+    institucion: "Hospitales Dr. Sótero del Río, Carlos van Buren y Dr. Gustavo Fricke"
+    region: "Metropolitana y Valparaíso"
+    periodo: "2016-2017"
+    casos: 259
+    diseno: "serie multicéntrica de 60 años o más; registro prospectivo en urgencias"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
-    autores: "Medina MJ, Molina P, Bobadilla L, Zaror R, Olate S"
-    anio: 2006
-    titulo: "Fracturas Maxilofaciales en Individuos Chilenos"
-    revista: "Int. J. Morphol."
-    referencia: "24(3)"
-    doi: "10.4067/s0717-9502200600040002"
+    autores: "Silva J, Lagos-Tissie D, Faundes M, Betanzo F, López Á"
+    anio: 2025
+    titulo: "Ballistic projectile maxillofacial injuries in the context of human rights violations in Chile: A 5-case series"
+    revista: "Torture"
+    referencia: "35(1)"
+    doi: "10.7146/torture.v35i1.156425"
+    pmid: "40434696"
     estado: "publicado"
-    institucion: "Hospital Hernán Henríquez Aravena"
-    region: "La Araucanía"
-    periodo: "2002-2003"
-    casos: 742
-    diseno: "retrospectivo; auditoría de fichas"
+    institucion: "Servicio Médico Legal de Valparaíso"
+    region: "Valparaíso"
+    periodo: "2019-2020"
+    casos: 5
+    diseno: "serie de casos; informes odontológicos forenses (estallido social)"
 
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Ortega Ceavichay A, Villarroel Pulgar J, Martínez Rondanelli B"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "de-la-Fuente-Escalona M, Moris-Vidal H, Bravo-Ahumada R, Mardones-Muñoz M"
     anio: 2023
-    titulo: "Mortalidad por cáncer oral y orofaringeo en Chile entre los años 1955 al 2021"
-    revista: "Rev. méd. Chile"
-    referencia: "151(10):1303-1308"
-    doi: "10.4067/s0034-98872023001001303"
+    titulo: "Actualización de la Epidemiología de Tratamientos Quirúrgicos Maxilofaciales en Hospital Público de Santiago de Chile: Estudio Comparativo - Retrospectivo de 4 Años"
+    revista: "Int J Odontostomatol"
+    referencia: "17(3):268-273"
+    doi: "10.4067/s0718-381x2023000300268"
     estado: "publicado"
-    region: "Varias regiones"
-    periodo: "1955-2021"
-    diseno: "DEIS 1955-2021"
+    institucion: "Hospital San José"
+    region: "Metropolitana"
+    periodo: "2018-2021"
+    casos: 607
+    diseno: "retrospectivo; auditoría de fichas clínicas"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Quitral Argandoña R, Sanino Zavala I, Diaz González JC, Diaz Sotomayor F, Olivares Unamuno I, Nasi Toso M"
     anio: 2023
     titulo: "Perfil epidemiológico de pacientes con fractura mandibular tratadas quirúrgicamente en el Hospital Gustavo Fricke, Chile, entre los años 2014 y 2020"
-    revista: "j.maxilo"
+    revista: "Rev Esp Cir Oral Maxilofac"
     referencia: "44(4)"
     doi: "10.20986/recom.2023.1328/2021"
     estado: "publicado"
-    institucion: "Hospital Gustavo Fricke"
+    institucion: "Hospital Dr. Gustavo Fricke"
     region: "Valparaíso"
     periodo: "2014-2020"
     casos: 147
-    diseno: "retrospectivo; auditoria de fichas"
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Werlinger F, Villalón M, Duarte V, Sepúlveda P"
+    anio: 2023
+    titulo: "Interpersonal Violence and Maxillofacial Injuries: Toward an Active Surveillance Proposal Through the Presentation Profile in Hospital Emergency Services"
+    revista: "Violence Vict"
+    referencia: "38(6):787-798"
+    doi: "10.1891/VV-2022-0020"
+    pmid: "37989529"
+    estado: "publicado"
+    institucion: "Hospitales Dr. Sótero del Río, Carlos van Buren y Dr. Gustavo Fricke"
+    region: "Metropolitana y Valparaíso"
+    periodo: "2016-2017"
+    casos: 567
+    diseno: "serie multicéntrica de violencia interpersonal; registro prospectivo en urgencias"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Silva J"
+    anio: 2023
+    titulo: "Oral and maxillo-facial injuries in victims of political repression during the Chilean dictatorship"
+    revista: "Torture"
+    referencia: "33(1):23-31"
+    doi: "10.7146/torture.v33i1.130035"
+    pmid: "37115304"
+    estado: "publicado"
+    institucion: "Universidad de Valparaíso"
+    region: "Valparaíso"
+    periodo: "2016-2020"
+    casos: 14
+    diseno: "serie de casos; informes médico-legales de víctimas de tortura (1973-1990)"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Werlinger F, Villalón M, Duarte V, Acevedo R, Aguilera R, Alcocer D, et al"
+    anio: 2019
+    titulo: "Trends of maxillofacial trauma: An update from the prospective register of a multicenter study in emergency services of Chile"
+    revista: "Med Oral Patol Oral Cir Bucal"
+    referencia: "24(5):e588-e594"
+    doi: "10.4317/medoral.22985"
+    pmid: "31433390"
+    estado: "publicado"
+    institucion: "Hospitales Dr. Sótero del Río, Carlos van Buren y Dr. Gustavo Fricke"
+    region: "Metropolitana y Valparaíso"
+    periodo: "2016-2017"
+    casos: 2485
+    diseno: "transversal multicéntrico; registro prospectivo en urgencias"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Cuéllar Gutiérrez JI, Prats Peña MC, Sanhueza Olea V, Reyes Court DA"
     anio: 2019
-    titulo: "Epidemiología del Trauma Maxilofacial, tratado quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 3 años de revisión."
-    revista: "Rev. Cirugia"
+    titulo: "Epidemiología del Trauma Maxilofacial, tratado quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 3 años de revisión"
+    revista: "Rev Cir"
     referencia: "71(6)"
     doi: "10.35687/s2452-45492019006393"
     estado: "publicado"
@@ -195,53 +192,29 @@ articulos:
     region: "Metropolitana"
     periodo: "2014-2017"
     casos: 127
-    diseno: "retrospectivo; auditoria de fichas"
+    diseno: "retrospectivo; auditoría de fichas clínicas"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Espinosa L, Faúndez C, Sandoval C, Tirado S, Roa I"
     anio: 2019
     titulo: "Lesiones Oro-maxilofaciales en el Servicio Médico Legal de Curicó, Chile: Estudio descriptivo"
-    revista: "Int. J. Odontostomat."
+    revista: "Int J Odontostomatol"
     referencia: "13(4):379-384"
     doi: "10.4067/s0718-381x2019000400379"
     estado: "publicado"
     institucion: "Servicio Médico Legal de Curicó"
-    region: "O'Higgins"
+    region: "Maule"
     periodo: "2017-2018"
     casos: 306
-    diseno: "retrospectivo; auditoria de fichas"
-
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Ramirez V, Vásquez-Rozas P, Ramírez-Eyraud P"
-    anio: 2015
-    titulo: "Mortalidad por cáncer oral y faríngeo en Chile, años 2002-2010"
-    revista: "Revista Clínica de Periodoncia, Implantología y Rehabilitación Oral"
-    referencia: "8(2):133-138"
-    doi: "10.1016/j.piro.2015.02.015"
-    estado: "publicado"
-    periodo: "2002-2010"
-    diseno: "DEIS 2002-2010"
-
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Herrera-Serna B, Lara-Carrillo E, Toral-Rizo V, Do Amaral RC"
-    anio: 2020
-    titulo: "Tendencias de la mortalidad por cáncer oral y el efecto de las políticas públicas de prevención en América Latina"
-    revista: "Rev. chil. salud pública"
-    referencia: "23(2):132"
-    doi: "10.5354/0719-5281.2019.56466"
-    estado: "publicado"
-    periodo: "2002-2017"
-    diseno: "Global Health Data Exchange"
+    diseno: "retrospectivo; informes médico-legales"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Faille Horwood A, Badillo Coloma Ó"
     anio: 2018
     titulo: "Caracterización de los casos de fracturas maxilofaciales operados en el Hospital Carlos van Buren, Chile, entre los años 2010-2014"
-    revista: "Revista Española de Cirugía Oral y Maxilofacial"
+    revista: "Rev Esp Cir Oral Maxilofac"
     referencia: "40(4):169-175"
     doi: "10.1016/j.maxilo.2018.04.001"
     estado: "publicado"
@@ -249,28 +222,101 @@ articulos:
     region: "Valparaíso"
     periodo: "2010-2014"
     casos: 230
-    diseno: "retrospectivo; auditoria de fichas"
+    diseno: "retrospectivo; auditoría de fichas clínicas"
 
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
-    autores: "de-la-Fuente-Escalona M, Moris-Vidal H, Bravo-Ahumada R, Mardones-Muñoz M"
-    anio: 2023
-    titulo: "Actualización de la Epidemiología de Tratamientos Quirúrgicos Maxilofaciales en Hospital Público de Santiago de Chile: Estudio Comparativo - Retrospectivo de 4 Años"
-    revista: "Int. J. Odontostomat."
-    referencia: "17(3):268-273"
-    doi: "10.4067/s0718-381x2023000300268"
+    autores: "Collao-Gonzalez C, Carrasco-Labra A, Sung-Hsieh H, Cortes-Araya J"
+    anio: 2014
+    titulo: "Epidemiology of pediatric facial trauma in Chile: A retrospective study of 7,617 cases in 3 years"
+    revista: "Med Oral Patol Oral Cir Bucal"
+    referencia: "19(2):e99-e105"
+    doi: "10.4317/medoral.19035"
     estado: "publicado"
-    institucion: "Hospital San José de Santiago"
+    institucion: "Hospital Exequiel González Cortés"
     region: "Metropolitana"
-    periodo: "2018-2021"
-    casos: 607
-    diseno: "retrospectivo; auditoria de fichas"
+    periodo: "2001-2007"
+    casos: 7617
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Pacheco C, Zapata S, Núñez C"
+    anio: 2012
+    titulo: "Fracturas del tercio medio facial operadas en el Instituto Traumatológico de Santiago (Chile): 10 años de revisión"
+    revista: "J Oral Res"
+    referencia: "1(2):71-76"
+    doi: "10.17126/joralres.2012.015"
+    estado: "publicado"
+    institucion: "Instituto Traumatológico"
+    region: "Metropolitana"
+    periodo: "2001-2010"
+    casos: 549
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  # DOI anterior (10.4067/s0717-9502200600040002) incompleto: no resuelve. Agregar cuando se confirme.
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Medina MJ, Molina P, Bobadilla L, Zaror R, Olate S"
+    anio: 2006
+    titulo: "Fracturas Maxilofaciales en Individuos Chilenos"
+    revista: "Int J Morphol"
+    referencia: "24(3):423-428"
+    estado: "publicado"
+    institucion: "Hospital Dr. Hernán Henríquez Aravena"
+    region: "La Araucanía"
+    periodo: "2002-2003"
+    casos: 742
+    diseno: "transversal; consultas médico-legales de urgencia"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "trauma"
+    autores: "Rojas RA, Julián G, Lankin J"
+    anio: 2002
+    titulo: "Fracturas mandibulares: Experiencia en un hospital de trauma"
+    revista: "Rev Med Chil"
+    referencia: "130(5):537-543"
+    pmid: "12143274"
+    estado: "publicado"
+    institucion: "Hospital del Trabajador"
+    region: "Metropolitana"
+    periodo: "1990-1996"
+    casos: 160
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  # ---- Infecciones -------------------------------------------------------------------------------------------------
+
+  # - tipo: "observatorio"
+  #   modulo: "infecciones"
+  #   autores: "Sáenz-Ravello G, Sáenz-Ravello L, Fisher EL"
+  #   anio: 2027
+  #   titulo: "National Trends in Hospitalizations for Head and Neck Infections in Chile, 2002-2025"
+  #   revista: ""
+  #   referencia: ""
+  #   estado: "publicado"
+  #   region: "Nacional"
+  #   datos: "DEIS 2002-2025"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "infecciones"
+    autores: "Prats MC, Cuellar J, Riquelme E, Reyes D, Martinez B"
+    anio: 2022
+    titulo: "Epidemiología de la Infección Maxilofacial, tratada quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 5 años de revisión"
+    revista: "Int J Interdiscip Dent"
+    referencia: "15(2):133-136"
+    doi: "10.4067/s2452-55882022000200133"
+    estado: "publicado"
+    institucion: "Hospital de Urgencia Asistencia Pública"
+    region: "Metropolitana"
+    periodo: "2014-2019"
+    casos: 452
+    diseno: "retrospectivo; auditoría de fichas clínicas"
 
   - tipo: "serie_hospitalaria"
     modulo: "infecciones"
     autores: "Santander M, Maggi T, Badilla R, Benadof D"
     anio: 2017
-    titulo: "Characterization of consultations for odontogenic abscesses in a major  Chilean hospital."
+    titulo: "Characterization of consultations for odontogenic abscesses in a major Chilean hospital"
     revista: "J Oral Res"
     referencia: "6(10):267-269"
     doi: "10.17126/joralres.2017.078"
@@ -279,165 +325,24 @@ articulos:
     region: "Metropolitana"
     periodo: "2016"
     casos: 414
-    diseno: "retrospectivo; auditoría de fichas"
+    diseno: "descriptivo; muestreo consecutivo de consultas"
 
-  - tipo: "serie_hospitalaria"
-    modulo: "infecciones"
-    autores: "Prats MC, Cuellar J, Riquelme E, Reyes D, Martinez B"
-    anio: 2022
-    titulo: "Epidemiología de la Infección Maxilofacial, tratada quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 5 años de revisión."
-    revista: "Int. j interdiscip. dent."
-    referencia: "15(2):133-136"
-    doi: "10.4067/s2452-55882022000200133"
-    estado: "publicado"
-    institucion: "Hospital de Urgencia Asistencia Pública"
-    region: "Metropolitana"
-    periodo: "2014-2019"
-    casos: 452
-    diseno: "retrospectivo; auditría de fichas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "patologia_maxilar"
-    autores: "Ochsenius G, Ortega A, Godoy L, Peñafiel C, Escobar E"
-    anio: 2002
-    titulo: "Odontogenic tumors in Chile: a study of 362 cases"
-    revista: "J Oral Pathology Medicine"
-    referencia: "31(7):415-420"
-    doi: "10.1034/j.1600-0714.2002.00073.x"
-    estado: "publicado"
-    institucion: "Facultad de Odontología, Universidad de Chile"
-    region: "Metropolitana"
-    periodo: "1975-2002"
-    casos: 362
-    diseno: "retrospectivo; auditoría de fichas clínicas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "patologia_maxilar"
-    autores: "Ochsenius G, Escobar E, Godoy L, Peñafiel C"
-    anio: 2007
-    titulo: "Odontogenic cysts: analysis of 2,944 cases in Chile"
-    revista: "Med Oral Patol Oral Cir Bucal"
-    referencia: "12(2):E85-91"
-    pmid: "17322811"
-    estado: "publicado"
-    institucion: "Facultad de Odontología, Universidad de Chile"
-    region: "Metropolitana"
-    periodo: "1976-2004"
-    casos: 2944
-    diseno: "retrospectivo; auditoría de fichas clinicas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "patologia_maxilar"
-    autores: "Rees V, Klare M, Samaniego V, Leiva F, Jara R, Martínez Rondanelli B, et al"
-    anio: 2025
-    titulo: "Epidemiological Features of 4777 Cysts and Odontogenic Tumors Based on the 2022
-                    WHO
-                    Classification"
-    revista: "Oral Diseases"
-    referencia: "31(2):532-540"
-    doi: "10.1111/odi.15146"
-    estado: "publicado"
-    institucion: "Facultad de Odontología, Universidad Mayor"
-    region: "Metropolitana"
-    casos: 4777
-    diseno: "retrospectivo; auditoría de fichas clinicas"
-
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Riera S P, Martínez R B"
-    anio: 2005
-    titulo: "Morbilidad y mortalidad por cáncer oral y faríngeo en Chile"
-    revista: "Rev. méd. Chile"
-    referencia: "133(5)"
-    doi: "10.4067/s0034-98872005000500007"
-    estado: "publicado"
-    region: "Varias regiones"
-    diseno: "Instituto Nacional de Estadisticas"
-
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Candia J, Fernández A, Somarriva C, Horna-Campos O"
-    anio: 2018
-    titulo: "Mortalidad por cáncer oral en Chile, 2002-2012"
-    revista: "Rev. méd. Chile"
-    referencia: "146(4):487-493"
-    doi: "10.4067/s0034-98872018000400487"
-    estado: "publicado"
-    region: "Varias regiones"
-    periodo: "2002-2012"
-    casos: 1611
-    diseno: "Instituto Nacional de Estadisticas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "cancer_oral"
-    autores: "Martínez C, Hernández M, Martínez B, Adorno D"
-    anio: 2016
-    titulo: "Frecuencia de displasia epitelial y carcinoma escamoso en mucosa oral y orofaríngea en Chile, entre los años 1990 y 2009"
-    revista: "Rev. méd. Chile"
-    referencia: "144(2):169-174"
-    doi: "10.4067/s0034-98872016000200004"
-    estado: "publicado"
-    institucion: "Facultad de Odontología, Universidad de Chile"
-    region: "Metropolitana"
-    periodo: "1990-2009"
-    casos: 389
-    diseno: "retrospectivo; auditoría de fichas clinicas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "cancer_oral"
-    autores: "Carvajal V F, Cardemil F, Vásquez BP, Oliva CE, Barría TA, Bruna MA, et al"
-    anio: 2024
-    titulo: "Epidemiological and clinical description of patients with oropharyngeal cancer treated in a public oncology referral hospital in Chile"
-    revista: "ecancer Journal"
-    referencia: "18:1685"
-    doi: "10.3332/ecancer.2024.1685"
-    estado: "publicado"
-    institucion: "Instituto Nacional del Cáncer"
-    region: "Metropolitana"
-    periodo: "2012-2023"
-    casos: 178
-    diseno: "retrospectivo; auditoría de fichas clinicas"
-
-  - tipo: "serie_hospitalaria"
-    modulo: "patologia_maxilar"
-    autores: "Araya J, Martinez R, Niklander S, Marshall M, Esguep A"
-    anio: 2015
-    titulo: "Incidence and prevalence of salivary gland tumours in Valparaiso, Chile"
-    revista: "Med Oral"
-    referencia: "20(5):e532-e539"
-    doi: "10.4317/medoral.20337"
-    estado: "publicado"
-    institucion: "Hospital Dr. Gustavo Fricke, Hospital Carlos van Buren, Hospital Naval NEF and the Histopathology Laboratory of the Dentistry Faculty of Universidad Andrés Bello"
-    region: "Valparaíso"
-    periodo: "2000-2011"
-    casos: 279
-    diseno: "retrospectivo; auditoría de fichas clínicas"
-
-  - tipo: "nacional"
-    modulo: "cancer_oral"
-    autores: "Torres-Roman JS, Barron-Cortelezzi L, Vera SO, Quispe-Vicuña C, Rios-Garcia W, Jordan-Beisaga I, et al"
-    anio: 2026
-    titulo: "Mortality trends for oral and oropharyngeal cancer in Latin American and Caribbean countries, 1997 to 2020"
-    revista: "BMC Oral Health"
-    referencia: "26(1):256"
-    doi: "10.1186/s12903-025-07615-6"
-    estado: "publicado"
-    region: "Valparaíso"
-    periodo: "1997-2020"
-    diseno: "WHO Mortality Database"
+  # ---- Fisuras -----------------------------------------------------------------------------------------------------
 
   - tipo: "nacional"
     modulo: "fisuras"
-    autores: "Paulos A, Pino P, Cavada G, Lagos C, Broussain V, Hasbún A"
-    anio: 2016
-    titulo: "Fisuras labio-palatinas y fortificación de la harina con ácido fólico en Chile: An exploratory study"
-    revista: "Rev. méd. Chile"
-    referencia: "144(8):1012-1019"
-    doi: "10.4067/s0034-98872016000800008"
+    autores: "Inostroza-Allende F, Delgado I, Farías J, Giugliano-Villarroel C, Matute MI, Olea A, et al"
+    anio: 2026
+    titulo: "Evolution of the Hospitalization Burden of Cleft Lip and Palate in Chile: A Nationwide Population-Based Study (2001–2019)"
+    revista: "J Craniofac Surg"
+    referencia: "37(9):2257-2261"
+    doi: "10.1097/scs.0000000000012584"
+    pmid: "42090210"
     estado: "publicado"
     region: "Nacional"
-    periodo: "1986-2012"
-    diseno: "DEIS"
+    periodo: "2001-2019"
+    casos: 23880
+    diseno: "poblacional; egresos hospitalarios DEIS"
 
   - tipo: "nacional"
     modulo: "fisuras"
@@ -447,22 +352,353 @@ articulos:
     revista: "BMC Pediatr"
     referencia: "25(1):862"
     doi: "10.1186/s12887-025-05999-6"
+    pmid: "41136925"
     estado: "publicado"
     region: "Nacional"
     periodo: "2016-2017"
     casos: 337
-    diseno: "Registro Nacional de Anomalías Congénitas de Chile"
+    diseno: "poblacional; Registro Nacional de Anomalías Congénitas (RENACH)"
+
+  - tipo: "nacional"
+    modulo: "fisuras"
+    autores: "Paulos A, Pino P, Cavada G, Lagos C, Broussain V, Hasbún A"
+    anio: 2016
+    titulo: "Fisuras labio-palatinas y fortificación de la harina con ácido fólico en Chile"
+    revista: "Rev Med Chil"
+    referencia: "144(8):1012-1019"
+    doi: "10.4067/s0034-98872016000800008"
+    pmid: "27905647"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "1986-2012"
+    diseno: "ecológico; egresos hospitalarios DEIS"
 
   - tipo: "serie_hospitalaria"
     modulo: "fisuras"
-    autores: "Muñoz M. M, Kilchemmann F. C, Román N. A, Baeza W. B"
+    autores: "Muñoz M, Kilchemmann C, Román A, Baeza B"
     anio: 2022
     titulo: "Prevalencia de malformaciones congénitas en recién nacidos de la región de la Araucanía"
-    revista: "Andes pediatr"
+    revista: "Andes Pediatr"
     referencia: "93(3):383-391"
     doi: "10.32641/andespediatr.v93i3.3854"
+    pmid: "35857009"
     estado: "publicado"
-    institucion: "Hospital Regional de Temuco"
+    institucion: "Hospital Dr. Hernán Henríquez Aravena"
     region: "La Araucanía"
     periodo: "2009-2018"
-    diseno: "retrospectivo; auditoría de fichas clinicas"
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "fisuras"
+    autores: "Cordero E, Martínez G, Espinoza I, Pantoja R"
+    anio: 2021
+    titulo: "Estudio Retrospectivo de Fisuras Labio-Máxilo-Palatina en Chile, 12 Años de Seguimiento"
+    revista: "Int J Odontostomatol"
+    referencia: "15(1):88-93"
+    doi: "10.4067/s0718-381x2021000100088"
+    estado: "publicado"
+    institucion: "Hospital Clínico San Borja Arriarán"
+    region: "Metropolitana"
+    periodo: "2005-2017"
+    casos: 255
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "fisuras"
+    autores: "Nazer J, Hubner ME, Catalán J, Cifuentes L"
+    anio: 2001
+    titulo: "Incidencia de labio leporino y paladar hendido en la Maternidad del Hospital Clínico de la Universidad de Chile y en las maternidades chilenas participantes en el Estudio Colaborativo Latino Americano de Malformaciones Congénitas (ECLAMC)"
+    revista: "Rev Med Chil"
+    referencia: "129(3):285-293"
+    pmid: "11372296"
+    estado: "publicado"
+    institucion: "Maternidad del Hospital Clínico Universidad de Chile y maternidades ECLAMC"
+    region: "Varias regiones"
+    periodo: "1991-1999"
+    diseno: "incidencia al nacer; registro de malformaciones ECLAMC"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "fisuras"
+    autores: "Blanco R, Cifuentes L, Muñoz MA, Fuchslocher G, Cauvi D, Arancibia X"
+    anio: 1988
+    titulo: "Cleft lip and cleft palate in Santiago de Chile: epidemiologic study"
+    revista: "Rev Med Chil"
+    referencia: "116(12):1320-1326"
+    pmid: "3267920"
+    estado: "publicado"
+    region: "Metropolitana"
+    diseno: "epidemiológico; maternidades de Santiago"
+
+  # ---- Craneosinostosis --------------------------------------------------------------------------------------------
+
+  - tipo: "serie_hospitalaria"
+    modulo: "craneosinostosis"
+    autores: "Hansen C, Marchant J, Morales G, Vigueras S, Trujillo I"
+    anio: 2022
+    titulo: "Manejo anestésico en cirugía de craneosinostosis"
+    revista: "Rev Chil Anest"
+    referencia: "51:199"
+    doi: "10.25237/revchilanestv5108021341"
+    estado: "publicado"
+    institucion: "Hospital Clínico Regional Dr. Guillermo Grant Benavente"
+    region: "Biobío"
+    diseno: "retrospectivo; remodelación craneal"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "craneosinostosis"
+    autores: "Mittersteiner D, Olate S"
+    anio: 2013
+    titulo: "Malformaciones Craneofaciales en un Hospital Regional de Alta Complejidad"
+    revista: "Int J Odontostomatol"
+    referencia: "7(2):179-184"
+    doi: "10.4067/s0718-381x2013000200003"
+    estado: "publicado"
+    institucion: "Hospital Dr. Hernán Henríquez Aravena"
+    region: "La Araucanía"
+    periodo: "2006-2010"
+    casos: 44
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  # ---- Patología quirúrgica maxilar --------------------------------------------------------------------------------
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Schuch LF, Soares AC, de Mendonça EF, Moreira VHLO, Arantes DAC, Toledo Sanchez KB, et al"
+    anio: 2026
+    titulo: "Odontogenic Tumors in South America - A Multicenter Study of 4399 Cases From 20 Oral Pathology Centers"
+    revista: "Oral Dis"
+    referencia: "32(5):1377-1388"
+    doi: "10.1111/odi.70156"
+    pmid: "41286553"
+    estado: "publicado"
+    institucion: "20 centros de patología oral de 10 países sudamericanos, incluido Chile"
+    region: "Sudamérica"
+    casos: 4399
+    diseno: "retrospectivo multicéntrico; registro de biopsias"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Rees V, Klare M, Samaniego V, Leiva F, Jara R, Martínez Rondanelli B, et al"
+    anio: 2025
+    titulo: "Epidemiological Features of 4777 Cysts and Odontogenic Tumors Based on the 2022 WHO Classification"
+    revista: "Oral Dis"
+    referencia: "31(2):532-540"
+    doi: "10.1111/odi.15146"
+    pmid: "39370695"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad Mayor"
+    region: "Metropolitana"
+    periodo: "1984-2023"
+    casos: 4777
+    diseno: "retrospectivo; registro de biopsias"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Ochsenius G, Escobar E, Godoy L, Peñafiel C"
+    anio: 2007
+    titulo: "Odontogenic cysts: analysis of 2,944 cases in Chile"
+    revista: "Med Oral Patol Oral Cir Bucal"
+    referencia: "12(2):E85-E91"
+    pmid: "17322811"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1976-2004"
+    casos: 2944
+    diseno: "retrospectivo; registro de biopsias"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Ochsenius G, Ortega A, Godoy L, Peñafiel C, Escobar E"
+    anio: 2002
+    titulo: "Odontogenic tumors in Chile: a study of 362 cases"
+    revista: "J Oral Pathol Med"
+    referencia: "31(7):415-420"
+    doi: "10.1034/j.1600-0714.2002.00073.x"
+    pmid: "12165060"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1975-2002"
+    casos: 362
+    diseno: "retrospectivo; registro de biopsias"
+
+  # ---- Cáncer oral y orofaríngeo -----------------------------------------------------------------------------------
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Torres-Roman JS, Barron-Cortelezzi L, Vera SO, Quispe-Vicuña C, Rios-Garcia W, Jordan-Beisaga I, et al"
+    anio: 2026
+    titulo: "Mortality trends for oral and oropharyngeal cancer in Latin American and Caribbean countries, 1997 to 2020"
+    revista: "BMC Oral Health"
+    referencia: "26(1):256"
+    doi: "10.1186/s12903-025-07615-6"
+    pmid: "41519734"
+    estado: "publicado"
+    region: "América Latina y el Caribe"
+    periodo: "1997-2020"
+    diseno: "tendencias; WHO Mortality Database"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Ortega Ceavichay A, Villarroel Pulgar J, Martínez Rondanelli B"
+    anio: 2023
+    titulo: "Mortalidad por cáncer oral y orofaringeo en Chile entre los años 1955 al 2021"
+    revista: "Rev Med Chil"
+    referencia: "151(10):1303-1308"
+    doi: "10.4067/s0034-98872023001001303"
+    pmid: "39093134"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "1955-2021"
+    diseno: "tendencias; defunciones DEIS"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Herrera-Serna B, Lara-Carrillo E, Toral-Rizo V, Do Amaral RC"
+    anio: 2020
+    titulo: "Tendencias de la mortalidad por cáncer oral y el efecto de las políticas públicas de prevención en América Latina"
+    revista: "Rev Chil Salud Publica"
+    referencia: "23(2):132"
+    doi: "10.5354/0719-5281.2019.56466"
+    estado: "publicado"
+    region: "América Latina"
+    periodo: "2002-2017"
+    diseno: "tendencias; Global Health Data Exchange"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Candia J, Fernández A, Somarriva C, Horna-Campos O"
+    anio: 2018
+    titulo: "Mortalidad por cáncer oral en Chile, 2002-2012"
+    revista: "Rev Med Chil"
+    referencia: "146(4):487-493"
+    doi: "10.4067/s0034-98872018000400487"
+    pmid: "29999124"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "2002-2012"
+    casos: 1611
+    diseno: "tasas ajustadas por región; defunciones INE"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Ramirez V, Vásquez-Rozas P, Ramírez-Eyraud P"
+    anio: 2015
+    titulo: "Mortalidad por cáncer oral y faríngeo en Chile, años 2002-2010"
+    revista: "Rev Clin Periodoncia Implantol Rehabil Oral"
+    referencia: "8(2):133-138"
+    doi: "10.1016/j.piro.2015.02.015"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "2002-2010"
+    diseno: "tasas de mortalidad; defunciones DEIS"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Riera P, Martínez B"
+    anio: 2005
+    titulo: "Morbilidad y mortalidad por cáncer oral y faríngeo en Chile"
+    revista: "Rev Med Chil"
+    referencia: "133(5):555-563"
+    doi: "10.4067/s0034-98872005000500007"
+    pmid: "15970980"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "1955-2002"
+    diseno: "tendencias; defunciones INE y egresos hospitalarios MINSAL"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Carvajal F, Cardemil F, Vásquez P, Oliva E, Barría A, Bruna A, et al"
+    anio: 2024
+    titulo: "Epidemiological and clinical description of patients with oropharyngeal cancer treated in a public oncology referral hospital in Chile"
+    revista: "Ecancermedicalscience"
+    referencia: "18:1685"
+    doi: "10.3332/ecancer.2024.1685"
+    pmid: "38566759"
+    estado: "publicado"
+    institucion: "Instituto Nacional del Cáncer"
+    region: "Metropolitana"
+    periodo: "2012-2023"
+    casos: 178
+    diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Martínez C, Hernández M, Martínez B, Adorno D"
+    anio: 2016
+    titulo: "Frecuencia de displasia epitelial y carcinoma escamoso en mucosa oral y orofaríngea en Chile, entre los años 1990 y 2009"
+    revista: "Rev Med Chil"
+    referencia: "144(2):169-174"
+    doi: "10.4067/s0034-98872016000200004"
+    pmid: "27092670"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1990-2009"
+    casos: 389
+    diseno: "retrospectivo; registro de biopsias"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "cancer_oral"
+    autores: "Araya J, Martinez R, Niklander S, Marshall M, Esguep A"
+    anio: 2015
+    titulo: "Incidence and prevalence of salivary gland tumours in Valparaiso, Chile"
+    revista: "Med Oral Patol Oral Cir Bucal"
+    referencia: "20(5):e532-e539"
+    doi: "10.4317/medoral.20337"
+    pmid: "26034925"
+    estado: "publicado"
+    institucion: "Hospitales Dr. Gustavo Fricke, Carlos van Buren y Naval, y laboratorio de histopatología UNAB"
+    region: "Valparaíso"
+    periodo: "2000-2011"
+    casos: 279
+    diseno: "retrospectivo; registro de biopsias"
+
+  # ---- Anomalías dentofaciales y cirugía ortognática ---------------------------------------------------------------
+
+  - tipo: "serie_hospitalaria"
+    modulo: "anomalias_dentofaciales"
+    autores: "Mardones M, Bravo R, Gunckel R, Córdova L, Torres C"
+    anio: 2020
+    titulo: "Resultados posoperatorios y satisfacción en pacientes operados de cirugía ortognática durante los años 2011-2018 en Hospital San José, Chile"
+    revista: "Rev Otorrinolaringol Cir Cabeza Cuello"
+    referencia: "80(4):453"
+    doi: "10.4067/S0718-48162020000400453"
+    estado: "publicado"
+    institucion: "Hospital San José"
+    region: "Metropolitana"
+    periodo: "2011-2018"
+    casos: 44
+    diseno: "retrospectivo; protocolos operatorios y encuesta de satisfacción"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "anomalias_dentofaciales"
+    autores: "Cordero E, Muñoz M, Espinoza I, Pantoja R"
+    anio: 2019
+    titulo: "Espectro de dismorfosis dentofaciales: estudio retrospectivo de 23 años en hospital tipo I de alta complejidad Chile"
+    revista: "Rev Clin Periodoncia Implantol Rehabil Oral"
+    referencia: "12(1):15-18"
+    estado: "publicado"
+    institucion: "Hospital Clínico San Borja Arriarán"
+    region: "Metropolitana"
+    periodo: "1993-2015"
+    casos: 570
+    diseno: "retrospectivo; base de datos del servicio de CMF"
+
+  # ---- ATM ---------------------------------------------------------------------------------------------------------
+  # Sin estudios epidemiológicos chilenos (dic 2026): solo series clínicas de técnica. El artículo del módulo será el primero.
+
+  # ---- Capacidad instalada y lista de espera -----------------------------------------------------------------------
+
+  # - tipo: "observatorio"
+  #   modulo: "oferta"
+  #   autores: "Sáenz-Ravello G, Fisher EL"
+  #   anio: 2027
+  #   titulo: "Is greater oral and maxillofacial surgery staffing associated with shorter waiting lists? A nationwide ecological study of Chilean public health services"
+  #   revista: ""
+  #   referencia: ""
+  #   estado: "publicado"
+  #   region: "Nacional"
+  #   datos: "RNPI (Transparencia) y Visor Ciudadano LE, 2026"
