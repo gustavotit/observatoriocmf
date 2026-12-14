@@ -452,3 +452,17 @@ articulos:
     periodo: "2016-2017"
     casos: 337
     diseno: "Registro Nacional de Anomalías Congénitas de Chile"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "fisuras"
+    autores: "Muñoz M. M, Kilchemmann F. C, Román N. A, Baeza W. B"
+    anio: 2022
+    titulo: "Prevalencia de malformaciones congénitas en recién nacidos de la región de la Araucanía"
+    revista: "Andes pediatr"
+    referencia: "93(3):383-391"
+    doi: "10.32641/andespediatr.v93i3.3854"
+    estado: "publicado"
+    institucion: "Hospital Regional de Temuco"
+    region: "La Araucanía"
+    periodo: "2009-2018"
+    diseno: "retrospectivo; auditoría de fichas clinicas"
