@@ -265,3 +265,18 @@ articulos:
     periodo: "2018-2021"
     casos: 607
     diseno: "retrospectivo; auditoria de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "infecciones"
+    autores: "Santander M, Maggi T, Badilla R, Benadof D"
+    anio: 2017
+    titulo: "Characterization of consultations for odontogenic abscesses in a major  Chilean hospital."
+    revista: "J Oral Res"
+    referencia: "6(10):267-269"
+    doi: "10.17126/joralres.2017.078"
+    estado: "publicado"
+    institucion: "Hospital de Urgencia Asistencia Pública"
+    region: "Metropolitana"
+    periodo: "2016"
+    casos: 414
+    diseno: "retrospectivo; auditoría de fichas"
