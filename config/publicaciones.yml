@@ -412,3 +412,16 @@ articulos:
     periodo: "2000-2011"
     casos: 279
     diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "nacional"
+    modulo: "cancer_oral"
+    autores: "Torres-Roman JS, Barron-Cortelezzi L, Vera SO, Quispe-Vicuña C, Rios-Garcia W, Jordan-Beisaga I, et al"
+    anio: 2026
+    titulo: "Mortality trends for oral and oropharyngeal cancer in Latin American and Caribbean countries, 1997 to 2020"
+    revista: "BMC Oral Health"
+    referencia: "26(1):256"
+    doi: "10.1186/s12903-025-07615-6"
+    estado: "publicado"
+    region: "Valparaíso"
+    periodo: "1997-2020"
+    diseno: "WHO Mortality Database"
