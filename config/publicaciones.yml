@@ -295,3 +295,18 @@ articulos:
     periodo: "2014-2019"
     casos: 452
     diseno: "retrospectivo; auditría de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Ochsenius G, Ortega A, Godoy L, Peñafiel C, Escobar E"
+    anio: 2002
+    titulo: "Odontogenic tumors in Chile: a study of 362 cases"
+    revista: "J Oral Pathology Medicine"
+    referencia: "31(7):415-420"
+    doi: "10.1034/j.1600-0714.2002.00073.x"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1975-2002"
+    casos: 362
+    diseno: "retrospectivo; auditoría de fichas clínicas"
