@@ -425,3 +425,16 @@ articulos:
     region: "Valparaíso"
     periodo: "1997-2020"
     diseno: "WHO Mortality Database"
+
+  - tipo: "nacional"
+    modulo: "fisuras"
+    autores: "Paulos A, Pino P, Cavada G, Lagos C, Broussain V, Hasbún A"
+    anio: 2016
+    titulo: "Fisuras labio-palatinas y fortificación de la harina con ácido fólico en Chile: An exploratory study"
+    revista: "Rev. méd. Chile"
+    referencia: "144(8):1012-1019"
+    doi: "10.4067/s0034-98872016000800008"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "1986-2012"
+    diseno: "DEIS"
