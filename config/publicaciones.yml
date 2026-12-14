@@ -280,3 +280,18 @@ articulos:
     periodo: "2016"
     casos: 414
     diseno: "retrospectivo; auditoría de fichas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "infecciones"
+    autores: "Prats MC, Cuellar J, Riquelme E, Reyes D, Martinez B"
+    anio: 2022
+    titulo: "Epidemiología de la Infección Maxilofacial, tratada quirúrgicamente en el Hospital de Urgencia Asistencia Pública: 5 años de revisión."
+    revista: "Int. j interdiscip. dent."
+    referencia: "15(2):133-136"
+    doi: "10.4067/s2452-55882022000200133"
+    estado: "publicado"
+    institucion: "Hospital de Urgencia Asistencia Pública"
+    region: "Metropolitana"
+    periodo: "2014-2019"
+    casos: 452
+    diseno: "retrospectivo; auditría de fichas"
