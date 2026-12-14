@@ -438,3 +438,17 @@ articulos:
     region: "Nacional"
     periodo: "1986-2012"
     diseno: "DEIS"
+
+  - tipo: "nacional"
+    modulo: "fisuras"
+    autores: "Busso D, Jiménez F, González MJ, Cárcamo M, Mosso L"
+    anio: 2025
+    titulo: "Epidemiological insights into neural tube and orofacial malformations in Chile using data from the National Registry of Congenital Anomalies (RENACH)"
+    revista: "BMC Pediatr"
+    referencia: "25(1):862"
+    doi: "10.1186/s12887-025-05999-6"
+    estado: "publicado"
+    region: "Nacional"
+    periodo: "2016-2017"
+    casos: 337
+    diseno: "Registro Nacional de Anomalías Congénitas de Chile"
