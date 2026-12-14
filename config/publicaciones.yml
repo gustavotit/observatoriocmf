@@ -341,3 +341,18 @@ articulos:
     region: "Metropolitana"
     casos: 4777
     diseno: "retrospectivo; auditoría de fichas clinicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Schuch LF, Soares AC, de Mendonça EF, Moreira VHLDO, Arantes DAC, Toledo Sanchez KB, et al"
+    anio: 2026
+    titulo: "Odontogenic Tumors in South America ‐ A Multicenter Study of 4399 Cases From 20 Oral Pathology Centers"
+    revista: "Oral Diseases"
+    referencia: "32(5):1377-1388"
+    doi: "10.1111/odi.70156"
+    estado: "publicado"
+    institucion: "Universidad Andres Bello y Universidad de Chile"
+    region: "Varias regiones"
+    periodo: "1975-2024"
+    casos: 692
+    diseno: "retrospectivo; auditoría de fichas clinicas"
