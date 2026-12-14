@@ -310,3 +310,18 @@ articulos:
     periodo: "1975-2002"
     casos: 362
     diseno: "retrospectivo; auditoría de fichas clínicas"
+
+  - tipo: "serie_hospitalaria"
+    modulo: "patologia_maxilar"
+    autores: "Ochsenius G, Escobar E, Godoy L, Peñafiel C"
+    anio: 2007
+    titulo: "Odontogenic cysts: analysis of 2,944 cases in Chile"
+    revista: "Med Oral Patol Oral Cir Bucal"
+    referencia: "12(2):E85-91"
+    pmid: "17322811"
+    estado: "publicado"
+    institucion: "Facultad de Odontología, Universidad de Chile"
+    region: "Metropolitana"
+    periodo: "1976-2004"
+    casos: 2944
+    diseno: "retrospectivo; auditoría de fichas clinicas"
