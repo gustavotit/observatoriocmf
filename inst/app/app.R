@@ -100,6 +100,7 @@ h1, h2, h3 { font-weight:700; letter-spacing:-.025em; }
 .portada .bajada { font-size:1.06rem; line-height:1.6; max-width:50ch; margin:16px 0 0; color:#2a2a2a; }
 .portada .cifras { grid-template-columns:repeat(2, minmax(0, 1fr)); margin-top:0; }
 .portada .cifra { font-size:1.75rem; }
+.nota-cifras { font-family:var(--serif); font-size:.8rem; color:var(--gris); margin:8px 0 0; }
 .lamina { margin:0; }
 .lamina img { display:block; width:100%; max-height:560px; object-fit:contain; object-position:left top; background:#fff; }
 .lamina figcaption { font-size:.86rem; line-height:1.45; color:var(--gris); margin-top:10px; max-width:46ch; }
@@ -277,7 +278,20 @@ tinte <- function(col, alfa = 0.10) {
 }
 color_mod <- function(id) { c <- modulos$color[modulos$id == id]; if (length(c) && nzchar(c)) c else "#80796B" }
 
-n_total <- if (hay_datos) sum(cubo0$n, na.rm = TRUE) else NA
+# Cifras de portada por fuente, con las definiciones de caso por defecto (subgrupos principales y actividades
+# del módulo), como en el artículo de la plataforma. No se suman: los episodios GRD públicos también están en el DEIS.
+n_fuente <- function(f) {
+  if (!hay_datos) return(NA)
+  d <- cubo0[fuente == f]
+  sum(vapply(unique(d$modulo), function(id) {
+    m <- cmf_module(id); x <- d[modulo == id]
+    pr <- unlist(mod_get(m, "subgrupos_principales", f))
+    if (length(pr)) x <- x[subgrupo %in% pr]
+    if (f == "grd") x <- x[actividad %in% (unlist(mod_get(m, "actividades", f)) %||% "Hospitalización")]
+    sum(x$n, na.rm = TRUE)
+  }, numeric(1)))
+}
+n_deis <- n_fuente("egresos_deis"); n_grd <- n_fuente("grd"); n_def <- n_fuente("defunciones_deis")
 # Buscador con autocompletado (sin dependencias): cada palabra escrita debe ser el comienzo de una palabra de la
 # sugerencia, sin importar tildes ni mayúsculas. Flechas para moverse, Enter para preguntar, Esc para cerrar.
 js_autocompletar <- "
@@ -356,10 +370,13 @@ home_ui <- div(class = "pagina",
         p(class = "bajada", "Egresos hospitalarios del DEIS y episodios GRD de la red pública, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
         patrocinio_ui),
       div(class = "cifras",
-        div(div(class = "rotulo", "Egresos clasificados"), div(class = "cifra", fmt_num(n_total))),
+        div(div(class = "rotulo", "Egresos DEIS"), div(class = "cifra", fmt_num(n_deis))),
+        div(div(class = "rotulo", "Episodios GRD"), div(class = "cifra", fmt_num(n_grd))),
+        div(div(class = "rotulo", "Defunciones"), div(class = "cifra", fmt_num(n_def))),
         div(div(class = "rotulo", "Período"), div(class = "cifra", paste(anios_disp, collapse = "-"))),
         div(div(class = "rotulo", "Módulos disponibles"), div(class = "cifra", nrow(mod_ev_datos))),
-        div(div(class = "rotulo", "Versión de datos"), div(class = "cifra", cmf_version())))),
+        div(div(class = "rotulo", "Versión de datos"), div(class = "cifra", cmf_version()))),
+      p(class = "nota-cifras", "Conteos con las definiciones de caso por defecto de cada módulo.")),
     tags$figure(class = "lamina",
       tags$img(src = "gautier_dagoty_1745.jpg", alt = "Músculos del lado derecho de la cabeza y el cuello, grabado anatómico de 1745"),
       tags$figcaption(
