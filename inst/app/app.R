@@ -370,9 +370,9 @@ home_ui <- div(class = "pagina",
         p(class = "bajada", "Egresos hospitalarios del DEIS y episodios GRD de la red pública, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
         patrocinio_ui),
       div(class = "cifras",
-        div(div(class = "rotulo", "Egresos DEIS"), div(class = "cifra", fmt_num(n_deis))),
+        div(div(class = "rotulo", "Egresos hospitalarios DEIS"), div(class = "cifra", fmt_num(n_deis))),
         div(div(class = "rotulo", "Episodios GRD"), div(class = "cifra", fmt_num(n_grd))),
-        div(div(class = "rotulo", "Defunciones"), div(class = "cifra", fmt_num(n_def))),
+        div(div(class = "rotulo", "Defunciones DEIS"), div(class = "cifra", fmt_num(n_def))),
         div(div(class = "rotulo", "Período"), div(class = "cifra", paste(anios_disp, collapse = "-"))),
         div(div(class = "rotulo", "Módulos disponibles"), div(class = "cifra", nrow(mod_ev_datos))),
         div(div(class = "rotulo", "Versión de datos"), div(class = "cifra", cmf_version()))),
@@ -577,7 +577,7 @@ perdida_ui <- function() {
 ui <- page_navbar(
   id = "nav",
   title = tags$span(
-    HTML('<svg class="sello" viewBox="22 -2 26 100" aria-hidden="true"><rect x="26" y="2" width="4" height="92" fill="#141414"/><path d="M30 6 A14 14 0 0 1 30 34 Z" fill="#141414"/><path class="medio" d="M30 34 A14 14 0 0 1 30 62 Z"/><path d="M30 62 A14 14 0 0 1 30 90 Z" fill="#141414"/></svg>'),
+    HTML('<svg class="sello" viewBox="22 -2 26 100" aria-hidden="true"><rect x="26" y="2" width="4" height="92" fill="#141414"/><path d="M30 7.5 A12.5 12.5 0 0 1 30 32.5 Z" fill="#141414"/><path class="medio" d="M30 35.5 A12.5 12.5 0 0 1 30 60.5 Z"/><path d="M30 63.5 A12.5 12.5 0 0 1 30 88.5 Z" fill="#141414"/></svg>'),
     "Observatorio CMF Chile"),
   theme = tema, fillable = FALSE,
   header = tags$head(
@@ -587,7 +587,7 @@ ui <- page_navbar(
     tags$style(HTML(css)), tags$script(HTML(
     "Shiny.addCustomMessageHandler('color_mod', function(x) {
        var r = document.documentElement.style; r.setProperty('--mod', x.color); r.setProperty('--mod-tinte', x.tinte);
-       var ico = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" fill=\"#141414\"/><rect x=\"12.5\" y=\"1.5\" width=\"2.5\" height=\"29\" fill=\"#fff\"/><path d=\"M15 2.5 A4.5 4.5 0 0 1 15 11.5 Z\" fill=\"#fff\"/><path d=\"M15 11.5 A4.5 4.5 0 0 1 15 20.5 Z\" fill=\"' + x.color + '\"/><path d=\"M15 20.5 A4.5 4.5 0 0 1 15 29.5 Z\" fill=\"#fff\"/></svg>';
+       var ico = '<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" fill=\"#141414\"/><rect x=\"12.5\" y=\"1.5\" width=\"2.5\" height=\"29\" fill=\"#fff\"/><path d=\"M15 3.23 A3.94 3.94 0 0 1 15 11.11 Z\" fill=\"#fff\"/><path d=\"M15 12.06 A3.94 3.94 0 0 1 15 19.94 Z\" fill=\"' + x.color + '\"/><path d=\"M15 20.89 A3.94 3.94 0 0 1 15 28.77 Z\" fill=\"#fff\"/></svg>';
        var f = document.getElementById('favicon'); if (f) f.href = 'data:image/svg+xml,' + encodeURIComponent(ico);
        if (window.parent !== window) window.parent.postMessage({ tipo: 'color_mod', color: x.color }, '*'); });
      Shiny.addCustomMessageHandler('set_dimension', function(x) { Shiny.setInputValue('dimension', x); });
