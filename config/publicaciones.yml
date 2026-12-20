@@ -41,18 +41,6 @@ articulos:
     region: "Nacional"
     datos: "GRD 2019-2025"
 
-  # Pendiente: el título repetía el del artículo DEIS; reemplazar por el del artículo GRD cuando exista.
-  # - tipo: "observatorio"
-  #   modulo: "trauma"
-  #   autores: "Sáenz-Ravello G, Carrasco García P, Sáenz-Ravello L, Fisher EL"
-  #   anio: 2027
-  #   titulo: ""
-  #   revista: ""
-  #   referencia: ""
-  #   estado: "publicado"
-  #   region: "Nacional"
-  #   datos: "GRD 2019-2025"
-
   - tipo: "serie_hospitalaria"
     modulo: "trauma"
     autores: "Cortez C, Ulloa C, Moris H, Valladares S"
@@ -472,7 +460,7 @@ articulos:
     pmid: "41286553"
     estado: "publicado"
     institucion: "20 centros de patología oral de 10 países sudamericanos, incluido Chile"
-    region: "Sudamérica"
+    region: "Internacional (incluye Chile)"
     casos: 4399
     diseno: "retrospectivo multicéntrico; registro de biopsias"
 
@@ -535,7 +523,7 @@ articulos:
     doi: "10.1186/s12903-025-07615-6"
     pmid: "41519734"
     estado: "publicado"
-    region: "América Latina y el Caribe"
+    region: "Internacional (incluye Chile)"
     periodo: "1997-2020"
     diseno: "tendencias; WHO Mortality Database"
 
@@ -562,7 +550,7 @@ articulos:
     referencia: "23(2):132"
     doi: "10.5354/0719-5281.2019.56466"
     estado: "publicado"
-    region: "América Latina"
+    region: "Internacional (incluye Chile)"
     periodo: "2002-2017"
     diseno: "tendencias; Global Health Data Exchange"
 
@@ -605,7 +593,7 @@ articulos:
     pmid: "15970980"
     estado: "publicado"
     region: "Nacional"
-    periodo: "1955-2002"
+    periodo: "1955-2002 (mortalidad); 1969-2002 (morbilidad)"
     diseno: "tendencias; defunciones INE y egresos hospitalarios MINSAL"
 
   - tipo: "serie_hospitalaria"

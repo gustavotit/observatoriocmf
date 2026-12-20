@@ -18,6 +18,16 @@ Creative Commons Atribución 4.0 Internacional: puedes usarlos con cualquier fin
 Observatorio CMF Chile y la versión utilizada. Los datos de origen pertenecen a sus respectivas
 instituciones (DEIS-MINSAL, FONASA, INE); el observatorio no constituye estadística oficial.
 
+## Extractos por episodio (`data-casos/`)
+
+Los archivos de `data-casos/` son extractos por episodio derivados de microdatos públicos del DEIS-MINSAL y de
+FONASA (GRD), publicados para reproducir el pipeline. Se rigen por las condiciones de uso de esas fuentes y no
+quedan cubiertos por la licencia CC BY 4.0 anterior. La supresión de celdas pequeñas se aplica en la app; las
+tablas de `inst/extdata/` pueden contener celdas con pocos casos.
+
 ## Marca
 
-"Observatorio CMF Chile" es el nombre del proyecto y no está cubierto por las licencias anteriores.
+Los nombres "Observatorio CMF Chile" y "Observatorio de Cirugía Maxilofacial de Chile" y el logo del proyecto no
+están cubiertos por las licencias anteriores. La marca es objeto de la solicitud INAPI N.° 1703988 (clase 42), en
+trámite. El logo de la Sociedad Chilena de Salud Pública Oral (SOCHISPO) pertenece a esa sociedad y se muestra
+con su autorización como patrocinio institucional.

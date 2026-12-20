@@ -39,7 +39,7 @@ estudios <- cmf_estudios()
 
 FUENTES_LBL <- c(defunciones_deis = "DEIS, defunciones por causa básica", egresos_deis = "DEIS, egresos de todos los prestadores",
                  grd = "GRD, hospitales públicos")
-FUENTES_CORTO <- c(defunciones_deis = "Defunciones DEIS", egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Transparencia) y Visor Ciudadano LE")
+FUENTES_CORTO <- c(defunciones_deis = "Defunciones DEIS", egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE")
 METRICAS_LBL <- c(ajustada = "Tasa ajustada por edad, por 100.000",
                   ajustada_chile = "Tasa ajustada por edad (población chilena), por 100.000",
                   cruda = "Tasa cruda, por 100.000", nacidos_vivos = "Por 1.000 nacidos vivos",
@@ -292,6 +292,22 @@ n_fuente <- function(f) {
   }, numeric(1)))
 }
 n_deis <- n_fuente("egresos_deis"); n_grd <- n_fuente("grd"); n_def <- n_fuente("defunciones_deis")
+# Período propio de cada fuente (el GRD parte en 2019) y años preliminares del manifiesto.
+periodo_fuente <- function(f) {
+  if (!hay_datos || !any(cubo0$fuente == f)) return("")
+  paste(range(cubo0[fuente == f]$anio, na.rm = TRUE), collapse = "-")
+}
+prelim_def <- as.numeric(unlist(manifest$preliminares$defunciones_deis))
+# Solapamiento intrafuente por diseño: la luxación aguda de la ATM (S03.0 principal) del GRD hospitalizado también
+# cuenta en trauma GRD ("Otras lesiones faciales", cualquier posición). Se informa en la nota; no se resta.
+n_solape_grd <- if (hay_datos) sum(cubo0[fuente == "grd" & modulo == "atm" & subgrupo == "Luxación aguda de la ATM" &
+                                         actividad == "Hospitalización"]$n, na.rm = TRUE) else 0
+nota_cifras <- paste0(
+  "Conteos por fuente con las definiciones de caso por defecto de cada módulo. Cada fuente tiene su propio período; ",
+  "son egresos, episodios o defunciones, no personas únicas, y no se suman entre fuentes.",
+  if (n_solape_grd > 0) paste0(" En el GRD, ", fmt_num(n_solape_grd),
+                               " episodios de luxación aguda de la ATM también cuentan en trauma."),
+  if (length(prelim_def)) paste0(" Defunciones ", paste(range(prelim_def), collapse = "-"), ": cifras preliminares."))
 # Buscador con autocompletado (sin dependencias): cada palabra escrita debe ser el comienzo de una palabra de la
 # sugerencia, sin importar tildes ni mayúsculas. Flechas para moverse, Enter para preguntar, Esc para cerrar.
 js_autocompletar <- "
@@ -367,16 +383,16 @@ home_ui <- div(class = "pagina",
     div(class = "texto",
       div(
         h1("Epidemiología craneomaxilofacial de Chile"),
-        p(class = "bajada", "Egresos hospitalarios del DEIS y episodios GRD de la red pública, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
+        p(class = "bajada", "Egresos hospitalarios y defunciones del DEIS, episodios GRD de la red pública y dotación de cirujanos maxilofaciales con listas de espera por Servicio de Salud, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
         patrocinio_ui),
       div(class = "cifras",
-        div(div(class = "rotulo", "Egresos hospitalarios DEIS"), div(class = "cifra", fmt_num(n_deis))),
-        div(div(class = "rotulo", "Episodios GRD"), div(class = "cifra", fmt_num(n_grd))),
-        div(div(class = "rotulo", "Defunciones DEIS"), div(class = "cifra", fmt_num(n_def))),
+        div(div(class = "rotulo", paste0("Egresos hospitalarios DEIS, ", periodo_fuente("egresos_deis"))), div(class = "cifra", fmt_num(n_deis))),
+        div(div(class = "rotulo", paste0("Episodios GRD, ", periodo_fuente("grd"))), div(class = "cifra", fmt_num(n_grd))),
+        div(div(class = "rotulo", paste0("Defunciones DEIS, ", periodo_fuente("defunciones_deis"))), div(class = "cifra", fmt_num(n_def))),
         div(div(class = "rotulo", "Período"), div(class = "cifra", paste(anios_disp, collapse = "-"))),
         div(div(class = "rotulo", "Módulos disponibles"), div(class = "cifra", nrow(mod_ev_datos))),
         div(div(class = "rotulo", "Versión de datos"), div(class = "cifra", cmf_version()))),
-      p(class = "nota-cifras", "Conteos con las definiciones de caso por defecto de cada módulo.")),
+      p(class = "nota-cifras", nota_cifras)),
     tags$figure(class = "lamina",
       tags$img(src = "gautier_dagoty_1745.jpg", alt = "Músculos del lado derecho de la cabeza y el cuello, grabado anatómico de 1745"),
       tags$figcaption(
@@ -546,7 +562,7 @@ oferta_ui <- if (!is.null(oferta) && nrow(oferta)) {
       selectInput("of_ind", "Indicador", choices = ind),
       radioButtons("of_tipo", "Vista", choices = c("Mapa" = "map", "Barras" = "bars"), inline = TRUE),
       p(class = "small", paste0("29 Servicios de Salud. Dotación del último mes validado; listas de espera al ",
-        unique(oferta$version_fuente)[1], ". Fuente: RNPI (Transparencia) y Visor Ciudadano LE.")),
+        unique(oferta$version_fuente)[1], ". Fuente: RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE.")),
       downloadButton("dl_oferta", "Tabla CSV", class = "btn-outline-secondary")),
     div(class = "encabezado-modulo", div(class = "rotulo", "Capacidad instalada y lista de espera"), h2(textOutput("of_titulo", inline = TRUE))),
     plotOutput("p_oferta", height = "680px"),
@@ -1126,7 +1142,7 @@ server <- function(input, output, session) {
       d <- data.table::copy(oferta)[!is.na(get(input$of_ind))]
       q <- data.table::data.table(servicio_salud = as.integer(d$servicio_salud), n = d[[input$of_ind]])
       data.table::setattr(q, "cmf_query", list(metric = "conteo", by = "servicio_salud", version = cmf_version(),
-                                               filtros = list(), fuente_txt = "RNPI (Transparencia) y Visor Ciudadano LE"))
+                                               filtros = list(), fuente_txt = "RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE"))
       p <- if (identical(input$of_tipo, "bars")) cmf_plot_bars(q, color = color_mod("oferta")) + ggplot2::labs(x = oferta_lbl(input$of_ind))
            else cmf_plot_map(q, etiqueta = oferta_lbl(input$of_ind))
       if (inherits(p, "patchwork")) p & ggplot2::theme(text = ggplot2::element_text(size = 12))

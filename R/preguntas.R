@@ -412,7 +412,7 @@ pq_oferta <- function(txt, terr) {
            consultas_nuevas_por_100000 = "consultas nuevas en espera por 100.000 habitantes",
            cirugias_por_100000 = "cirugías en espera por 100.000 habitantes")
   fecha <- unique(o$version_fuente)[1]
-  pie <- paste0("Fuente: RNPI (Transparencia) y Visor Ciudadano LE; listas de espera al ", fecha, ".")
+  pie <- paste0("Fuente: RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE; listas de espera al ", fecha, ".")
   sel <- if (length(terr$servicio_salud)) o[servicio_salud %in% terr$servicio_salud]
          else if (length(terr$region)) o[region %in% terr$region] else o[0]
   d <- if (col %in% c("especialistas_por_100000", "fte_por_100000", "consultas_nuevas_por_100000", "cirugias_por_100000",

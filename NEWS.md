@@ -6,7 +6,7 @@
 
 ## Anomalías dentofaciales y cirugía ortognática
 
-- Módulo **anomalías dentofaciales y cirugía ortognática** (`parches/anomalias_dentofaciales/`, en construcción): cuatro
+- Módulo **anomalías dentofaciales y cirugía ortognática** (`parches/anomalias_dentofaciales/`, disponible): cuatro
   subgrupos por diagnóstico K07. DEIS: hospitalización con K07 principal (sin procedimientos), público y privado. GRD:
   hospitalización + CMA con osteotomía ortognática (76.61-76.69); los K07 sin ella quedan como sensibilidad. Fisura y apnea
   del sueño con osteotomía, solo GRD. Indicador de osteotomía y valor GRD.

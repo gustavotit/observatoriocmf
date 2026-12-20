@@ -39,7 +39,7 @@ cmf_caption <- function(q, width = 70) {
 #'
 #' Usa un único DOI, el de concepto de Zenodo, para que todas las citas se acumulen en el mismo registro
 #' aunque los datos se actualicen cada año. La versión y la fecha de consulta identifican los datos exactos.
-#' Si existe el artículo de referencia (letter), se antepone como cita principal.
+#' Si existe el artículo de referencia (artículo de presentación de la plataforma), se antepone como cita principal.
 #' @param incluir_articulo Antepone el artículo de referencia cuando está configurado.
 #' @export
 cmf_cite <- function(q = NULL, fecha = Sys.Date(), incluir_articulo = TRUE) {
