@@ -236,6 +236,20 @@ table.dataTable tbody tr:hover { background:var(--papel) !important; }
 .respuesta .tabla-simple { font-size:.84rem; }
 .respuesta .tabla-simple td, .respuesta .tabla-simple th { padding-right:14px; }
 .respuesta .mas { font-family:var(--sans); font-size:.78rem; color:var(--gris); margin-top:6px; }
+.cita-acciones { display:flex; gap:8px; flex-wrap:wrap; margin:14px 0 4px; }
+.notas-cita { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:24px; margin:26px 0 8px; }
+.notas-cita p { font-size:.92rem; color:var(--gris); margin:6px 0 0; line-height:1.5; }
+.equipo { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:36px; margin-top:8px; }
+.persona { display:flex; gap:20px; align-items:flex-start; }
+.persona .circulo { width:120px; height:120px; border-radius:50%; flex:none; object-fit:cover; }
+.circulo-yt { display:flex; align-items:center; justify-content:center; border:2px dashed var(--tinta); color:var(--tinta);
+              font-family:var(--sans); font-weight:700; font-size:1.5rem; text-decoration:none; transition:background .2s, border-color .2s; }
+.circulo-yt:hover, .circulo-yt:focus { background:var(--firma); border-style:solid; border-color:var(--firma); color:var(--tinta); }
+.persona .nombre { font-family:var(--sans); font-weight:700; font-size:1.1rem; margin:8px 0 2px; }
+.persona .texto { font-size:.96rem; line-height:1.55; color:var(--gris); margin:8px 0; max-width:46ch; }
+.persona .enlaces { display:flex; flex-wrap:wrap; gap:16px; font-family:var(--sans); font-size:.84rem; font-weight:700; }
+.persona .enlaces a { color:var(--tinta); text-decoration:none; border-bottom:1.5px solid var(--firma); }
+@media (max-width: 900px) { .notas-cita, .equipo { grid-template-columns:1fr; } .persona .circulo { width:96px; height:96px; } }
 "
 
 codes_for <- function(id) {
@@ -377,6 +391,44 @@ patrocinio_ui <- if (length(patrocinios)) div(class = "patrocinio",
   div(class = "rotulo", "Con el patrocinio institucional de"),
   div(class = "logos", lapply(patrocinios, function(x)
     tags$img(src = x$logo, alt = paste0(x$nombre, " (", x$sigla, ")")))))
+
+# Equipo (pestaña Cómo citar): para sumar a alguien, agrega su foto cuadrada a www/ y una entrada aquí.
+EQUIPO <- list(
+  list(nombre = "Gustavo Sáenz Ravello", rol = "Fundador y director", foto = "fundador.jpg",
+       texto = paste("Cirujano Dentista EDF, Universidad de Chile. MSc en Economía de la Salud y Evaluación de",
+                     "Tecnologías Sanitarias, Universidad de Glasgow."),
+       orcid = "https://orcid.org/0000-0001-8959-3989",
+       linkedin = "")
+)
+# Correo del círculo "¿Y tú?". Cuando exista contacto@observatoriomaxilofacial.cl, basta cambiarlo aquí.
+CORREO_CONTACTO <- "gustavo.saenz@odontologia.uchile.cl"
+mailto_contacto <- paste0("mailto:", CORREO_CONTACTO, "?subject=", utils::URLencode("Colaboración con el observatorio"))
+enlace_ext <- function(url, txt) if (nzchar(url %||% "")) tags$a(href = url, target = "_blank", rel = "noopener", txt)
+persona_ui <- function(x) div(class = "persona",
+  tags$img(class = "circulo", src = x$foto, alt = x$nombre),
+  div(p(class = "nombre", x$nombre), div(class = "rotulo", x$rol), p(class = "texto", x$texto),
+      div(class = "enlaces", enlace_ext(x$orcid, "ORCID"), enlace_ext(x$linkedin, "LinkedIn"))))
+yt_ui <- div(class = "persona",
+  tags$a(class = "circulo circulo-yt", href = mailto_contacto, `aria-label` = "Escríbenos para colaborar", "¿Y tú?"),
+  div(p(class = "nombre", "Súmate al observatorio"),
+      p(class = "texto", "Series hospitalarias, datos de tu servicio, un módulo nuevo o un artículo con estos datos."),
+      div(class = "enlaces", tags$a(href = mailto_contacto, CORREO_CONTACTO))))
+
+# Cita del observatorio para gestores de referencias (BibTeX y RIS), con los mismos datos que cmf_cite().
+cita_meta <- function() list(titulo = pub$titulo %||% "Observatorio CMF Chile", doi = pub$doi %||% "",
+                             url = pub$url_app %||% "", version = cmf_version(),
+                             anio = substr(manifest$construido %||% format(Sys.Date()), 1, 4))
+cita_bibtex <- function() {
+  m <- cita_meta()
+  paste0("@misc{observatoriocmf,\n  author = {Sáenz-Ravello, Gustavo},\n  title = {{", m$titulo, "}},\n",
+         "  year = {", m$anio, "},\n  version = {", m$version, "},\n  doi = {", m$doi, "},\n  url = {", m$url, "},\n",
+         "  note = {Versión de datos ", m$version, ". Consultado el ", format(Sys.Date(), "%d-%m-%Y"), "}\n}\n")
+}
+cita_ris <- function() {
+  m <- cita_meta()
+  paste0("TY  - DATA\nAU  - Sáenz-Ravello, Gustavo\nTI  - ", m$titulo, "\nPY  - ", m$anio, "\nET  - ", m$version,
+         "\nDO  - ", m$doi, "\nUR  - ", m$url, "\nY2  - ", format(Sys.Date(), "%Y/%m/%d"), "\nER  - \n")
+}
 
 home_ui <- div(class = "pagina",
   div(class = "portada",
@@ -644,15 +696,35 @@ ui <- page_navbar(
   nav_panel("Cómo citar", value = "citar",
     div(class = "pagina",
       h2("Cómo citar"),
-      div(class = "bloque-cita", cmf_cite()),
+      div(class = "bloque-cita", id = "cita_obs", cmf_cite()),
+      div(class = "cita-acciones",
+        tags$button(type = "button", class = "btn btn-outline-secondary btn-sm",
+          onclick = "var b=this; navigator.clipboard.writeText(document.getElementById('cita_obs').innerText).then(function(){ b.textContent='Copiada'; setTimeout(function(){ b.textContent='Copiar'; }, 1600); });",
+          "Copiar"),
+        downloadButton("dl_bib", "BibTeX", class = "btn-outline-secondary btn-sm"),
+        downloadButton("dl_ris", "RIS", class = "btn-outline-secondary btn-sm")),
+      div(class = "notas-cita",
+        div(div(class = "rotulo", "Una figura o tabla"),
+            p("Cada vista del explorador trae su propia cita, con los filtros usados.")),
+        div(div(class = "rotulo", "Un solo DOI"),
+            p("El DOI de concepto acumula las citas de todas las versiones; la versión de datos y la fecha de consulta identifican los números.")),
+        div(div(class = "rotulo", "En R"),
+            p(tags$code('citation("observatoriocmf")'), " devuelve la referencia del paquete."))),
       if (length(patrocinios)) p(class = "nota-patrocinio", paste0("Con el patrocinio institucional de ", patrocinio_nombres, ".")),
-      if (!is.null(pub$repositorio)) p(tags$a(href = pub$repositorio, "Repositorio y paquete R")))),
+      if (!is.null(pub$repositorio)) p(tags$a(href = pub$repositorio, "Repositorio y paquete R")),
+      h2("Quién está detrás"),
+      div(class = "equipo", lapply(EQUIPO, persona_ui), yt_ui))),
   nav_panel("Biblioteca", value = "biblioteca", biblioteca_ui),
   nav_spacer(),
   nav_item(tags$span(class = "rotulo", paste0("v", cmf_version())))
 )
 
 server <- function(input, output, session) {
+  # Cómo citar: cita del observatorio para gestores de referencias.
+  output$dl_bib <- downloadHandler(filename = function() "observatoriocmf.bib",
+                                   content = function(file) writeLines(enc2utf8(cita_bibtex()), file, useBytes = TRUE))
+  output$dl_ris <- downloadHandler(filename = function() "observatoriocmf.ris",
+                                   content = function(file) writeLines(enc2utf8(cita_ris()), file, useBytes = TRUE))
   # Portada: la fila abre el explorador con ese módulo; cada rectángulo, directamente en su dimensión.
   observeEvent(input$ir, {
     x <- input$ir
