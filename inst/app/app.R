@@ -400,8 +400,8 @@ EQUIPO <- list(
        orcid = "https://orcid.org/0000-0001-8959-3989",
        linkedin = "")
 )
-# Correo del círculo "¿Y tú?". Cuando exista contacto@observatoriomaxilofacial.cl, basta cambiarlo aquí.
-CORREO_CONTACTO <- "gustavo.saenz@odontologia.uchile.cl"
+# Correo del círculo "¿Y tú?" (Cloudflare Email Routing reenvía contacto@ al correo del director).
+CORREO_CONTACTO <- "contacto@observatoriomaxilofacial.cl"
 mailto_contacto <- paste0("mailto:", CORREO_CONTACTO, "?subject=", utils::URLencode("Colaboración con el observatorio"))
 enlace_ext <- function(url, txt) if (nzchar(url %||% "")) tags$a(href = url, target = "_blank", rel = "noopener", txt)
 persona_ui <- function(x) div(class = "persona",
