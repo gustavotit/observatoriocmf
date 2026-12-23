@@ -18,7 +18,7 @@ El bootstrap de Joinpoint usa 1.999 réplicas y demora varios minutos. Para una 
 | Archivo | Contenido |
 |---|---|
 | `R/analisis.R` | Tablas 1 a 3, variación entre Servicios de Salud, panel de hospitales y modelo mixto |
-| `R/revision.R` | Análisis de la revisión: completitud, pabellón DEIS, tendencia del panel, solo FONASA, sensibilidades ecológicas y del modelo mixto, serie hasta 2024 |
+| `R/revision.R` | Análisis de la revisión: completitud, pabellón DEIS, tendencia del panel, solo FONASA, sensibilidades del modelo mixto, serie hasta 2024 |
 | `R/funciones.R` | Joinpoint binomial negativo con bootstrap, áreas pequeñas y MOR |
 | `R/fonasa.R` | Construye `datos/poblacion_fonasa.csv.gz` desde los archivos de beneficiarios de FONASA (diciembre de cada año). Necesita las bases originales y no hace falta para reproducir el artículo |
 | `validacion/` | Simulación de cobertura de los intervalos (150 series) |

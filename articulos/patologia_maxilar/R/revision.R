@@ -54,18 +54,7 @@ guardar(rbindlist(list(Total = va(cs, fon), Hospitalización = va(cs[h], fon), C
   `Solo FONASA` = va(cs[f], fon), `Sin 126100, total` = va(cs[s], fon), `Sin 126100, hospitalización` = va(cs[s & h], fon),
   `Sin 126100, CMA` = va(cs[s & !h], fon), `Sin 126100, solo FONASA` = va(cs[s & f], fon)), idcol = "analisis", fill = TRUE), "variacion_servicios")
 
-# 5. Regresión ecológica: sensibilidades ----------------------------------------------------------------
-sa <- fread(file.path(OUT, "tabla10_servicio_salud_razon_estandarizada.csv"), encoding = "UTF-8")
-alto <- sa$fuera == "Fuera 99,8%" & sa$re >= 1; oh <- grepl("Higgins", sa$nombre); mag <- sa$servicio_salud == 26
-eco <- function(x, fm = O ~ fte_por_100000 + I(cirugias_por_100000 / 100)) {
-  b <- coef(summary(glm.nb(update(fm, . ~ . + offset(log(E))), data = x)))[-1, , drop = FALSE]
-  data.table(n = nrow(x), termino = rownames(b), rr = exp(b[, 1]), li = exp(b[, 1] - 1.96 * b[, 2]), ls = exp(b[, 1] + 1.96 * b[, 2]), p = b[, 4])
-}
-guardar(rbindlist(list(Principal = eco(sa), `Sin razones altas` = eco(sa[!alto]), `Sin Magallanes` = eco(sa[!mag]), `Sin O'Higgins` = eco(sa[!oh]),
-  `Sin O'Higgins ni razones altas` = eco(sa[!oh & !alto]), `Sin O'Higgins ni Magallanes` = eco(sa[!oh & !mag]),
-  `Solo dotación` = eco(sa, O ~ fte_por_100000), `Solo lista de espera` = eco(sa, O ~ I(cirugias_por_100000 / 100))), idcol = "modelo"), "regresion_ecologica")
-
-# 6. Modelo mixto de CMA: sensibilidades (varios minutos) ------------------------------------------------
+# 5. Modelo mixto de CMA: sensibilidades (varios minutos) ------------------------------------------------
 mix <- list(Principal = mor_cma(cs), `Sin previsión desconocida` = mor_cma(cs[prevision != "Desconocida"]),
   `Con número de procedimientos` = mor_cma(copy(cs)[, nproc := factor(pmin(n_proc, 3))], "subgrupo + grupo_edad + sexo + fonasa + nproc + factor(anio)"),
   `Sin 126100` = mor_cma(cs[cod_hospital != ATIPICO]))
@@ -73,7 +62,7 @@ guardar(rbindlist(lapply(mix, function(m) { o <- m$or[termino == "fonasa"]
   data.table(n = m$n, hospitales = m$hospitales, mor = m$mor, li = m$mor_li, ls = m$mor_ls, icc = m$icc, or_fonasa = o$or, or_li = o$or_li, or_ls = o$or_ls) }),
   idcol = "modelo"), "modelo_mixto")
 
-# 7. DEIS hasta 2024 (sin el último año) ----------------------------------------------------------------
+# 6. DEIS hasta 2024 (sin el último año) ----------------------------------------------------------------
 set.seed(20261110); aj <- fread(file.path(OUT, "tabla4c_joinpoint_ajuste.csv"), encoding = "UTF-8")
 guardar(rbindlist(lapply(c("Total", names(table(aj$serie))[grepl("^(Dientes|Lesiones)", names(table(aj$serie)))]), function(k)
   joinpoint_tabla(joinpoint_nb(aj[serie == k & anio <= 2024, .(anio, n, den)], B = as.integer(Sys.getenv("CMF_BOOT", "1999"))), k)), fill = TRUE), "joinpoint_hasta_2024")
