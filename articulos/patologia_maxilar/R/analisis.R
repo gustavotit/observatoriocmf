@@ -257,8 +257,7 @@ if (length(A_GRD)) {
 
   # 4. Variación entre Servicios de Salud (residencia) ------------------------------------------------
   # Estandarización indirecta por edad quinquenal y sexo, funnel plot (límites de Poisson 95% y 99,8%),
-  # estadísticos de variación de áreas pequeñas (razón extrema, SCV) y regresión binomial negativa ecológica
-  # de observados (offset esperados) sobre dotación CMF y lista de espera quirúrgica (módulo de oferta).
+  # estadísticos de variación de áreas pequeñas (razón extrema, SCV).
   # Años con comuna de residencia y edad exacta: GRD 2025 solo trae provincia y tramo de edad.
   a_terr <- tail(A_GRD[A_GRD <= 2024], 3)
   if (POB_GRD == "FONASA" && !is.null(GEO_FON) && "nivel_geografico" %in% names(GEO_FON)) {
@@ -273,8 +272,7 @@ if (length(A_GRD)) {
     pob_ine <- con_pob("INE", cmf_load("poblacion"))[anio %in% a_terr & sexo %in% c("Hombre", "Mujer")]
     sa <- small_area(q_sa, pob)
     of <- cmf_load("oferta_servicios")
-    if (!is.null(of)) sa <- merge(sa, of[, .(servicio_salud = as.integer(servicio_salud_id), nombre = nombre_servicio_salud, fte_por_100000,
-                                             cirugias_por_100000, cirugias_mediana_dias)], by = "servicio_salud", all.x = TRUE)
+    if (!is.null(of)) sa <- merge(sa, of[, .(servicio_salud = as.integer(servicio_salud_id), nombre = nombre_servicio_salud)], by = "servicio_salud", all.x = TRUE)
     if (!"nombre" %in% names(sa)) sa[, nombre := as.character(servicio_salud)]
     guardar(sa[order(-re)], "tabla10_servicio_salud_razon_estandarizada")
     va <- variacion_areas(sa)
@@ -313,22 +311,6 @@ if (length(A_GRD)) {
          nrow(fuera), " de ", nrow(sa), " (", paste(head(fuera[order(-re)]$nombre, 6), collapse = ", "), "). Denominador: ", POB_GRD, ". ",
          paste(va_all[-1, sprintf("%s: SCV x100 = %s, razón extrema %s, P90/P10 %s, %d fuera de 99,8%%", actividad, fmt(scv_x100, 1),
                                   fmt(razon_extrema, 1), fmt(p90_p10, 1), fuera_99_8)], collapse = "; "), ".")
-    # Regresión ecológica (n = Servicios): RR por +1 FTE CMF por 100.000 y por +100 cirugías en espera por 100.000.
-    eco <- sa[!is.na(fte_por_100000) & !is.na(cirugias_por_100000) & E > 0]
-    if (nrow(eco) >= 10) {
-      ajusta_eco <- function(x, etiqueta) {
-        m <- tryCatch(MASS::glm.nb(O ~ fte_por_100000 + I(cirugias_por_100000 / 100) + offset(log(E)), data = x),
-                      error = function(e) stats::glm(O ~ fte_por_100000 + I(cirugias_por_100000 / 100) + offset(log(E)), family = quasipoisson(), data = x))
-        cf <- coef(summary(m))[-1, , drop = FALSE]
-        data.table(modelo = etiqueta, termino = c("FTE CMF por 100.000 (+1)", "Cirugías en espera por 100.000 (+100)"),
-                   rr = exp(cf[, 1]), rr_li = exp(cf[, 1] - 1.96 * cf[, 2]), rr_ls = exp(cf[, 1] + 1.96 * cf[, 2]), p = cf[, 4], n_areas = nrow(x))
-      }
-      te <- rbind(ajusta_eco(eco, "Todos los Servicios"), ajusta_eco(eco[fuera != "Fuera 99,8%" | re < 1], "Sin valores altos fuera de 99,8%"))
-      guardar(te, "tabla10c_regresion_ecologica_oferta")
-      r1 <- te[modelo == "Todos los Servicios"][1]
-      nota("Regresión ecológica (", r1$n_areas, " Servicios): RR por +1 FTE CMF/100.000 = ", fmt(r1$rr, 2), " (", fmt(r1$rr_li, 2), "-", fmt(r1$rr_ls, 2),
-           "); sin los valores altos atípicos: ", fmt(te[modelo != "Todos los Servicios"][1]$rr, 2), ".")
-    }
   }
 }
 
