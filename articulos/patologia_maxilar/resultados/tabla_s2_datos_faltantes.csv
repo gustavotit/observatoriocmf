@@ -1,0 +1,14 @@
+fuente,variable,n_sin_dato,pct_sin_dato
+egresos_deis Hospitalización,subgrupo,0,0
+egresos_deis Hospitalización,sexo,775,3.56649792913023
+egresos_deis Hospitalización,grupo_edad,729,3.35480901978831
+egresos_deis Hospitalización,sector,769,3.53888633225955
+egresos_deis Hospitalización,prevision,2461,11.3253566497929
+grd Hospitalización,subgrupo,0,0
+grd Hospitalización,sexo,0,0
+grd Hospitalización,grupo_edad,0,0
+grd Hospitalización,prevision,1,0.0464900046490005
+grd CMA,subgrupo,0,0
+grd CMA,sexo,0,0
+grd CMA,grupo_edad,0,0
+grd CMA,prevision,5,0.0599736116108912

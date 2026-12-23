@@ -256,7 +256,10 @@ test_that("pabellón GRD: si USOSPABELLON viene incompleto, las filas sin dato u
   # Años con el campo completo: no cambia.
   h <- harmonize_events(grd_raw(c("1", "0", "0", "2")), cfg$colmaps$grd, cfg, dicts, "grd", 2021L)
   expect_equal(h$ev$pabellon, c(TRUE, FALSE, FALSE, TRUE))
-  # 2025: vacío entero, todo desde la fecha.
+  # 2025: el campo trae el tipo de pabellón en texto; no se reconoce y manda la fecha.
+  h <- harmonize_events(grd_raw(c("Pabellón Central u Obstétrico", "Sala de procedimiento", "Pabellón ambulatorio", "")), cfg$colmaps$grd, cfg, dicts, "grd", 2025L)
+  expect_equal(h$ev$pabellon, c(TRUE, FALSE, TRUE, TRUE))
+  # Vacío entero: todo desde la fecha.
   h <- harmonize_events(grd_raw(""), cfg$colmaps$grd, cfg, dicts, "grd", 2025L)
   expect_equal(h$ev$pabellon, c(TRUE, FALSE, TRUE, TRUE))
 })
