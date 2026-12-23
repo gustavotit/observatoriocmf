@@ -13,7 +13,6 @@
   Corregidos `data-casos/casos_grd_2025.csv.gz` y el cubo publicado; ninguna otra columna cambia.
 - Corrección: los efectos por hospital del modelo mixto (`mor_cma()`) se extraen antes del perfil de verosimilitud, que los
   encogía. El MOR, la varianza y los OR no cambian.
-- *Capacidad instalada*: la app muestra las notas de calidad de la tabla (O'Higgins: faltan horas en 13 de 17 filas).
 
 ## Anomalías dentofaciales y cirugía ortognática
 
