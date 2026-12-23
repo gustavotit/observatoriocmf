@@ -316,10 +316,12 @@ harmonize_events <- function(raw, map, cfg, dicts, fuente, anio_archivo = NA_int
     out[, actividad := data.table::fifelse(hospitalizacion, "Hospitalización", data.table::fifelse(es_cma, "CMA", NA_character_))]
     pab_num <- as_num(g("uso_pabellon")); pab_txt <- normalize_value(g("uso_pabellon"))
     pab <- (!is.na(pab_num) & pab_num > 0) | pab_txt %in% c("SI", "S", "YES", "TRUE")
-    # USOSPABELLON vino vacío en 2025 y lleno solo en algunos hospitales en 2020. Si menos de la mitad de las filas
+    # USOSPABELLON viene lleno solo en algunos hospitales en 2020. Si menos de la mitad de las filas
     # lo informa, cada fila sin dato usa la fecha de intervención como respaldo (las que lo informan lo conservan).
     # Los años con el campo completo no cambian.
-    pab_informado <- !is.na(pab_num) | (!is.na(pab_txt) & nzchar(pab_txt))
+    # En 2025 el campo trae el tipo de pabellón en texto ("Pabellón Central u Obstétrico", "Sala de procedimiento"...):
+    # solo cuentan como informados los números y los sí/no; el resto queda como dato ausente.
+    pab_informado <- !is.na(pab_num) | pab_txt %in% c("SI", "S", "YES", "TRUE", "NO", "N", "FALSE")
     if (mean(pab_informado) < 0.5 && has("fecha_intervencion")) {
       fint <- g("fecha_intervencion")
       con_fecha <- !is.na(fint) & nzchar(trimws(fint))

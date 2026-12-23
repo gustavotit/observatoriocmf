@@ -4,6 +4,16 @@
 
 # observatoriocmf (desarrollo)
 
+## Patología quirúrgica maxilar: código del artículo y correcciones
+
+- Nuevo directorio `articulos/patologia_maxilar/`: código del artículo (`analisis.R`), análisis de la revisión (`revision.R`),
+  funciones, beneficiarios FONASA por comuna y resultados agregados. Corre desde la raíz del repositorio.
+- Corrección: **pabellón GRD 2025** salía 0% en todos los módulos. Ese año `USOSPABELLON` trae el tipo de pabellón en texto,
+  y el ajuste hecho para 2020 lo leía como "sin pabellón". Si ningún valor se reconoce, ahora manda `FECHAINTERV1`.
+  Corregidos `data-casos/casos_grd_2025.csv.gz` y el cubo publicado; ninguna otra columna cambia.
+- Corrección: los efectos por hospital del modelo mixto (`mor_cma()`) se extraen antes del perfil de verosimilitud, que los
+  encogía. El MOR, la varianza y los OR no cambian.
+
 ## Anomalías dentofaciales y cirugía ortognática
 
 - Módulo **anomalías dentofaciales y cirugía ortognática** (`parches/anomalias_dentofaciales/`, disponible): cuatro

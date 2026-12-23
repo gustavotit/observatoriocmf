@@ -164,7 +164,7 @@ modulos:
     subgrupos_principales: [Dientes incluidos e impactados, Quistes de los maxilares, Tumores benignos de los maxilares,
                             "Tumor benigno óseo craneofacial (D16.4)"]
     # Queratoquiste: K09.0 hasta 2004 y desde 2017, D16.4/D16.5 entre 2005 y 2016 (OMS). Las tendencias por tipo de
-    # lesión se leen con "Lesiones de los maxilares" (quistes + tumores), que no depende de esa reclasificación.
+    # lesión se leen con "Lesiones de los maxilares" (quistes + tumores + D16.4), que no depende de esa reclasificación.
     agrupaciones:
       Dientes incluidos e impactados: [Dientes incluidos e impactados]
       Lesiones de los maxilares: [Quistes de los maxilares, Tumores benignos de los maxilares, "Tumor benigno óseo craneofacial (D16.4)"]
@@ -175,6 +175,8 @@ modulos:
       - {etiqueta: "20-29", min: 20, max: 29}
       - {etiqueta: "30-49", min: 30, max: 49}
       - {etiqueta: "50+", min: 50, max: 150}
+    # Calidad: el hospital 126100 (Magallanes) registra 90-216 episodios al año en 2019-2022, 329 en 2023, 524 en 2024 y
+    # 17 en 2025. Los mapas y razones por Servicio de Salud de 2022-2024 dependen de él (articulos/patologia_maxilar).
     metricas:
       egresos_deis: [cruda, egresos, ajustada_chile, conteo]
       grd: [cruda, ajustada, egresos, conteo]
