@@ -1,3 +1,7 @@
+# observatoriocmf 1.0.1 (2026-12-24)
+
+- Código del artículo de patología maxilar y corrección del pabellón GRD 2025
+
 # observatoriocmf 1.0.0 (2026-11-26)
 
 - Versión inicial pública del Observatorio de Cirugía Maxilofacial de Chile
