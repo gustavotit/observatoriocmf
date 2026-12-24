@@ -1,3 +1,7 @@
+# observatoriocmf 1.1.0 (2026-12-24)
+
+- Tasas GRD por beneficiarios FONASA, panel fijo de hospitales y módulo de lista de espera separado de dotación
+
 # observatoriocmf 1.0.1 (2026-12-24)
 
 - Código del artículo de patología maxilar y corrección del pabellón GRD 2025
