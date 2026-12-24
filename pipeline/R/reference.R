@@ -236,6 +236,78 @@ process_territorial <- function(cfg, dicts) {
         by = "servicio_salud", all.x = TRUE)
 }
 
+# Beneficiarios FONASA por año, Servicio de Salud, sexo y quinquenio (mismo esquema que la población INE publicada):
+# denominador opcional de las tasas GRD. Lo genera articulos/patologia_maxilar/R/fonasa.R desde los datos abiertos.
+process_population_fonasa <- function(cfg) {
+  vs <- ref_versions(cfg, "poblacion_fonasa")
+  if (!length(vs)) return(NULL)
+  out <- data.table::rbindlist(lapply(seq_along(vs), function(i) {
+    d <- read_version(vs[[i]]$id, vs[[i]]$v, cfg)
+    falta <- setdiff(c("anio", "region", "servicio_salud", "sexo", "edad_min", "edad_max", "grupo_edad_5", "poblacion"), names(d))
+    if (length(falta)) stop("Población FONASA: faltan columnas ", paste(falta, collapse = ", "))
+    for (k in c("anio", "region", "servicio_salud", "edad_min", "edad_max")) data.table::set(d, j = k, value = as.integer(d[[k]]))
+    # as.numeric y no as_num(): los decimales vienen con punto.
+    d[, poblacion := as.numeric(poblacion)]
+    d[, .v := i]
+    d[]
+  }), use.names = TRUE, fill = TRUE)
+  # Si dos versiones cubren el mismo año, manda la más reciente.
+  out <- out[out[, .I[.v == max(.v)], by = anio]$V1]
+  out[, .v := NULL][]
+}
+
+# Lista de espera (Visor Ciudadano del MINSAL) ---------------------------------------------------------------------
+#
+# Archivos que deja pipeline/lista_espera/descargar_lista_espera.py, siempre agregados:
+#   consultas: mes_corte, servicio_salud, especialidad, casos, ingresos, mediana_dias, p75_dias, p90_dias, promedio_dias,
+#              prop_mayor_12m
+#   cirugias:  mes_corte, servicio_salud, codigo, casos, mediana_dias, p25_dias, p75_dias
+# servicio_salud = "Nacional" en los totales país (incluyen los registros de Seremi, que no se asignan a un Servicio).
+LE_MESES <- c("ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic")
+LE_SERVICIOS <- c("ARICA" = 1, "TARAPACA" = 2, "ANTOFAGASTA" = 3, "ATACAMA" = 4, "COQUIMBO" = 5, "VALPARAISO SA" = 6,
+                  "VINA DEL MAR Q" = 7, "ACONCAGUA" = 8, "M NORTE" = 9, "M OCCIDENTE" = 10, "M CENTRAL" = 11,
+                  "M ORIENTE" = 12, "M SUR" = 13, "M SUR ORIENTE" = 14, "O HIGGINS" = 15, "DEL MAULE" = 16, "NUBLE" = 17,
+                  "CONCEPCION" = 18, "TALCAHUANO" = 19, "BIO BIO" = 20, "A SUR" = 21, "LOS RIOS" = 22, "OSORNO" = 23,
+                  "DEL RELONCAVI" = 24, "AYSEN" = 25, "MAGALLANES" = 26, "ARAUCO" = 28, "A NORTE" = 29, "CHILOE" = 33)
+le_clave <- function(x) {
+  x <- toupper(iconv(enc2utf8(as.character(x)), "UTF-8", "ASCII//TRANSLIT", sub = ""))
+  trimws(gsub("[^A-Z]+", " ", gsub("[~^\"`]", "", x)))
+}
+le_fecha <- function(x) {   # "2026-sept" -> 2026-09-01
+  p <- data.table::tstrsplit(tolower(x), "-", fixed = TRUE)
+  m <- match(substr(p[[2]], 1, 3), LE_MESES)
+  if (anyNA(m)) stop("Lista de espera: mes de corte no reconocido: ", paste(unique(x[is.na(m)]), collapse = ", "))
+  sprintf("%s-%02d-01", p[[1]], m)
+}
+le_leer <- function(cfg, rol, clave, numericas) {
+  vs <- ref_versions(cfg, rol)
+  if (!length(vs)) return(NULL)
+  d <- data.table::rbindlist(lapply(seq_along(vs), function(i) read_version(vs[[i]]$id, vs[[i]]$v, cfg)[, .v := i]),
+                             use.names = TRUE, fill = TRUE)
+  for (k in numericas) data.table::set(d, j = k, value = as.numeric(d[[k]]))
+  d[, `:=`(mes = le_fecha(mes_corte), .c = le_clave(servicio_salud))]
+  otros <- setdiff(unique(d$.c), c(names(LE_SERVICIOS), "NACIONAL"))
+  no_seremi <- otros[!grepl("^SEREMI", otros)]
+  if (length(no_seremi)) stop("Lista de espera: Servicio de Salud no reconocido: ", paste(no_seremi, collapse = ", "))
+  d <- d[!(.c %in% otros)]
+  d[, `:=`(nacional = .c == "NACIONAL", servicio_salud = as.integer(LE_SERVICIOS[.c]))]
+  # Si dos archivos traen el mismo mes, manda el más reciente completo.
+  d <- d[d[, .I[.v == max(.v)], by = mes]$V1]
+  if (anyDuplicated(d, by = c("mes", "nacional", "servicio_salud", clave))) stop("Lista de espera: filas repetidas")
+  d[, c("mes", "nacional", "servicio_salud", clave, numericas), with = FALSE]
+}
+process_lista_espera <- function(cfg, dicts) {
+  con <- le_leer(cfg, "lista_espera_consultas", "especialidad",
+                 c("casos", "ingresos", "mediana_dias", "p75_dias", "p90_dias", "promedio_dias", "prop_mayor_12m"))
+  cir <- le_leer(cfg, "lista_espera_cirugias", "codigo", c("casos", "mediana_dias", "p25_dias", "p75_dias"))
+  if (!is.null(cir)) {
+    sin <- setdiff(cir$codigo, dicts$prestaciones_le$codigo)
+    if (length(sin)) log_msg("Aviso: prestaciones de lista de espera fuera del diccionario (se omiten): ", paste(sin, collapse = ", "))
+    cir <- cir[codigo %in% dicts$prestaciones_le$codigo]
+  }
+  list(consultas = con, cirugias = cir)
+}
+
 apply_official_catalog <- function(dict, cfg, role) {
   vs <- ref_versions(cfg, role)
   if (!length(vs)) return(dict)

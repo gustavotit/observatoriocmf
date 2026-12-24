@@ -30,6 +30,11 @@ MEDIDAS <- c("n", "n_con_estada", "dias_estada", "n_estada_5", "n_estada_7", "n_
 #'   módulos de menores de 1 año); "universo" (por 1.000 egresos del universo de referencia del módulo, p. ej.
 #'   egresos por trauma); "egresos" (por 100.000 egresos totales de la fuente); "ajustada_chile" (por 100.000,
 #'   estandarizada a la distribución etaria chilena 2002-2025 con los grupos del módulo; sirve para el DEIS).
+#' @param denominador Población de las tasas por habitante: "ine" (toda la población, por defecto) o "fonasa"
+#'   (beneficiarios FONASA; solo GRD y solo los años con beneficiarios publicados). El GRD es la red pública: con INE,
+#'   los territorios con mucha ISAPRE muestran tasas más bajas sin que haya menos actividad.
+#' @param panel "todos" (por defecto) o "fijo": solo los hospitales GRD con casos del observatorio en todos los años
+#'   GRD, para leer tendencias sin el efecto de los hospitales que se suman a la red.
 #' @param suppress Ocultar celdas con menos de `n_min` casos.
 #' @param n_min Umbral de supresión (por defecto, el del pipeline).
 #' @return data.table con conteos, tasas, IC 95% e indicadores clínicos y de valor GRD.
@@ -38,8 +43,14 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
                       region = NULL, servicio_salud = NULL, sexo = NULL, grupo_edad = NULL, prevision = NULL,
                       sector = NULL, mecanismo = NULL, actividad = NULL, by = "anio",
                       metric = c("ajustada", "cruda", "conteo", "nacidos_vivos", "universo", "egresos", "ajustada_chile"),
+                      denominador = c("ine", "fonasa"), panel = c("todos", "fijo"),
                       suppress = TRUE, n_min = NULL) {
   metric <- match.arg(metric)
+  denominador <- match.arg(denominador)
+  panel <- match.arg(panel)
+  if (fuente != "grd" && (denominador != "ine" || panel != "todos")) {
+    stop("El denominador FONASA y el panel fijo de hospitales son solo para GRD")
+  }
   cubo <- cmf_load("cubo")
   if (is.null(cubo) || !nrow(cubo)) stop("Aún no hay datos procesados en ", cmf_data_dir())
   mod <- cmf_module(modulo)
@@ -59,11 +70,15 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
     if (!"actividad" %in% names(cubo)) cubo[, actividad := "Hospitalización"] else cubo[is.na(actividad), actividad := "Hospitalización"]
   }
   d <- filter_table(cubo, filtros)
+  if (panel == "fijo") {
+    if (!"panel_fijo" %in% names(d)) stop("Los datos publicados no traen el panel fijo de hospitales")
+    d <- d[as.logical(panel_fijo) %in% TRUE]
+  }
   # Tasas poblacionales: los años sin población INE (p. ej. 2001, antes de la serie 2002-2035) se excluyen del
   # numerador; si no, la tasa de un período que los incluye quedaría sobreestimada.
   sin_pob <- integer()
   if (metric %in% c("cruda", "ajustada", "ajustada_chile") && nrow(d)) {
-    pob_anios <- unique(cmf_load("poblacion")$anio)
+    pob_anios <- unique(pob_tabla(denominador)$anio)
     sin_pob <- sort(setdiff(unique(d$anio), pob_anios))
     if (length(sin_pob) && length(pob_anios)) {
       d <- d[!(anio %in% sin_pob)]
@@ -104,7 +119,7 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
   res[, `:=`(denominador = NA_real_, tasa = NA_real_, tasa_li = NA_real_, tasa_ls = NA_real_)]
   motivo <- NULL
   if (metric != "conteo") {
-    den <- tryCatch(rate_denominators(res, d, filtros, by, metric, mod, params),
+    den <- tryCatch(rate_denominators(res, d, filtros, by, metric, mod, params, denominador, panel),
                     error = function(e) { motivo <<- conditionMessage(e); NULL })
     if (!is.null(den)) {
       res[, c("denominador", "tasa", "tasa_li", "tasa_ls") := NULL]
@@ -119,10 +134,18 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
 
   if (length(by)) data.table::setorderv(res, by)
   data.table::setattr(res, "cmf_query", list(filtros = filtros, by = by, metric = metric, suppress = suppress,
+                                             denominador = denominador, panel = panel,
                                              n_min = n_min, version = cmf_version(), motivo_sin_tasa = motivo,
                                              anios_sin_poblacion = if (length(sin_pob)) sin_pob,
                                              por = rate_scale(metric, params, mod)))
   res[]
+}
+
+# Población de las tasas por habitante: INE o beneficiarios FONASA (misma estructura).
+pob_tabla <- function(denominador = "ine") {
+  p <- cmf_load(if (identical(denominador, "fonasa")) "poblacion_fonasa" else "poblacion")
+  if (is.null(p)) stop(if (identical(denominador, "fonasa")) "No hay beneficiarios FONASA publicados" else "No hay población INE cargada")
+  p
 }
 
 filter_table <- function(dt, filtros) {
@@ -228,13 +251,16 @@ module_bands5 <- function(mod, abierto = 80, fuente = "grd") {
   lab[lo >= (edad$min %||% 0) & hi <= (edad$max %||% 150)]
 }
 
-rate_denominators <- function(res, d, filtros, by, metric, mod, params) {
+rate_denominators <- function(res, d, filtros, by, metric, mod, params, denominador = "ine", panel = "todos") {
   por <- rate_scale(metric, params, mod)
   dims_extra <- c("subgrupo", "agrupacion", "actividad")
   edad <- mod_get(mod, "edad", filtros$fuente)
   if (metric %in% c("cruda", "ajustada", "ajustada_chile")) {
-    if (length(filtros$prevision) || length(filtros$sector)) {
-      stop("La población INE no tiene previsión ni sector: con esos filtros solo hay conteos")
+    # Con beneficiarios FONASA se puede restringir también el numerador a FONASA; otra previsión no tiene denominador.
+    prev_ok <- !length(filtros$prevision) || (denominador == "fonasa" && identical(as.character(filtros$prevision), "FONASA"))
+    if (!prev_ok || length(filtros$sector)) {
+      stop(if (denominador == "fonasa") "Los beneficiarios FONASA solo sirven para todos los egresos o los de previsión FONASA, sin filtro de sector"
+           else "La población INE no tiene previsión ni sector: con esos filtros solo hay conteos")
     }
     if (length(setdiff(by, c(DIM_POBLACION, dims_extra, "mecanismo")))) {
       stop("La población INE no tiene esa dimensión: solo hay conteos")
@@ -247,8 +273,7 @@ rate_denominators <- function(res, d, filtros, by, metric, mod, params) {
       stop("El DEIS publica la edad en tramos decenales en la mayoría de los años y no permite estandarizar ",
            "con quinquenios OMS: use la tasa cruda o la tasa por universo")
     }
-    pob <- cmf_load("poblacion")
-    if (is.null(pob)) stop("No hay población INE cargada")
+    pob <- pob_tabla(denominador)
     pf <- population_bands(filter_table(pob, filtros[c("anio", "region", "servicio_salud", "sexo")]))
     if (!is.null(edad)) {
       pf <- pf[edad_min >= (edad$min %||% 0) & pmin(edad_max, 150) <= (edad$max %||% 150)]
@@ -269,6 +294,10 @@ rate_denominators <- function(res, d, filtros, by, metric, mod, params) {
     }
     if (metric == "ajustada_chile") return(age_adjusted_chile(d, pf, by, por, mod, filtros$fuente, params))
     return(age_adjusted(d, pf, by, por, module_bands5(mod, params$edad$grupo_abierto %||% 80, filtros$fuente)))
+  }
+  # Los totales de egresos y el universo suman todos los hospitales: no sirven de denominador del panel fijo.
+  if (panel == "fijo" && metric %in% c("egresos", "universo")) {
+    stop("Con el panel fijo de hospitales no hay tasas por egresos: el denominador incluye a todos los hospitales")
   }
   if (metric == "egresos") {
     if (length(filtros$grupo_edad) || length(filtros$servicio_salud) || length(filtros$prevision) ||

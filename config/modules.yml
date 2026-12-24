@@ -291,11 +291,20 @@ modulos:
     publicaciones:
       - "[Hospitalizaciones y cirugía de la articulación temporomandibular en Chile: DEIS 2001-2025 y GRD 2019-2025]"
 
+  - id: lista_espera
+    color: "#5B7F3B"
+    tipo: territorial
+    nombre: Lista de espera
+    descripcion: Consultas nuevas por mes desde junio de 2023 y cirugías por prestación, por Servicio de Salud.
+    fuentes: [lista_espera]
+    estado: disponible
+    publicaciones: []
+
   - id: oferta
     color: "#374E55"          # color del módulo (pestaña y series de una sola línea)
     tipo: territorial
-    nombre: Capacidad instalada y lista de espera
-    descripcion: Dotación pública de cirujanos maxilofaciales (RNPI y remuneraciones), FTE por 100.000 residentes y listas de espera por Servicio de Salud.
+    nombre: Dotación de cirujanos maxilofaciales
+    descripcion: Especialistas en la red pública (RNPI y remuneraciones) y FTE por 100.000 residentes, por Servicio de Salud.
     fuentes: [oferta_servicios]
     estado: disponible
     publicaciones:

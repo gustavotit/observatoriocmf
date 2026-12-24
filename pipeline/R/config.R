@@ -101,7 +101,11 @@ load_dictionaries <- function(cfg) {
     cw[is.na(cantidad), cantidad := 1]
   }
 
-  list(dx = dx, proc = proc, ce = ce, regiones = reg, comunas = com, comunas_legacy = legacy,
+  # Prestaciones de la lista de espera quirúrgica: grupo, módulo del observatorio y código por confirmar.
+  ple <- read_dict(root, "prestaciones_lista_espera.csv")
+  if (nrow(ple)) ple[, confirmar := as_flag(confirmar)]
+
+  list(prestaciones_le = ple, dx = dx, proc = proc, ce = ce, regiones = reg, comunas = com, comunas_legacy = legacy,
        comunas_alias = alias, provincias = prov, servicios = ss, estandar = std, precios = precios, clusters = clusters,
        crosswalk = cw)
 }

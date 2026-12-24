@@ -1,5 +1,5 @@
 {
-  "fecha": "2026-12-01 21:45:17 UTC",
+  "fecha": "2026-12-24 00:32:53 UTC",
   "errores": [],
   "advertencias": [
     "egresos_deis 2023: 8.75% sin región resuelta",
@@ -37,7 +37,16 @@
       },
       "pct_sin_edad": 3.71,
       "pct_sin_grupo_quinquenal": 89.45,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 3.71,
       "pct_sin_sexo": 3.71,
       "pct_sin_estada": 0.02,
@@ -76,7 +85,16 @@
       },
       "pct_sin_edad": 13.43,
       "pct_sin_grupo_quinquenal": 92.62,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 13.43,
       "pct_sin_sexo": 13.43,
       "pct_sin_estada": 13.43,
@@ -115,7 +133,16 @@
       },
       "pct_sin_edad": 0,
       "pct_sin_grupo_quinquenal": 89.02,
-      "etiquetas_edad_sin_grupo": ["1-9", "20-29", "50-59", "60-69", "10-19", "70-79", "30-39", "40-49"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "20-29",
+        "50-59",
+        "60-69",
+        "10-19",
+        "70-79",
+        "30-39",
+        "40-49"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 0.4,
       "pct_sin_estada": 0.04,
@@ -154,7 +181,16 @@
       },
       "pct_sin_edad": 1.09,
       "pct_sin_grupo_quinquenal": 89.08,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.09,
       "pct_sin_estada": 0.02,
@@ -193,7 +229,16 @@
       },
       "pct_sin_edad": 1.14,
       "pct_sin_grupo_quinquenal": 88.89,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.14,
       "pct_sin_estada": 0.02,
@@ -232,7 +277,16 @@
       },
       "pct_sin_edad": 1.09,
       "pct_sin_grupo_quinquenal": 88.94,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.09,
       "pct_sin_estada": 0.02,
@@ -271,7 +325,16 @@
       },
       "pct_sin_edad": 1.9,
       "pct_sin_grupo_quinquenal": 88.65,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.9,
       "pct_sin_estada": 0.02,
@@ -310,7 +373,16 @@
       },
       "pct_sin_edad": 3,
       "pct_sin_grupo_quinquenal": 88.07,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 3,
       "pct_sin_estada": 0.03,
@@ -349,7 +421,16 @@
       },
       "pct_sin_edad": 1.58,
       "pct_sin_grupo_quinquenal": 88.47,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.58,
       "pct_sin_estada": 0.03,
@@ -388,7 +469,16 @@
       },
       "pct_sin_edad": 1.68,
       "pct_sin_grupo_quinquenal": 88.04,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 1.68,
       "pct_sin_estada": 0.03,
@@ -427,7 +517,16 @@
       },
       "pct_sin_edad": 2.46,
       "pct_sin_grupo_quinquenal": 88.58,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.46,
       "pct_sin_estada": 0.03,
@@ -452,7 +551,10 @@
         "atm": 151
       },
       "anios": 2012,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.92,
       "pct_region_por_comuna": 99.08,
@@ -506,7 +608,16 @@
       },
       "pct_sin_edad": 2.72,
       "pct_sin_grupo_quinquenal": 88.93,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.72,
       "pct_sin_estada": 0.03,
@@ -545,7 +656,16 @@
       },
       "pct_sin_edad": 2.89,
       "pct_sin_grupo_quinquenal": 88.9,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.89,
       "pct_sin_estada": 0.02,
@@ -584,7 +704,16 @@
       },
       "pct_sin_edad": 2.38,
       "pct_sin_grupo_quinquenal": 88.76,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.39,
       "pct_sin_estada": 0.03,
@@ -623,7 +752,16 @@
       },
       "pct_sin_edad": 2,
       "pct_sin_grupo_quinquenal": 88.79,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2,
       "pct_sin_estada": 0.03,
@@ -662,7 +800,16 @@
       },
       "pct_sin_edad": 2.15,
       "pct_sin_grupo_quinquenal": 88.62,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.15,
       "pct_sin_estada": 0.03,
@@ -701,7 +848,16 @@
       },
       "pct_sin_edad": 2.94,
       "pct_sin_grupo_quinquenal": 88.6,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.94,
       "pct_sin_estada": 0.03,
@@ -740,7 +896,16 @@
       },
       "pct_sin_edad": 2.63,
       "pct_sin_grupo_quinquenal": 88.44,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.63,
       "pct_sin_estada": 0.03,
@@ -779,7 +944,16 @@
       },
       "pct_sin_edad": 2.82,
       "pct_sin_grupo_quinquenal": 89.35,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.82,
       "pct_sin_estada": 0.04,
@@ -804,7 +978,10 @@
         "atm": 425
       },
       "anios": 2021,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.71,
       "pct_region_por_comuna": 99.29,
@@ -843,7 +1020,10 @@
         "atm": 690
       },
       "anios": 2022,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.73,
       "pct_region_por_comuna": 99.27,
@@ -857,7 +1037,16 @@
       },
       "pct_sin_edad": 2.48,
       "pct_sin_grupo_quinquenal": 88.96,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 2.48,
       "pct_sin_estada": 0.03,
@@ -882,7 +1071,10 @@
         "atm": 705
       },
       "anios": 2023,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 8.75,
       "pct_region_por_comuna": 91.25,
@@ -896,7 +1088,16 @@
       },
       "pct_sin_edad": 7.95,
       "pct_sin_grupo_quinquenal": 89.73,
-      "etiquetas_edad_sin_grupo": ["1-9", "10-19", "20-29", "30-39", "40-49", "50-59", "60-69", "70-79"],
+      "etiquetas_edad_sin_grupo": [
+        "1-9",
+        "10-19",
+        "20-29",
+        "30-39",
+        "40-49",
+        "50-59",
+        "60-69",
+        "70-79"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 7.95,
       "pct_sin_estada": 0.04,
@@ -921,7 +1122,10 @@
         "atm": 600
       },
       "anios": 2024,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 2.88,
       "pct_region_por_comuna": 97.12,
@@ -960,7 +1164,10 @@
         "atm": 779
       },
       "anios": 2025,
-      "campos_faltantes": ["servicio_salud_estab", "intervencion"],
+      "campos_faltantes": [
+        "servicio_salud_estab",
+        "intervencion"
+      ],
       "valores_no_reconocidos": [],
       "pct_sin_region": 7.97,
       "pct_region_por_comuna": 92.03,
@@ -974,7 +1181,16 @@
       },
       "pct_sin_edad": 6.98,
       "pct_sin_grupo_quinquenal": 89.65,
-      "etiquetas_edad_sin_grupo": ["70-79", "60-69", "50-59", "10-19", "20-29", "1-9", "40-49", "30-39"],
+      "etiquetas_edad_sin_grupo": [
+        "70-79",
+        "60-69",
+        "50-59",
+        "10-19",
+        "20-29",
+        "1-9",
+        "40-49",
+        "30-39"
+      ],
       "pct_fallecido_na": 0,
       "pct_sin_sexo": 6.98,
       "pct_sin_estada": 0.04,
@@ -1280,7 +1496,11 @@
       "casos_por_modulo": {
         "cancer_oral": 1036
       },
-      "anios": [2024, 2025, 2026],
+      "anios": [
+        2024,
+        2025,
+        2026
+      ],
       "campos_faltantes": [],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0.03,
@@ -1327,7 +1547,31 @@
       "casos_por_modulo": {
         "cancer_oral": 6037
       },
-      "anios": [2001, 2002, 2003, 2004, 2005, 2006, 2007, 2008, 2009, 2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021, 2022, 2023],
+      "anios": [
+        2001,
+        2002,
+        2003,
+        2004,
+        2005,
+        2006,
+        2007,
+        2008,
+        2009,
+        2010,
+        2011,
+        2012,
+        2013,
+        2014,
+        2015,
+        2016,
+        2017,
+        2018,
+        2019,
+        2020,
+        2021,
+        2022,
+        2023
+      ],
       "campos_faltantes": [],
       "valores_no_reconocidos": [],
       "pct_sin_region": 0,
@@ -1402,5 +1646,9 @@
       "anios_preliminares": [],
       "anios_excluidos": []
     }
+  },
+  "panel_grd": {
+    "n_hospitales": 64,
+    "anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025]
   }
 }

@@ -4,7 +4,7 @@
 # registrada, el mapa de columnas, los diccionarios, los módulos, los parámetros o el código.
 
 DIMENSIONES <- c("fuente", "modulo", "subgrupo", "anio", "region", "servicio_salud", "sexo", "grupo_edad",
-                 "grupo_edad_5", "prevision", "sector", "mecanismo", "actividad")
+                 "grupo_edad_5", "prevision", "sector", "mecanismo", "actividad", "panel_fijo")
 DIM_UNIVERSO <- c("fuente", "modulo", "anio", "region", "servicio_salud", "sexo", "grupo_edad",
                   "grupo_edad_5", "prevision", "sector")
 
@@ -169,6 +169,23 @@ process_event_source <- function(id, cfg, dicts, code_hash) {
 # Suma que devuelve NA (no 0) cuando no hay ningún dato: distingue "sin información" de "cero".
 sum_or_na <- function(x) if (all(is.na(x))) NA_real_ else sum(x, na.rm = TRUE)
 
+# Panel fijo de hospitales GRD: los que registran algún caso del observatorio (cualquier módulo y subgrupo) en todos los
+# años GRD cargados. La red que informa GRD crece (hospitales con casos: 65 en 2019, 76 en 2025), así que parte del alza de
+# los conteos es cobertura. NA en las demás fuentes.
+panel_hospitales <- function(eventos) {
+  if (is.null(eventos) || !nrow(eventos) || !all(c("fuente", "cod_hospital", "anio") %in% names(eventos))) {
+    return(list(hospitales = integer(), anios = integer()))
+  }
+  g <- unique(eventos[fuente == "grd" & !is.na(cod_hospital), .(cod_hospital, anio)])
+  anios <- sort(unique(eventos[fuente == "grd"]$anio))
+  list(hospitales = sort(g[, .N, by = cod_hospital][N == length(anios)]$cod_hospital), anios = anios)
+}
+en_panel_fijo <- function(eventos) {
+  p <- panel_hospitales(eventos)
+  if (!"cod_hospital" %in% names(eventos)) return(rep(NA, nrow(eventos)))
+  data.table::fifelse(eventos$fuente == "grd", eventos$cod_hospital %in% p$hospitales, NA)
+}
+
 # Cubo agregado: una fila por combinación de dimensiones con conteos y sumas.
 build_cube <- function(eventos, modules_cfg) {
   if (is.null(eventos) || !nrow(eventos)) return(data.table::data.table())
@@ -176,6 +193,7 @@ build_cube <- function(eventos, modules_cfg) {
   names(mec_mod) <- vapply(modules_cfg, `[[`, character(1), "id")
   ev <- data.table::copy(eventos)
   ev[!(modulo %in% names(mec_mod)[mec_mod]), mecanismo := NA_character_]
+  ev[, panel_fijo := en_panel_fijo(ev)]
   for (k in c("valor_grd", "valor_grd_nominal_real", "costo_mai", "costo_indirecto", "riss", "riss_excl", "n_proc")) {
     if (!k %in% names(ev)) ev[, (k) := NA_real_]
   }

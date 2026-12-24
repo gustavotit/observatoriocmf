@@ -6,7 +6,7 @@
 # sha256 (opcional), fecha_carga, nota.
 #
 # rol: egresos | defunciones | poblacion | nacimientos | ipc | aranceles | productividad | catalogo_dx |
-#      catalogo_proc | territorial
+#      catalogo_proc | territorial | poblacion_fonasa | lista_espera_consultas | lista_espera_cirugias
 
 fuentes:
   egresos_deis:
@@ -106,3 +106,33 @@ fuentes:
           último mes validado. Listas de espera al 30-09-2026; consultas nuevas = CMF + cirugía bucal; cirugías =
           84 códigos seleccionados (Tabla S2). Especialistas = afiliaciones persona-Servicio (23 en dos Servicios;
           310 especialistas únicos a nivel nacional).
+
+  poblacion_fonasa:
+    nombre: Beneficiarios FONASA por comuna, sexo y edad (datos abiertos FONASA)
+    rol: poblacion_fonasa
+    formato_esperado: "CSV que deja articulos/patologia_maxilar/R/fonasa.R: anio, region, servicio_salud, sexo, edad_min, edad_max, grupo_edad_5, poblacion"
+    mapa_columnas: ~
+    versiones:
+      - version: "FONASA 2019-2025"
+        archivo: data-small/poblacion_fonasa/FONASA-2019_2025.csv
+        notas: Beneficiarios de diciembre de cada año. Los que no tienen comuna (cerca de 1,5%) se reparten.
+
+  lista_espera_consultas:
+    nombre: Lista de espera, consultas nuevas de especialidad odontológica por mes (Visor Ciudadano, MINSAL)
+    rol: lista_espera_consultas
+    formato_esperado: "consultas_{desde}_{hasta}.csv, de pipeline/lista_espera/descargar_lista_espera.py"
+    mapa_columnas: ~
+    versiones:
+      - version: "2023-06 a 2026-10"
+        archivo: data-small/lista_espera/consultas_2023-06_2026-10.csv
+        notas: Extracción del 16-12-2026. El último mes del visor se omite porque está incompleto.
+
+  lista_espera_cirugias:
+    nombre: Lista de espera quirúrgica por prestación (Visor Ciudadano, MINSAL)
+    rol: lista_espera_cirugias
+    formato_esperado: "cirugias_{desde}_{hasta}.csv, de pipeline/lista_espera/descargar_lista_espera.py"
+    mapa_columnas: ~
+    versiones:
+      - version: "2026-09"
+        archivo: data-small/lista_espera/cirugias_2026-09.csv
+        notas: Extracción del 27-10-2026, corte 30-09-2026. Trae 84 códigos; se usan los del diccionario. Grupos y módulos en dictionaries/prestaciones_lista_espera.csv.

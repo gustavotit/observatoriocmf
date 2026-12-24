@@ -8,6 +8,14 @@
 
 # observatoriocmf (desarrollo)
 
+## Denominador FONASA, panel fijo y lista de espera
+
+- GRD: tasas por beneficiarios FONASA y panel fijo de hospitales, como opciones. Lo predeterminado y las cifras publicadas no cambian.
+- Módulo nuevo de lista de espera, separado de dotación: consultas nuevas por mes desde junio de 2023 y cirugías por prestación
+  (83 códigos: no se cuentan las biopsias de piel de Dermatología, 16-02-201).
+- Pestaña "En espera" en patología maxilar, anomalías dentofaciales, fisuras y ATM.
+- Funciones nuevas: `cmf_espera_consultas()`, `cmf_espera_cirugias()`, `cmf_plot_espera()`.
+
 ## Patología quirúrgica maxilar: código del artículo y correcciones
 
 - Nuevo directorio `articulos/patologia_maxilar/`: código del artículo (`analisis.R`), análisis de la revisión (`revision.R`),
