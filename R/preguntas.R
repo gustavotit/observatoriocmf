@@ -389,11 +389,17 @@ pq_definicion <- function(modulo, fuente) {
 
 pq_oferta <- function(txt, terr) {
   o <- cmf_load("oferta_servicios")
-  if (is.null(o) || !nrow(o)) return(pq_no_entiendo("Aún no hay datos de capacidad instalada y lista de espera."))
+  if (is.null(o) || !nrow(o)) return(pq_no_entiendo("Aún no hay datos de dotación y lista de espera."))
   o <- data.table::copy(o)
   s <- cmf_service_names()
   o[, nombre := s$nombre[match(servicio_salud, s$codigo_servicio_salud)]]
   o[, region := s$region[match(servicio_salud, s$codigo_servicio_salud)]]
+  # Cirugías en espera: las mismas prestaciones que el módulo de lista de espera, no el total de la tabla del manuscrito.
+  cir <- tryCatch(cmf_espera_cirugias(mes = "2026-09-01"), error = function(e) NULL)
+  if (!is.null(cir)) {
+    o[, cirugias_pendientes := cir$casos[match(servicio_salud, cir$servicio_salud)]]
+    o[, cirugias_por_100000 := cir$tasa[match(servicio_salud, cir$servicio_salud)]]
+  }
   ind <- if (pq_has(txt, c("cirugia", "operacion", "quirurgic"))) {
     if (pq_has(txt, c("dias", "mediana", "cuanto (tiempo )?espera", "demora"))) "cirugias_mediana_dias" else "cirugias_pendientes"
   } else if (pq_has(txt, c("consulta", "espera", "esperando"))) {
@@ -412,7 +418,13 @@ pq_oferta <- function(txt, terr) {
            consultas_nuevas_por_100000 = "consultas nuevas en espera por 100.000 habitantes",
            cirugias_por_100000 = "cirugías en espera por 100.000 habitantes")
   fecha <- unique(o$version_fuente)[1]
-  pie <- paste0("Fuente: RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE; listas de espera al ", fecha, ".")
+  espera <- grepl("^(consultas|cirugias)", col)
+  mod_id <- if (espera) "lista_espera" else "oferta"
+  mod_nom <- if (espera) "Lista de espera" else "Dotación de cirujanos maxilofaciales"
+  pie <- if (espera) paste0("Fuente: Visor Ciudadano de lista de espera (MINSAL), corte ", fecha, ".",
+                            if (col == "cirugias_mediana_dias") " Mediana calculada con 84 códigos, incluidas las biopsias de piel."
+                            else if (grepl("^cirugias", col)) paste0(" Son ", nrow(cmf_load("dic_prestaciones_le")), " códigos; algunos los comparten otras especialidades.") else "")
+         else "Fuente: RNPI (Superintendencia de Salud) y remuneraciones."
   sel <- if (length(terr$servicio_salud)) o[servicio_salud %in% terr$servicio_salud]
          else if (length(terr$region)) o[region %in% terr$region] else o[0]
   d <- if (col %in% c("especialistas_por_100000", "fte_por_100000", "consultas_nuevas_por_100000", "cirugias_por_100000",
@@ -421,18 +433,18 @@ pq_oferta <- function(txt, terr) {
     txt_v <- paste0(sel$nombre, ": ", pq_fmt(sel[[col]], d), " ", lbl[[col]])
     tabla <- if (nrow(sel) > 1) data.frame(`Servicio de Salud` = sel$nombre, Valor = pq_fmt(sel[[col]], d), check.names = FALSE)
     return(pq_respuesta(TRUE, c(paste0(paste(txt_v, collapse = "; "), "."), pie),
-      entendido = c(`Módulo` = "Capacidad instalada y lista de espera", Indicador = lbl[[col]],
+      entendido = c(`Módulo` = mod_nom, Indicador = lbl[[col]],
                     Territorio = paste(sel$nombre, collapse = ", ")),
-      tabla = tabla, modulo = "oferta"))
+      tabla = tabla, modulo = mod_id))
   }
   orden <- o[order(-get(col))]
   total <- if (!grepl("por_100000|mediana", col)) paste0("En los 29 Servicios de Salud suman ", pq_fmt(sum(o[[col]], na.rm = TRUE), d), " ", lbl[[col]], ". ") else ""
   top <- head(orden[!is.na(get(col))], 3)
   pq_respuesta(TRUE,
     c(paste0(total, "Los valores más altos: ", paste0(top$nombre, " (", pq_fmt(top[[col]], d), ")", collapse = ", "), "."), pie),
-    entendido = c(`Módulo` = "Capacidad instalada y lista de espera", Indicador = lbl[[col]], Territorio = "29 Servicios de Salud"),
+    entendido = c(`Módulo` = mod_nom, Indicador = lbl[[col]], Territorio = "29 Servicios de Salud"),
     tabla = data.frame(`Servicio de Salud` = orden$nombre, Valor = pq_fmt(orden[[col]], d), check.names = FALSE),
-    modulo = "oferta")
+    modulo = mod_id)
 }
 
 #' Responde una pregunta en lenguaje natural con los datos del observatorio

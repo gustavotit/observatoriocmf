@@ -51,6 +51,8 @@ export_outputs <- function(tables, cfg, validacion, out_dir = "inst/extdata") {
     # Años de defunciones que vienen de archivos preliminares del DEIS (la app y los métodos lo advierten).
     preliminares = list(defunciones_deis = sort(unique(as.integer(unlist(lapply(validacion$fuentes, function(q)
       if (identical(q$fuente, "defunciones_deis")) q$anios_preliminares)))))),
+    # Panel fijo de hospitales GRD (con casos en todos los años): lo citan los métodos.
+    panel_grd = validacion$panel_grd,
     n_errores = length(validacion$errores),
     n_advertencias = length(validacion$advertencias)
   )

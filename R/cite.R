@@ -24,10 +24,15 @@ describe_filters <- function(q) {
     if (length(f$prevision)) paste("previsión", paste(f$prevision, collapse = "/")),
     if (length(f$sector)) paste("sector", paste(tolower(f$sector), collapse = "/")),
     if (length(f$mecanismo)) paste("mecanismo", paste(tolower(f$mecanismo), collapse = "/")),
-    if (length(f$actividad)) paste(f$actividad, collapse = "/")
+    if (length(f$actividad)) paste(f$actividad, collapse = "/"),
+    if (identical(meta$denominador, "fonasa") && usa_poblacion(meta)) "por beneficiarios FONASA",
+    if (identical(meta$panel, "fijo")) "panel fijo de hospitales"
   )
   paste(c(FUENTE_CORTA[[f$fuente]], sg, anios, region, ss, sexo, edad, extra), collapse = "; ")
 }
+
+# ¿La consulta usa población (INE o FONASA) como denominador?
+usa_poblacion <- function(meta) meta$metric %in% c("cruda", "ajustada", "ajustada_chile", "valor_100k")
 
 cmf_caption <- function(q, width = 70) {
   txt <- paste0("Fuente: Observatorio CMF Chile v", attr(q, "cmf_query")$version, " (",
@@ -124,12 +129,27 @@ cmf_methods <- function(q) {
       dias_cama = " Se reportan los días cama (suma de la estada de los egresos con estada conocida).",
       estada_media = " Se reporta la estada media en días entre los egresos con estada conocida.")
   } else ""
+  if (identical(meta$denominador, "fonasa")) {
+    fon <- "los beneficiarios FONASA de diciembre de cada año por comuna, sexo y edad (los que no tienen comuna, cerca de 1,5%, se repartieron según la estructura de su área)"
+    if (length(tasa)) {
+      tasa <- sub("las estimaciones y proyecciones de población del INE por comuna (base Censo 2017)", fon, tasa, fixed = TRUE)
+      tasa <- sub("con denominadores INE por comuna", paste0("con ", fon, " como denominador"), tasa, fixed = TRUE)
+    }
+    eco <- sub("100.000 habitantes", "100.000 beneficiarios FONASA", eco, fixed = TRUE)
+    eco <- sub("las estimaciones y proyecciones de población del INE por comuna", fon, eco, fixed = TRUE)
+  }
+  pan <- if (identical(meta$panel, "fijo")) {
+    pg <- cmf_manifest()$panel_grd
+    paste0(" Se incluyeron solo los ", pg$n_hospitales, " hospitales con casos del observatorio en todos los años GRD (",
+           rango_txt(as.integer(unlist(pg$anios))), "), para separar la tendencia de la incorporación de hospitales a la red GRD",
+           if (usa_poblacion(meta)) "; las tasas describen la tendencia de ese panel, no el nivel nacional" else "", ".")
+  } else ""
   if (nzchar(eco)) tasa <- NULL
   prel <- if (muertes) cmf_anios_preliminares(f$fuente, f$anio) else integer()
   prel_txt <- if (length(prel)) paste0(" Las defunciones de ", rango_txt(prel),
                                        " corresponden a cifras preliminares del DEIS y pueden cambiar.") else ""
   paste0("Se analizaron ", fuente, anios, edad, " con códigos CIE-10 ", codigos, " ", donde, universo,
-         ", obtenidos mediante el Observatorio CMF Chile (versión ", meta$version, "). ", geo, edad_txt, mec, if (length(tasa)) paste0(" ", tasa), sev, valor, eco,
+         ", obtenidos mediante el Observatorio CMF Chile (versión ", meta$version, "). ", geo, edad_txt, mec, if (length(tasa)) paste0(" ", tasa), pan, sev, valor, eco,
          prel_txt, perdida_datos(q),
          if (muertes) " La unidad de análisis es la defunción. Las celdas con menos de " else
            " La unidad de análisis es el egreso, no la persona. Las celdas con menos de ", meta$n_min,
@@ -171,6 +191,8 @@ cmf_code <- function(q, plot = NULL, its_break = NULL, file = NULL, width = "1 c
               "actividad")) {
     if (length(f[[k]])) args <- c(args, paste0(k, " = ", dep(f[[k]])))
   }
+  if (identical(meta$denominador, "fonasa")) args <- c(args, 'denominador = "fonasa"')
+  if (identical(meta$panel, "fijo")) args <- c(args, 'panel = "fijo"')
   args <- c(args, paste0("by = ", dep(meta$by)), if (!eco) paste0('metric = "', meta$metric, '"'))
   fn_q <- if (eco) "cmf_query_eco(" else "cmf_query("
   code <- paste0("library(observatoriocmf)  # datos v", meta$version, "\n\n",

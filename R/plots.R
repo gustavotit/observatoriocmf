@@ -45,7 +45,11 @@ norm_estilo <- function(estilo) {
 }
 
 # Etiqueta del eje: la del indicador (económico o de un estudio) o la de la métrica epidemiológica.
-eje_label <- function(meta) meta$etiqueta %||% metric_label(meta$metric, meta$por %||% 1e5, cmf_unidad(meta$filtros$fuente))
+eje_label <- function(meta) {
+  if (!is.null(meta$etiqueta)) return(meta$etiqueta)
+  l <- metric_label(meta$metric, meta$por %||% 1e5, cmf_unidad(meta$filtros$fuente))
+  if (identical(meta$denominador, "fonasa")) sub("habitantes", "beneficiarios FONASA", l) else l
+}
 
 metric_label <- function(metric, por = 1e5, unidad = "Egresos") {
   p <- format(por, big.mark = ".", decimal.mark = ",", scientific = FALSE)
@@ -63,7 +67,8 @@ metric_label <- function(metric, por = 1e5, unidad = "Egresos") {
 # Pie de figura breve: la descripción completa de los filtros va en la cita y en el párrafo de métodos.
 cmf_fuente <- function(q) {
   fq <- attr(q, "cmf_query")
-  paste0("Fuente: ", if (!is.null(fq$fuente_txt)) paste0(fq$fuente_txt, "; ") else "", "Observatorio CMF Chile, versión ", fq$version, ".")
+  paste0("Fuente: ", if (!is.null(fq$fuente_txt)) paste0(fq$fuente_txt, "; ") else "", "Observatorio CMF Chile, versión ", fq$version, ".",
+         if (identical(fq$panel, "fijo")) " Panel fijo de hospitales.")
 }
 
 wrap_lbl <- function(x, width = 34) paste(strwrap(x, width = width), collapse = "\n")

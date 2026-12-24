@@ -1,0 +1,84 @@
+codigo,glosa,grupo,modulo,confirmar
+12-02-072,Reconstrucción de paredes orbitarias,Otros,,FALSE
+13-01-025,Taponamiento nasal anterior (proc. aut.),Otros,,FALSE
+13-01-026,Taponamiento nasal posterior,Otros,,FALSE
+13-02-022,Biopsia buco-faríngea (proc. aut.),Lesiones de mucosa y biopsias,,FALSE
+13-02-023,Sección y/o resección frenillos cavidad bucal,Cirugía bucal y preprotésica,,FALSE
+13-02-024,Drenaje de absceso o flegmón de piso de boca,Infecciones,,FALSE
+13-02-025,Drenaje de absceso o flegmón periamigdaliano,Infecciones,,FALSE
+13-02-027,Drenaje de absceso o flegmón de vestíbulo bucal,Infecciones,,FALSE
+13-02-030,Extracción de cálculos o tapones salivales,Glándulas salivales,,FALSE
+13-02-031,"Tumor benigno de la mucosa bucal, extirp. c/s biopsia bucofaríngea",Lesiones de mucosa y biopsias,,FALSE
+13-02-033,Extirpación de tumor benigno de la base de la lengua,Resecciones mayores,,FALSE
+13-02-045,Tratamiento quirúrgico de las fistulas buco-sinusales o buco-nasales y/o retiro cuerpos extraños del seno maxilar,Cirugía bucal y preprotésica,,FALSE
+14-02-017,Extirpación glándula salival sublingual,Glándulas salivales,,FALSE
+14-02-019,"Absceso parotídeo, sub-maxilar y/o cervical profundo, trat. quir.",Glándulas salivales,,FALSE
+14-02-020,"Conductos salivales de excreción, reimplantación oro-faríngea",Glándulas salivales,,FALSE
+14-02-021,Cierre de fístula salival: reparación del conducto de excreción,Glándulas salivales,,FALSE
+14-02-022,Extirpación de quiste o mucocele de glándula salival menor de labios,Glándulas salivales,,FALSE
+14-02-037,Maxilectomia parcial y reparación protésica,Resecciones mayores,,FALSE
+14-02-038,Maxilectomía parcial (incluye paladar óseo; reparación con colgajo),Resecciones mayores,,FALSE
+14-02-042,"Glosectomía parcial, reparación primaria",Resecciones mayores,,FALSE
+14-02-044,Hemimandibulectomía,Resecciones mayores,,FALSE
+14-02-045,Mandibulectomía total,Resecciones mayores,,FALSE
+14-02-047,Resección parcial de mandíbula,Resecciones mayores,,FALSE
+14-02-051,Genioplastía,Cirugía ortognática,anomalias_dentofaciales,FALSE
+14-02-052,Osteotomias segmentarias del maxilar o mandíbula,Cirugía ortognática,anomalias_dentofaciales,FALSE
+14-02-053,Osteotomias totales del maxilar o mandibula (tipo Le Fort I o sagital de rama),Cirugía ortognática,anomalias_dentofaciales,FALSE
+14-02-054,Reducción cerrada de fracturas maxilofaciales,Trauma maxilofacial,,FALSE
+14-02-055,Reducción abierta de fracturas maxilofaciales y estabilización con elementos de osteosíntesis,Trauma maxilofacial,,FALSE
+14-02-056,Reducción abierta de fracturas maxilofaciales con osteosíntesis única,Trauma maxilofacial,,FALSE
+14-02-059,Remoción de arcos dentarios o ligaduras de alambre,Trauma maxilofacial,,FALSE
+14-02-060,Remoción simple (proc.aut.),Trauma maxilofacial,,FALSE
+15-02-031,Corrección quirúrgica secundaria de queiloplastía,Fisuras y craneofacial,fisuras,FALSE
+15-02-032,"Queiloplastía primaria, un lado (proc. quir. completo por cualquier técnica)",Fisuras y craneofacial,fisuras,FALSE
+15-02-033,Cierre de paladar duro y/o cierre de comunicación oro-nasal,Fisuras y craneofacial,fisuras,FALSE
+15-02-034,Cierre mucoso vestíbulo oral o gingivo-periostio-plastía,Cirugía bucal y preprotésica,,FALSE
+15-02-035,Plastia de velo (cualquier técnica),Fisuras y craneofacial,fisuras,FALSE
+15-02-036,"Cierre de macrostomía, unilateral",Fisuras y craneofacial,,FALSE
+15-02-037,Tratamiento quirúrgico de anomalías cráneo faciales,Fisuras y craneofacial,,FALSE
+15-02-038,Reconstrucción osteoplástica reborde alveolar bilateral en un tiempo,Fisuras y craneofacial,fisuras,FALSE
+15-02-039,Reconstrucción osteoplástica reborde alveolar unilateral,Fisuras y craneofacial,fisuras,FALSE
+21-04-012,"Osteítis, raspado, c/s secuestrectomía",Códigos compartidos con otras especialidades,,TRUE
+21-04-013,"Osteomielitis aguda hematógena, drenaje quirúrgico, c/s dispositivos de osteoclisis",Códigos compartidos con otras especialidades,,TRUE
+21-04-016,"Artrotomía de codo, muñeca, tobillo o temporomandibular, c/u",Códigos compartidos con otras especialidades,,TRUE
+21-04-021,Transplante óseo (auto u homotrasplante),Códigos compartidos con otras especialidades,,TRUE
+21-06-001,Retiro de endoprótesis u osteosíntesis internas articulares o de columna vertebral,Códigos compartidos con otras especialidades,,TRUE
+21-06-002,Retiro de placas rectas o anguladas,Códigos compartidos con otras especialidades,,TRUE
+21-07-003,Luxaciones de articulaciones menores (el resto),Códigos compartidos con otras especialidades,,TRUE
+27-03-002,Corticotomía (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-003,Disyunción palatina quirúrgica (código anterior),Cirugía ortognática,anomalias_dentofaciales,FALSE
+27-03-004,"Extirpación de pseudoquistes, quistes y tumores (código anterior)",Quistes y tumores benignos,patologia_maxilar,FALSE
+27-03-007,Implantes subperiósticos (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-008,Inclusiones dentarias (código anterior),Dientes incluidos,patologia_maxilar,FALSE
+27-03-009,Injertos en boca (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-010,Intervenciones quirúrgicas en el seno maxilar (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-012,Preparación quirúrgica de los maxilares con fines protésicos (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-013,Profundización de vestíbulo o reconstrucción de rebordes (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-015,Remoción de cuerpo extraño y secuestrectomía (código anterior),Cirugía bucal y preprotésica,,FALSE
+27-03-016,Sutura completa de herida mayor (código anterior),Trauma maxilofacial,,FALSE
+27-03-018,Sutura simple de herida (código anterior),Trauma maxilofacial,,FALSE
+27-03-019,"Tratamiento quirúrgico de fracturas, maxilar superior (código anterior)",Trauma maxilofacial,,FALSE
+27-03-020,"Tratamiento quirúrgico de fracturas, maxilar inferior (código anterior)",Trauma maxilofacial,,FALSE
+27-05-001,Cirugía bucal,Cirugía bucal y preprotésica,,FALSE
+27-05-003,Corticotomía,Cirugía bucal y preprotésica,,FALSE
+27-05-004,Disyunción palatina quirúrgica,Cirugía ortognática,anomalias_dentofaciales,FALSE
+27-05-005,"Extirpación de pseudoquistes, quistes y tumores",Quistes y tumores benignos,patologia_maxilar,FALSE
+27-05-006,Glosectomías,Resecciones mayores,,FALSE
+27-05-008,Implantes subperiósticos,Cirugía bucal y preprotésica,,FALSE
+27-05-009,Exodoncia de dientes retenidos,Dientes incluidos,patologia_maxilar,FALSE
+27-05-010,Exodoncia de tercer molar con osteotomía,Dientes incluidos,patologia_maxilar,FALSE
+27-05-011,Injertos en boca,Cirugía bucal y preprotésica,,FALSE
+27-05-012,Elevación de piso del seno maxilar,Cirugía bucal y preprotésica,,FALSE
+27-05-013,Plastía de fístula salival,Glándulas salivales,,FALSE
+27-05-014,Preparación quirúrgica de los maxilares con fines protésicos,Cirugía bucal y preprotésica,,FALSE
+27-05-015,"Profundización de vestíbulo o reconstrucción de rebordes, con o sin injerto",Cirugía bucal y preprotésica,,FALSE
+27-05-016,Reimplante y trasplante dentario,Cirugía bucal y preprotésica,,FALSE
+27-05-017,Remoción de cuerpo extraño y secuestrectomía,Cirugía bucal y preprotésica,,FALSE
+27-05-018,Sutura completa de herida mayor,Trauma maxilofacial,,FALSE
+27-05-019,Sutura completa de herida menor,Trauma maxilofacial,,FALSE
+27-05-020,Sutura simple de herida,Trauma maxilofacial,,FALSE
+27-05-021,Tratamiento quirúrgico fracturas maxilar superior,Trauma maxilofacial,,FALSE
+27-05-022,Tratamiento quirúrgico de fracturas en maxilar inferior,Trauma maxilofacial,,FALSE
+27-05-023,Tratamiento de traumatismo dento alveolar simple,Trauma maxilofacial,,FALSE
+27-05-024,Tratamiento de traumatismo dento alveolar complejo,Trauma maxilofacial,,FALSE

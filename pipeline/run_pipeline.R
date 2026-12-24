@@ -63,6 +63,8 @@ ipc <- process_ipc(cfg)
 mai <- process_mai(cfg)
 prod <- process_productividad(cfg, dicts)
 territorial <- process_territorial(cfg, dicts)
+pob_fonasa <- process_population_fonasa(cfg)
+le <- process_lista_espera(cfg, dicts)
 
 if (nrow(eventos)) eventos <- add_costs(eventos, dicts, ipc, mai, prod, cfg$params)
 
@@ -75,6 +77,8 @@ if (nrow(totales)) totales <- totales[, .(n_total = sum(n_total)), by = .(fuente
 
 # Validación y exportación -----------------------------------------------------------
 validacion <- validate_outputs(qc, cubo, pob, dicts, cfg)
+panel <- panel_hospitales(eventos)
+validacion$panel_grd <- list(n_hospitales = length(panel$hospitales), anios = panel$anios)
 
 tablas <- list(
   cubo = cubo,
@@ -84,10 +88,14 @@ tablas <- list(
   severidad = severidad,
   conteos_comuna = comunas_n,
   poblacion = pob,
+  poblacion_fonasa = pob_fonasa,
   poblacion_edad0 = edad0,
   ipc = ipc,
   aranceles_mai = mai,
   oferta_servicios = territorial,
+  le_consultas = le$consultas,
+  le_cirugias = le$cirugias,
+  dic_prestaciones_le = dicts$prestaciones_le,
   dic_diagnosticos = dicts$dx[, .(codigo, descripcion, modulo, subgrupo, incluir, requiere_proc, excluir_si_proc, nota)],
   dic_procedimientos = dicts$proc[, .(codigo, descripcion, modulo, incluir, nota)],
   dic_causas_externas = dicts$ce,

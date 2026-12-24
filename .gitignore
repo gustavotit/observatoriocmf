@@ -23,3 +23,6 @@ config_local.json
 data-casos_respaldo*/
 log_*.txt
 *.bak
+
+# Python
+__pycache__/

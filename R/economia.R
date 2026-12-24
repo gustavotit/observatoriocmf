@@ -52,14 +52,15 @@ cmf_economia_disponible <- function(modulo) {
 #' Igual que [cmf_query()] (mismos filtros y dimensiones), siempre sobre GRD, y devuelve la columna `valor` con
 #' el indicador pedido. Las celdas con menos de `n_min` egresos se suprimen como en el resto del observatorio.
 #' @param indicador "valor_total" (millones de CLP), "valor_medio" (miles de CLP por egreso con valor),
-#'   "valor_100k" (millones de CLP por 100.000 habitantes, denominador INE), "dias_cama" (suma de la estada) o
+#'   "valor_100k" (millones de CLP por 100.000 habitantes, denominador INE o FONASA), "dias_cama" (suma de la estada) o
 #'   "estada_media" (días).
 #' @inheritParams cmf_query
 #' @return data.table con `valor`, los egresos (`n`, `n_con_valor`) y las sumas de origen.
 #' @export
 cmf_query_eco <- function(modulo, indicador = ECO_INDICADORES, years = NULL, subgrupo = NULL, agrupacion = NULL,
                           region = NULL, servicio_salud = NULL, sexo = NULL, grupo_edad = NULL, prevision = NULL,
-                          sector = NULL, mecanismo = NULL, actividad = NULL, by = "anio", suppress = TRUE,
+                          sector = NULL, mecanismo = NULL, actividad = NULL, by = "anio",
+                          denominador = c("ine", "fonasa"), panel = c("todos", "fijo"), suppress = TRUE,
                           n_min = NULL) {
   indicador <- match.arg(indicador)
   if (!cmf_economia_disponible(modulo)) stop("El módulo ", modulo, " no tiene valor GRD (solo DEIS)")
@@ -67,7 +68,7 @@ cmf_query_eco <- function(modulo, indicador = ECO_INDICADORES, years = NULL, sub
   q <- cmf_query(modulo, fuente = "grd", years = years, subgrupo = subgrupo, agrupacion = agrupacion,
                  region = region, servicio_salud = servicio_salud, sexo = sexo, grupo_edad = grupo_edad,
                  prevision = prevision, sector = sector, mecanismo = mecanismo, actividad = actividad, by = by,
-                 metric = metric, suppress = suppress, n_min = n_min)
+                 metric = metric, denominador = match.arg(denominador), panel = match.arg(panel), suppress = suppress, n_min = n_min)
   meta <- attr(q, "cmf_query")
   if (indicador == "valor_100k" && !is.null(meta$motivo_sin_tasa)) stop(meta$motivo_sin_tasa)
   cols <- intersect(c(by, "n", "n_con_valor", "valor_grd", "valor_grd_medio", "n_con_estada", "dias_estada",
@@ -82,6 +83,7 @@ cmf_query_eco <- function(modulo, indicador = ECO_INDICADORES, years = NULL, sub
   meta$metric <- indicador
   meta$indicador <- indicador
   meta$etiqueta <- cmf_eco_label(indicador)
+  if (indicador == "valor_100k" && identical(meta$denominador, "fonasa")) meta$etiqueta <- sub("habitantes", "beneficiarios FONASA", meta$etiqueta)
   data.table::setattr(out, "cmf_query", meta)
   out[]
 }

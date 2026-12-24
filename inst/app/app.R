@@ -31,6 +31,13 @@ biblio <- local({
 anios_disp <- if (hay_datos) range(cubo0$anio, na.rm = TRUE) else c(2001, 2025)
 prevision_disp <- if (hay_datos) sort(setdiff(unique(cubo0$prevision), c(NA, "Desconocida"))) else character()
 oferta <- cmf_load("oferta_servicios")
+# Lista de espera: consultas por mes y especialidad, cirugías por prestación.
+le_con <- cmf_load("le_consultas"); le_cir <- cmf_load("le_cirugias"); le_dic <- cmf_load("dic_prestaciones_le")
+hay_le <- !is.null(le_con) && nrow(le_con) > 0 && !is.null(le_cir) && nrow(le_cir) > 0 && !is.null(le_dic)
+# Opciones de GRD: beneficiarios FONASA y panel fijo de hospitales (si los datos publicados los traen).
+hay_fonasa <- !is.null(cmf_load("poblacion_fonasa"))
+panel_grd <- manifest$panel_grd
+hay_panel <- hay_datos && "panel_fijo" %in% names(cubo0) && length(panel_grd$n_hospitales) > 0
 validacion <- tryCatch(jsonlite::read_json(file.path(cmf_data_dir(), "validacion.json")), error = function(e) NULL)
 # Dimensión económica: módulos con valor GRD (GRD entre sus fuentes) y estudios económicos importados.
 eco_ok <- if (nrow(modulos)) stats::setNames(vapply(modulos$id, function(id) cmf_economia_disponible(id) && hay_datos &&
@@ -39,7 +46,8 @@ estudios <- cmf_estudios()
 
 FUENTES_LBL <- c(defunciones_deis = "DEIS, defunciones por causa básica", egresos_deis = "DEIS, egresos de todos los prestadores",
                  grd = "GRD, hospitales públicos")
-FUENTES_CORTO <- c(defunciones_deis = "Defunciones DEIS", egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE")
+FUENTES_CORTO <- c(defunciones_deis = "Defunciones DEIS", egresos_deis = "DEIS", grd = "GRD", oferta_servicios = "RNPI (Superintendencia de Salud) y remuneraciones",
+                   lista_espera = "Visor Ciudadano de lista de espera (MINSAL)")
 METRICAS_LBL <- c(ajustada = "Tasa ajustada por edad, por 100.000",
                   ajustada_chile = "Tasa ajustada por edad (población chilena), por 100.000",
                   cruda = "Tasa cruda, por 100.000", nacidos_vivos = "Por 1.000 nacidos vivos",
@@ -176,6 +184,10 @@ h1, h2, h3 { font-weight:700; letter-spacing:-.025em; }
 .encabezado-modulo h2, .pagina .encabezado-modulo h2 { font-size:2.2rem; margin:6px 0 0; border-bottom:0; padding-bottom:0; }
 .encabezado-modulo .pestana { top:10px; width:22px; height:44px; border-radius:44px 0 0 44px !important; }
 .margen { border-left:1px solid var(--regla); padding-left:22px; }
+.kpis-fila > .shiny-html-output { display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:0 28px; margin:0 0 18px; }
+.kpis-fila .kpi { padding:10px 0 12px; border-top:1px solid var(--tenue); }
+.kpis-fila .kpi .v { font-size:1.8rem; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
+.kpis-fila .kpi .s { font-family:var(--sans); font-size:.8rem; color:var(--gris); }
 .margen .kpi { padding:10px 0 12px; border-bottom:1px solid var(--tenue); }
 .margen .kpi .v { font-size:1.8rem; font-weight:700; letter-spacing:-.02em; line-height:1.1; }
 .margen .kpi .s { font-family:var(--sans); font-size:.8rem; color:var(--gris); }
@@ -435,7 +447,7 @@ home_ui <- div(class = "pagina",
     div(class = "texto",
       div(
         h1("Epidemiología craneomaxilofacial de Chile"),
-        p(class = "bajada", "Egresos hospitalarios y defunciones del DEIS, episodios GRD de la red pública y dotación de cirujanos maxilofaciales con listas de espera por Servicio de Salud, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
+        p(class = "bajada", "Egresos hospitalarios y defunciones del DEIS, episodios GRD de la red pública, lista de espera por Servicio de Salud y dotación de cirujanos maxilofaciales, con las definiciones de caso, denominadores y métodos de los artículos publicados. Cada figura y tabla trae su cita y el código R que la reproduce."),
         patrocinio_ui),
       div(class = "cifras",
         div(div(class = "rotulo", paste0("Egresos hospitalarios DEIS, ", periodo_fuente("egresos_deis"))), div(class = "cifra", fmt_num(n_deis))),
@@ -473,13 +485,13 @@ home_ui <- div(class = "pagina",
     div(class = "rotulo mb-2", "Índice"),
     lapply(seq_len(nrow(modulos)), function(i) {
       m <- modulos[i, ]
-      activo <- m$id %in% mod_ev_datos$id || (m$tipo == "territorial" && !is.null(oferta) && nrow(oferta) > 0)
+      activo <- m$id %in% mod_ev_datos$id || (m$id == "oferta" && !is.null(oferta) && nrow(oferta) > 0) || (m$id == "lista_espera" && hay_le)
       fuentes_txt <- paste(FUENTES_CORTO[unlist(strsplit(m$fuentes, ", "))] %||% m$fuentes, collapse = " y ")
       # Rectángulos por dimensión (abren el explorador directamente en ella); la fila completa abre el explorador
-      # del módulo tal como esté. Capacidad y espera tiene una sola vista.
+      # del módulo tal como esté. Dotación y lista de espera tienen una sola vista.
       ir_js <- function(dim) sprintf("Shiny.setInputValue('ir', {modulo: '%s', dim: '%s'}, {priority: 'event'}); return false;", m$id, dim)
       dims <- if (!activo) NULL else if (m$tipo == "territorial") {
-        list(tags$a(class = "dim", href = "#", onclick = ir_js("general"), "Capacidad y espera", span(class = "flecha", "→")))
+        list(tags$a(class = "dim", href = "#", onclick = ir_js("general"), if (m$id == "oferta") "Dotación" else "Lista de espera", span(class = "flecha", "→")))
       } else {
         c(list(tags$a(class = "dim", href = "#", onclick = ir_js("epi"), "Epidemiología", span(class = "flecha", "→"))),
           if (isTRUE(eco_ok[m$id])) list(tags$a(class = "dim", href = "#", onclick = ir_js("eco"), "Economía", span(class = "flecha", "→"))))
@@ -503,6 +515,7 @@ explorer_ui <- layout_sidebar(
     conditionalPanel("input.dimension != 'eco'",
       selectInput("fuente", "Fuente", choices = NULL),
       radioButtons("metrica", "Medida", choices = METRICAS_LBL[1])),
+    uiOutput("ui_grd"),
     conditionalPanel("input.dimension == 'eco'",
       radioButtons("indicador", "Indicador (GRD)", choices = stats::setNames(names(ECO_LBL), ECO_LBL))),
     checkboxGroupInput("subgrupo", "Subgrupos", choices = NULL),
@@ -533,6 +546,11 @@ explorer_ui <- layout_sidebar(
             div(class = "vista-opciones", radioButtons("comp_var", NULL, inline = TRUE, choices = c("Subgrupo" = "subgrupo"))),
             plotOutput("p_comp", height = "460px")),
           nav_panel("Tabla", value = "table", div(class = "pt-3", DT::DTOutput("t_tabla"))),
+          nav_panel("En espera", value = "espera",
+            div(class = "pt-3",
+              uiOutput("me_nota"),
+              plotOutput("p_me", height = "560px"),
+              div(class = "mt-3", DT::DTOutput("t_me")))),
           nav_panel("Estudio", value = "estudio",
             div(class = "estudio",
               uiOutput("estudio_cab"),
@@ -570,10 +588,7 @@ explorer_ui <- layout_sidebar(
 OFERTA_LBL <- c(
   residentes_2026 = "Residentes (INE 2026)", especialistas_cmf = "Especialistas CMF",
   fte_cmf = "FTE CMF (44 h)", especialistas_por_100000 = "Especialistas por 100.000 habitantes",
-  fte_por_100000 = "FTE por 100.000 habitantes", consultas_nuevas_pendientes = "Consultas nuevas en espera",
-  consultas_nuevas_por_100000 = "Consultas nuevas en espera por 100.000", consultas_nuevas_mediana_dias = "Consultas nuevas: mediana de espera, días",
-  cirugias_pendientes = "Cirugías en espera", cirugias_por_100000 = "Cirugías en espera por 100.000",
-  cirugias_mediana_dias = "Cirugías: mediana de espera, días")
+  fte_por_100000 = "FTE por 100.000 habitantes")
 oferta_lbl <- function(x) ifelse(x %in% names(OFERTA_LBL), OFERTA_LBL[x], x)
 
 # Biblioteca ----
@@ -613,13 +628,40 @@ oferta_ui <- if (!is.null(oferta) && nrow(oferta)) {
     sidebar = sidebar(width = 300,
       selectInput("of_ind", "Indicador", choices = ind),
       radioButtons("of_tipo", "Vista", choices = c("Mapa" = "map", "Barras" = "bars"), inline = TRUE),
-      p(class = "small", paste0("29 Servicios de Salud. Dotación del último mes validado; listas de espera al ",
-        unique(oferta$version_fuente)[1], ". Fuente: RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE.")),
+      p(class = "small", "29 Servicios de Salud. Dotación del último mes validado. Fuente: RNPI (Superintendencia de Salud) y remuneraciones."),
       downloadButton("dl_oferta", "Tabla CSV", class = "btn-outline-secondary")),
-    div(class = "encabezado-modulo", div(class = "rotulo", "Capacidad instalada y lista de espera"), h2(textOutput("of_titulo", inline = TRUE))),
+    div(class = "encabezado-modulo", div(class = "rotulo", "Dotación de cirujanos maxilofaciales"), h2(textOutput("of_titulo", inline = TRUE))),
     plotOutput("p_oferta", height = "680px"),
     div(class = "mt-4", DT::DTOutput("t_oferta")))
-} else div(class = "pagina", h2("Aún no hay datos de capacidad instalada y lista de espera cargados"))
+} else div(class = "pagina", h2("Aún no hay datos de dotación cargados"))
+
+espera_ui <- if (hay_le) {
+  med_con <- setdiff(names(LE_MEDIDAS), "mediana_dias")
+  layout_sidebar(
+    sidebar = sidebar(width = 300,
+      radioButtons("le_tipo", "Lista", choices = c("Consultas nuevas" = "consultas", "Cirugías" = "cirugias")),
+      conditionalPanel("input.le_tipo == 'consultas'",
+        selectInput("le_esp", "Especialidad", choices = names(LE_ESPECIALIDADES)),
+        radioButtons("le_med", "Medida", choices = stats::setNames(med_con, LE_MEDIDAS[med_con]))),
+      conditionalPanel("input.le_tipo == 'cirugias'",
+        selectizeInput("le_grupo", "Tipo de cirugía", multiple = TRUE, choices = sort(unique(le_dic$grupo)),
+                       options = list(placeholder = "Todas")),
+        radioButtons("le_med_cir", "Medida", choices = stats::setNames(c("casos", "tasa"), LE_MEDIDAS[c("casos", "tasa")]))),
+      selectizeInput("le_ss", "Servicio de Salud", multiple = TRUE, options = list(placeholder = "Todo el país"),
+                     choices = stats::setNames(servicios$codigo_servicio_salud, servicios$nombre)),
+      if (hay_fonasa) radioButtons("le_den", "Población de la tasa", choices = c("INE" = "ine", "Beneficiarios FONASA" = "fonasa")),
+      downloadButton("dl_le", "Tabla CSV", class = "btn-outline-secondary")),
+    div(class = "encabezado-modulo", div(div(class = "rotulo", "Lista de espera"), h2(textOutput("le_titulo", inline = TRUE)))),
+    div(class = "kpis-fila", uiOutput("le_kpis")),
+    navset_underline(id = "le_vista",
+      nav_panel("Evolución", value = "mes", plotOutput("p_le_mes", height = "420px")),
+      nav_panel("Prestaciones", value = "codigo", div(class = "pt-3", DT::DTOutput("t_le_cod"))),
+      nav_panel("Territorio", value = "terr",
+        div(class = "vista-opciones", radioButtons("le_terr", NULL, inline = TRUE, choices = c("Mapa" = "map", "Barras" = "bars"))),
+        plotOutput("p_le_terr", height = "660px")),
+      nav_panel("Tabla", value = "tabla", div(class = "pt-3", DT::DTOutput("t_le")))),
+    uiOutput("le_nota"))
+} else div(class = "pagina", h2("Aún no hay lista de espera cargada"))
 
 perdida_ui <- function() {
   if (is.null(validacion) || !length(validacion$fuentes)) return(NULL)
@@ -664,7 +706,8 @@ ui <- page_navbar(
   nav_panel("Explorar", value = "explorar", if (hay_datos) explorer_ui else
     div(class = "pagina", h2("Aún no hay datos procesados"),
         p("Carga versiones de datos desde el panel de administración y ejecuta la construcción."))),
-  nav_panel("Capacidad y espera", value = "oferta", oferta_ui),
+  nav_panel("Lista de espera", value = "espera", espera_ui),
+  nav_panel("Dotación", value = "oferta", oferta_ui),
   nav_panel("Métodos", value = "metodos",
     div(class = "pagina",
       h2("Métodos"),
@@ -681,6 +724,9 @@ ui <- page_navbar(
                        estructura_precios(), " constante",
                        if (!is.null(referencia_precios())) paste0(", expresado en ", moneda_lbl(TRUE), " con el IPC del Banco Central") else "",
                        " (perspectiva del financiador público; no es costo observado). Días cama = suma de la estada. Solo GRD.")),
+        if (hay_fonasa) tags$li("Tasas GRD, denominador opcional: beneficiarios FONASA de diciembre de cada año por comuna. Con población INE, los territorios con mucha ISAPRE muestran tasas más bajas porque el GRD solo cubre la red pública."),
+        if (hay_panel) tags$li(paste0("Panel fijo (GRD, opcional): los ", panel_grd$n_hospitales, " hospitales con algún caso del observatorio en todos los años. Separa la tendencia de la incorporación de hospitales a la red GRD; no sirve para comparar niveles ni territorios.")),
+        if (hay_le) tags$li("Lista de espera: registros pendientes a fin de mes según el Visor Ciudadano del MINSAL, por el Servicio de Salud que el visor informa. Los días de espera son de quienes siguen esperando. La lista también baja por depuración administrativa. Las cirugías se asignan a un módulo por su prestación, no por el diagnóstico."),
         tags$li("Estudios económicos: resultados agregados de los notebooks de cada artículo (estimandos, escenarios y carga por Servicio de Salud), importados sin registros individuales y con su propia moneda y métodos."),
         tags$li("Se suprimen las celdas con menos casos que el umbral configurado.")),
       h2("Datos faltantes"),
@@ -729,6 +775,7 @@ server <- function(input, output, session) {
   observeEvent(input$ir, {
     x <- input$ir
     if (identical(x$modulo, "oferta")) return(nav_select("nav", "oferta"))
+    if (identical(x$modulo, "lista_espera")) return(nav_select("nav", "espera"))
     req(x$modulo %in% mod_ev_datos$id)
     if (x$dim %in% c("epi", "eco")) session$sendCustomMessage("set_dimension", if (x$dim == "eco" && isTRUE(eco_ok[x$modulo])) "eco" else "epi")
     updateSelectInput(session, "modulo", selected = x$modulo)
@@ -767,7 +814,7 @@ server <- function(input, output, session) {
             tags$tbody(lapply(seq_len(min(12, nrow(t))), function(i) tags$tr(lapply(t[i, ], function(v) tags$td(as.character(v))))))),
           if (extra > 0) div(class = "mas", paste0("Y ", extra, if (extra == 1) " fila más" else " filas más", " en el explorador.")))
       }
-      ir <- if (!is.null(r$modulo) && (r$modulo %in% mod_ev_datos$id || identical(r$modulo, "oferta"))) {
+      ir <- if (!is.null(r$modulo) && (r$modulo %in% mod_ev_datos$id || r$modulo %in% c("oferta", "lista_espera"))) {
         tags$a(class = "ir", href = "#", onclick = sprintf("Shiny.setInputValue('ir', {modulo: '%s', dim: 'general'}, {priority: 'event'}); return false;", r$modulo),
                "Abrir en el explorador →")
       }
@@ -805,10 +852,10 @@ server <- function(input, output, session) {
   modulo_cfg <- reactive({ req(input$modulo); cmf_module(input$modulo) })
 
   # Color del módulo en el sello del título, la pestaña activa del menú y el fondo del panel lateral (tinte al 10%).
-  # Fuera del explorador se usa el color de firma; en Capacidad y espera, el color de ese módulo.
+  # Fuera del explorador se usa el color de firma; en Dotación y Lista de espera, el color de ese módulo.
   observe({
     pag <- input$nav %||% "inicio"
-    col <- switch(pag, explorar = color_mod(input$modulo %||% ""), oferta = color_mod("oferta"), FIRMA)
+    col <- switch(pag, explorar = color_mod(input$modulo %||% ""), oferta = color_mod("oferta"), espera = color_mod("lista_espera"), FIRMA)
     session$sendCustomMessage("color_mod", list(color = col, tinte = tinte(col, 0.10)))
   })
   output$encabezado <- renderUI({
@@ -881,6 +928,18 @@ server <- function(input, output, session) {
                        selected = act, inline = FALSE)
   })
 
+  # Opciones de GRD: denominador (solo cambia las tasas por habitante) y hospitales incluidos.
+  output$ui_grd <- renderUI({
+    req(input$fuente)
+    if (input$fuente != "grd") return(NULL)
+    tagList(
+      if (hay_fonasa) radioButtons("denominador", "Población de las tasas", selected = isolate(input$denominador) %||% "ine",
+                                   choices = c("INE, toda la población" = "ine", "Beneficiarios FONASA" = "fonasa")),
+      if (hay_panel) radioButtons("panel", "Hospitales", selected = isolate(input$panel) %||% "todos",
+                                  choices = stats::setNames(c("todos", "fijo"), c("Todos", paste0("Panel fijo (", panel_grd$n_hospitales, ")")))))
+  })
+  opc_grd <- reactive(if (identical(input$fuente, "grd")) list(denominador = input$denominador %||% "ine", panel = input$panel %||% "todos") else list())
+
   filtros <- reactive({
     req(input$modulo, input$fuente, input$anios, length(input$subgrupo) > 0)
     list(modulo = input$modulo, fuente = input$fuente, years = seq(input$anios[1], input$anios[2]),
@@ -889,16 +948,17 @@ server <- function(input, output, session) {
          grupo_edad = input$edad, prevision = input$prevision, sector = input$sector,
          actividad = if (length(actividades_mod()) > 1 && length(input$actividad)) input$actividad else NULL)
   })
+  filtros_q <- reactive(c(filtros(), opc_grd()))
   # Consulta según la dimensión: cmf_query (epidemiología) o cmf_query_eco (valor GRD y días cama).
   consulta <- function(by, metric = input$metrica, indicador = input$indicador) {
     if (es_eco()) {
       req(indicador, input$fuente == "grd")
-      f <- filtros(); f$fuente <- NULL
+      f <- filtros_q(); f$fuente <- NULL
       return(tryCatch(do.call(cmf_query_eco, c(f, list(indicador = indicador, by = by))),
                       error = function(e) validate(need(FALSE, conditionMessage(e)))))
     }
     req(metric)
-    tryCatch(do.call(cmf_query, c(filtros(), list(by = by, metric = metric))),
+    tryCatch(do.call(cmf_query, c(filtros_q(), list(by = by, metric = metric))),
              error = function(e) validate(need(FALSE, conditionMessage(e))))
   }
   ind_suma <- reactive(if (input$indicador %in% c("dias_cama", "estada_media")) "dias_cama" else "valor_total")
@@ -924,10 +984,13 @@ server <- function(input, output, session) {
   en_estudio <- reactive(identical(input$vista, "estudio") && es_eco() && !is.null(estudio_mod()))
 
   output$aviso_tasa <- renderUI({
-    if (es_eco()) return(NULL)
+    pan <- if (identical(opc_grd()$panel, "fijo")) div(class = "aviso", paste0("Panel fijo: ", panel_grd$n_hospitales,
+      " hospitales con casos en todos los años. Sirve para leer la tendencia, no para comparar niveles ni territorios."))
+    if (es_eco()) return(pan)
     m <- attr(q_trend(), "cmf_query")$motivo_sin_tasa
     prel <- if (identical(input$fuente, "defunciones_deis")) cmf_anios_preliminares(input$fuente, seq(input$anios[1], input$anios[2])) else integer()
     tagList(
+      pan,
       if (!is.null(m)) div(class = "aviso", paste0("Sin tasa para esta selección: ", m, ". Se muestran conteos.")),
       if (length(prel)) div(class = "aviso", paste0("Defunciones de ", rango_txt(prel), ": cifras preliminares del DEIS, pueden cambiar.")))
   })
@@ -975,7 +1038,7 @@ server <- function(input, output, session) {
   kpis_eco <- function() {
     q <- q_total()
     k <- function(t, v, s) div(class = "kpi", div(class = "rotulo", t), div(class = "v", v), div(class = "s", s))
-    f <- filtros(); f$fuente <- NULL
+    f <- filtros_q(); f$fuente <- NULL
     eco_q <- function(ind, by = character(0)) tryCatch(do.call(cmf_query_eco, c(f, list(indicador = ind, by = by))), error = function(e) NULL)
     per <- eco_q("valor_100k")
     act <- if (length(actividades_mod()) > 1) eco_q("valor_total", "actividad")
@@ -984,7 +1047,7 @@ server <- function(input, output, session) {
       k("Valor GRD total", paste0("$", fmt_num(q$valor_grd / 1e6), " M"),
         paste0("millones de ", moneda_lbl(TRUE), ", ", paste(input$anios, collapse = "-"))),
       k("Valor medio por egreso", paste0("$", fmt_num(q$valor_grd_medio / 1e3), " mil"), paste0(fmt_num(q$n_con_valor), " egresos con valor")),
-      if (!is.null(per) && !is.na(per$valor)) k("Por 100.000 habitantes", paste0("$", fmt_num(per$valor, 1), " M"), paste0("millones de ", moneda_lbl(TRUE), " por 100.000 personas-año")),
+      if (!is.null(per) && !is.na(per$valor)) k(if (identical(input$denominador, "fonasa")) "Por 100.000 beneficiarios FONASA" else "Por 100.000 habitantes", paste0("$", fmt_num(per$valor, 1), " M"), paste0("millones de ", moneda_lbl(TRUE), " por 100.000 personas-año")),
       k("Días cama", fmt_num(q$dias_estada), paste0("estada media ", fmt_num(q$estada_media, 1), " días")),
       if (length(pct_cma) && !is.na(pct_cma)) k("Valor en CMA", paste0(fmt_num(pct_cma, 1), "%"), "cirugía mayor ambulatoria")
     )
@@ -1006,7 +1069,9 @@ server <- function(input, output, session) {
     data.table::setnames(out, "n", paste0(cmf_unidad(input$fuente), ", n"))
     muertes <- input$fuente == "defunciones_deis"
     if (meta$metric != "conteo" && "tasa" %in% names(d)) {
-      out[, (METRICAS_LBL[[meta$metric]] %||% "Tasa") := paste0(fmt_num(d$tasa, 1), " (", fmt_num(d$tasa_li, 1), "-", fmt_num(d$tasa_ls, 1), ")")]
+      nom <- METRICAS_LBL[[meta$metric]] %||% "Tasa"
+      if (identical(meta$denominador, "fonasa") && usa_poblacion(meta)) nom <- paste0(nom, " beneficiarios FONASA")
+      out[, (nom) := paste0(fmt_num(d$tasa, 1), " (", fmt_num(d$tasa_li, 1), "-", fmt_num(d$tasa_ls, 1), ")")]
     }
     if (muertes) return(out)
     if ("estada_media" %in% names(d)) out[, `Estada media, d` := fmt_num(d$estada_media, 1)]
@@ -1206,7 +1271,7 @@ server <- function(input, output, session) {
     filename = function() sprintf("biblioteca_cmf_chile_v%s.csv", cmf_version()),
     content = function(file) data.table::fwrite(bib_filtrada(), file, bom = TRUE))
 
-  # Capacidad instalada y lista de espera -----------------------------------------------------------------
+  # Dotación -----------------------------------------------------------------
   if (!is.null(oferta) && nrow(oferta)) {
     output$of_titulo <- renderText(oferta_lbl(input$of_ind))
     output$p_oferta <- renderPlot({
@@ -1214,7 +1279,7 @@ server <- function(input, output, session) {
       d <- data.table::copy(oferta)[!is.na(get(input$of_ind))]
       q <- data.table::data.table(servicio_salud = as.integer(d$servicio_salud), n = d[[input$of_ind]])
       data.table::setattr(q, "cmf_query", list(metric = "conteo", by = "servicio_salud", version = cmf_version(),
-                                               filtros = list(), fuente_txt = "RNPI (Superintendencia de Salud), remuneraciones y Visor Ciudadano LE"))
+                                               filtros = list(), fuente_txt = "RNPI (Superintendencia de Salud) y remuneraciones"))
       p <- if (identical(input$of_tipo, "bars")) cmf_plot_bars(q, color = color_mod("oferta")) + ggplot2::labs(x = oferta_lbl(input$of_ind))
            else cmf_plot_map(q, etiqueta = oferta_lbl(input$of_ind))
       if (inherits(p, "patchwork")) p & ggplot2::theme(text = ggplot2::element_text(size = 12))
@@ -1228,8 +1293,129 @@ server <- function(input, output, session) {
     })
     output$dl_oferta <- downloadHandler(
       filename = function() sprintf("cmf_oferta_servicios_v%s.csv", cmf_version()),
-      content = function(file) { writeLines(paste0("# ", cmf_cite()), file); data.table::fwrite(oferta, file, append = TRUE, col.names = TRUE) })
+      content = function(file) { writeLines(paste0("# ", cmf_cite()), file); data.table::fwrite(oferta[, !grepl("^(consultas_nuevas|cirugias)", names(oferta)), with = FALSE], file, append = TRUE, col.names = TRUE) })
   }
+
+  # Lista de espera ---------------------------------------------------------------------------------------
+  if (hay_le) {
+    pinta <- function(p) if (inherits(p, "patchwork")) p & ggplot2::theme(text = ggplot2::element_text(size = 12)) else
+      if (inherits(p$coordinates, "CoordQuickmap")) p + ggplot2::theme(text = ggplot2::element_text(size = 12)) else p + cmf_theme(base_size = 13)
+    es_cir <- reactive(identical(input$le_tipo, "cirugias"))
+    le_ss <- reactive(if (length(input$le_ss)) as.integer(input$le_ss))
+    # Con una sola especialidad la mediana es la que publica el visor; con dos no se puede combinar.
+    observeEvent(input$le_esp, {
+      una <- length(LE_ESPECIALIDADES[[input$le_esp]]) == 1
+      m <- if (una) names(LE_MEDIDAS) else setdiff(names(LE_MEDIDAS), "mediana_dias")
+      updateRadioButtons(session, "le_med", choices = stats::setNames(m, LE_MEDIDAS[m]),
+                         selected = if (isTRUE(input$le_med %in% m)) input$le_med else "casos")
+    })
+    le_med <- reactive(if (es_cir()) input$le_med_cir else input$le_med)
+    le_q <- function(by) tryCatch(
+      if (es_cir()) cmf_espera_cirugias(grupo = input$le_grupo, servicio_salud = le_ss(), by = by, denominador = input$le_den %||% "ine")
+      else cmf_espera_consultas(input$le_esp, le_ss(), by = by, denominador = input$le_den %||% "ine"),
+      error = function(e) validate(need(FALSE, conditionMessage(e))))
+    n_cortes_cir <- length(unique(le_cir$mes))
+    # Evolución: consultas siempre; cirugías solo cuando haya más de un corte. Prestaciones: solo cirugías.
+    observe({
+      if (es_cir()) nav_show("le_vista", "codigo") else nav_hide("le_vista", "codigo")
+      if (!es_cir() || n_cortes_cir > 1) nav_show("le_vista", "mes") else nav_hide("le_vista", "mes")
+      v <- isolate(input$le_vista)
+      if (es_cir() && n_cortes_cir < 2 && identical(v, "mes")) nav_select("le_vista", "codigo")
+      if (!es_cir() && identical(v, "codigo")) nav_select("le_vista", "mes")
+    })
+    output$le_titulo <- renderText(if (es_cir()) { if (length(input$le_grupo)) paste(input$le_grupo, collapse = ", ") else paste0("Cirugías, ", nrow(le_dic), " códigos") }
+                                   else paste0("Consultas nuevas, ", tolower(input$le_esp)))
+    output$le_kpis <- renderUI({
+      k <- function(t, v, s) div(class = "kpi", div(class = "rotulo", t), div(class = "v", v), div(class = "s", s))
+      if (es_cir()) {
+        q <- le_q("codigo")
+        tagList(k("Cirugías en espera", fmt_num(sum(q$casos)), paste("fin de", le_mes_lbl(max(as.Date(le_cir$mes))))),
+                k("Por 100.000", fmt_num(sum(q$tasa), 1), if (identical(input$le_den, "fonasa")) "beneficiarios FONASA" else "habitantes"),
+                k("En códigos compartidos", fmt_num(sum(q[as.logical(confirmar)]$casos)), "con otras especialidades"))
+      } else {
+        q <- le_q("mes"); u <- q[.N]; a <- q[mes == seq(u$mes, by = "-12 months", length.out = 2)[2]]
+        dif <- if (nrow(a)) 100 * (u$casos / a$casos - 1)
+        tagList(k("Consultas en espera", fmt_num(u$casos), paste("fin de", le_mes_lbl(u$mes))),
+                if (length(dif)) k("Cambio en 12 meses", paste0(if (dif > 0) "+", fmt_num(dif, 1), "%"), paste("desde", le_mes_lbl(a$mes))),
+                k("Promedio de espera", paste(fmt_num(u$promedio_dias), "días"), paste0(fmt_num(u$pct_mayor_12m, 1), "% espera más de 12 meses")),
+                k("Ingresos del mes", fmt_num(u$ingresos), "nuevas interconsultas"))
+      }
+    })
+    output$p_le_mes <- renderPlot({
+      q <- le_q("mes"); req(le_med() %in% names(q)); pinta(cmf_plot_espera(q, le_med(), color = color_mod("lista_espera")))
+    }, res = 96)
+    output$p_le_terr <- renderPlot({
+      q <- le_q("servicio_salud"); req(le_med() %in% names(q)); d <- le_vista(q, le_med())
+      pinta(if (identical(input$le_terr, "bars")) cmf_plot_bars(d, color = color_mod("lista_espera")) else cmf_plot_map(d))
+    }, res = 96)
+    tabla_cod <- function(q) {
+      dt_pub(data.table::data.table(Código = gsub("-", "\u2011", q$codigo), Prestación = paste0(q$glosa, ifelse(as.logical(q$confirmar), " *", "")), Tipo = q$grupo,
+                                    `En espera, n` = fmt_num(q$casos), `Mediana, días` = fmt_num(q$mediana_dias),
+                                    `Rango intercuartílico` = ifelse(is.na(q$p25_dias), "", paste0(fmt_num(q$p25_dias), "-", fmt_num(q$p75_dias)))),
+             rownames = FALSE, class = "compact", options = list(dom = "t", pageLength = 100, ordering = FALSE, scrollX = TRUE,
+                                                                 columnDefs = list(list(className = "dt-right", targets = 3:5))))
+    }
+    output$t_le_cod <- DT::renderDT({ req(es_cir()); tabla_cod(le_q("codigo")) })
+    le_tab <- reactive({
+      if (es_cir()) {
+        q <- le_q("servicio_salud")
+        return(data.table::data.table(`Servicio de Salud` = servicios$nombre[match(q$servicio_salud, servicios$codigo_servicio_salud)],
+                                      `En espera, n` = q$casos, `Por 100.000` = round(q$tasa, 1)))
+      }
+      q <- le_q("mes")[order(-mes)]
+      data.table::data.table(Mes = format(q$mes, "%Y-%m"), `En espera, n` = q$casos, `Por 100.000` = round(q$tasa, 1), `Ingresos, n` = q$ingresos,
+                             `Promedio, días` = round(q$promedio_dias), `Mediana, días` = q$mediana_dias, `Más de 12 meses, %` = round(q$pct_mayor_12m, 1))
+    })
+    output$t_le <- DT::renderDT({
+      d <- data.table::copy(le_tab())
+      for (k in names(d)[-1]) data.table::set(d, j = k, value = fmt_num(d[[k]], if (grepl("%|100.000", k)) 1 else 0))
+      if (all(d[["Mediana, días"]] == "")) d[["Mediana, días"]] <- NULL
+      dt_pub(d, rownames = FALSE, class = "compact", options = list(dom = "t", pageLength = 100, ordering = FALSE, scrollX = TRUE))
+    })
+    output$le_nota <- renderUI(div(class = "aviso mt-3",
+      if (es_cir()) paste0("Registros pendientes al cierre de ", le_mes_lbl(max(as.Date(le_cir$mes))), ". * Código compartido con otras especialidades (por ejemplo, retiro de placas). No se cuentan las biopsias de piel o mucosa de Dermatología (16-02-201).")
+      else paste0("Registros pendientes a fin de mes. Los días son de quienes siguen esperando, no de quienes ya fueron atendidos. La lista también baja por depuración administrativa.",
+                  if (identical(input$le_esp, names(LE_ESPECIALIDADES)[1])) " Se suman las dos especialidades porque el visor está traspasando la cirugía bucal a maxilofacial." else "")))
+    output$dl_le <- downloadHandler(
+      filename = function() sprintf("cmf_lista_espera_%s_v%s.csv", input$le_tipo, cmf_version()),
+      content = function(file) {
+        writeLines(paste0("# ", cmf_cite(), " Fuente: ", LE_FUENTE, "."), file)
+        data.table::fwrite(if (es_cir()) merge(le_q("codigo"), le_dic[, .(codigo, modulo)], by = "codigo") else le_q("mes"), file, append = TRUE, col.names = TRUE)
+      })
+
+    # Pestaña "En espera" de cada módulo: sus prestaciones quirúrgicas y, en ATM, la consulta de la especialidad.
+    me_tipo <- reactive({
+      req(input$modulo)
+      if (input$modulo == "atm") "consultas" else if (input$modulo %in% le_dic$modulo) "cirugias" else NA_character_
+    })
+    me_esp <- "Trastornos temporomandibulares y dolor orofacial"
+    output$me_nota <- renderUI({
+      req(!is.na(me_tipo()))
+      txt <- if (me_tipo() == "consultas") {
+        u <- cmf_espera_consultas(me_esp)[.N]
+        paste0(fmt_num(u$casos), " consultas nuevas de ", tolower(me_esp), " en espera a fin de ", le_mes_lbl(u$mes),
+               ". Incluye dolor orofacial no articular. No hay un código quirúrgico propio de la ATM en la lista.")
+      } else {
+        q <- cmf_espera_cirugias(input$modulo, by = "codigo")
+        paste0(fmt_num(sum(q$casos)), " cirugías en espera a fin de ", le_mes_lbl(attr(q, "cmf_query")$detalle$corte),
+               ", asignadas por prestación, no por diagnóstico. Los filtros del panel no se aplican aquí.",
+               if (input$modulo == "fisuras") " Las garantías GES se registran aparte, así que esta cifra es parcial." else "")
+      }
+      div(class = "aviso", txt)
+    })
+    output$p_me <- renderPlot({
+      req(!is.na(me_tipo()))
+      pinta(if (me_tipo() == "consultas") cmf_plot_espera(cmf_espera_consultas(me_esp), color = col_mod())
+            else cmf_plot_bars(le_vista(cmf_espera_cirugias(input$modulo), "tasa"), color = col_mod()))
+    }, res = 96)
+    output$t_me <- DT::renderDT({ req(identical(me_tipo(), "cirugias")); tabla_cod(cmf_espera_cirugias(input$modulo, by = "codigo")) })
+  }
+  observe({
+    ok <- hay_le && !is.null(input$modulo) && (input$modulo == "atm" || input$modulo %in% le_dic$modulo) && !es_eco()
+    if (ok) nav_show("vista", "espera") else {
+      nav_hide("vista", "espera"); if (identical(isolate(input$vista), "espera")) nav_select("vista", "trend")
+    }
+  })
 }
 
 shinyApp(ui, server)
