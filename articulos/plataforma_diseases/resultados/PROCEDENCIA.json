@@ -1,8 +1,8 @@
 {
-  "fecha": "2026-12-31 10:49:28 -03",
-  "commit": "dd6ea7ad27da29a4ea6406e17c2e176dc27f3711",
-  "repositorio_limpio": false,
-  "cambios_sin_guardar": "?? articulos/plataforma_diseases/",
+  "fecha": "2026-12-31 11:01:01 -03",
+  "commit": "e4fd46c5db811c45019d279424dcce4b6a5ddb08",
+  "repositorio_limpio": true,
+  "cambios_sin_guardar": [],
   "version_datos": "1.1.0",
   "r": "R version 4.3.3 (2024-02-29)",
   "paquetes": {
