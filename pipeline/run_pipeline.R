@@ -68,7 +68,7 @@ le <- process_lista_espera(cfg, dicts)
 
 if (nrow(eventos)) eventos <- add_costs(eventos, dicts, ipc, mai, prod, cfg$params)
 
-cubo <- build_cube(eventos, event_modules(cfg))
+cubo <- build_cube(eventos, event_modules(cfg), atipicos = unlist(cfg$params$hospitales_atipicos))
 universo <- build_universe(universo)
 estada <- build_los_summary(eventos)
 severidad <- build_severity_summary(eventos)

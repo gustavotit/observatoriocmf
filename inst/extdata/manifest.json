@@ -1,10 +1,10 @@
 {
   "version": "1.1.0",
-  "construido": "2026-12-24 00:32:53 UTC",
-  "commit": "3869842d36ea6de233b62ea3ec29adaf0e20fe5a",
+  "construido": "2026-12-31 13:58:38 UTC",
+  "commit": "dd6ea7ad27da29a4ea6406e17c2e176dc27f3711",
   "formato": "csv",
   "tablas": {
-    "cubo": 229554,
+    "cubo": 229571,
     "universo": 87873,
     "totales": 25928,
     "estada": 1377,
@@ -29,18 +29,9 @@
     "mapa_servicios_salud": 6648
   },
   "anios": {
-    "defunciones_deis": [
-      2001,
-      2025
-    ],
-    "egresos_deis": [
-      2001,
-      2025
-    ],
-    "grd": [
-      2019,
-      2025
-    ]
+    "defunciones_deis": [2001, 2025],
+    "egresos_deis": [2001, 2025],
+    "grd": [2019, 2025]
   },
   "parametros": {
     "anios": {
@@ -51,6 +42,7 @@
     "supresion": {
       "n_min": 5
     },
+    "hospitales_atipicos": "126100",
     "edad": {
       "grupo_abierto": 80,
       "grupos_app": [
@@ -87,15 +79,9 @@
       "por_universo": 1000,
       "poblacion_estandar": "poblacion_estandar_oms",
       "calibrar_edad0_a_nacidos_vivos": true,
-      "ajuste_edad_fuentes": [
-        "grd",
-        "defunciones_deis"
-      ],
+      "ajuste_edad_fuentes": ["grd", "defunciones_deis"],
       "por_egresos": 100000,
-      "estandar_chile_anios": [
-        2002,
-        2025
-      ]
+      "estandar_chile_anios": [2002, 2025]
     },
     "clasificacion": {
       "mecanismo": {
@@ -114,10 +100,7 @@
     "geografia": {
       "region_respaldo_ambigua": [
         {
-          "regiones": [
-            1,
-            10
-          ],
+          "regiones": [1, 10],
           "hasta_anio": 2007
         },
         {
@@ -297,22 +280,11 @@
     }
   },
   "preliminares": {
-    "defunciones_deis": [
-      2024,
-      2025
-    ]
+    "defunciones_deis": [2024, 2025]
   },
   "panel_grd": {
     "n_hospitales": 64,
-    "anios": [
-      2019,
-      2020,
-      2021,
-      2022,
-      2023,
-      2024,
-      2025
-    ]
+    "anios": [2019, 2020, 2021, 2022, 2023, 2024, 2025]
   },
   "n_errores": 0,
   "n_advertencias": 3

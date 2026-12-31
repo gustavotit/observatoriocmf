@@ -114,6 +114,10 @@ Los subgrupos que no forman la definición por defecto quedan seleccionables en 
   - Letalidad hospitalaria, DEIS: `CONDICION_EGRESO`.
   - GRD: `TIPOALTA` por raíces de texto. Lo no clasificable queda como NA, no como vivo.
 - **Actividad (GRD):** `TIPO_ACTIVIDAD` → Hospitalización | CMA (dimensión `actividad` del cubo y de `cmf_query()`). Cada módulo declara en `actividades` cuáles cuenta; por defecto solo hospitalización, como en los artículos de trauma, infecciones y craneosinostosis, cuyos resultados no cambian. El DEIS no registra la CMA de la red pública (2023: el DEIS público equivale al 22% de hospitalización + CMA GRD de estos códigos), así que su serie es de hospitalizados. Los totales de egresos se guardan por actividad y el denominador "por 100.000 egresos" usa la misma actividad que el numerador.
+- **Opciones de sensibilidad:** en GRD, `excluir_atipicos = TRUE` quita los hospitales de `hospitales_atipicos`
+  (`config/pipeline.yml`; hoy el 126100 de Magallanes) y, con denominador FONASA, la app permite restringir el numerador a
+  beneficiarios FONASA. En el DEIS, `solo_pabellon = TRUE` cuenta solo egresos con pabellón y deja fuera los años sin el
+  campo (2012, 2021-2025). Ninguna cambia lo predeterminado.
 - **Exclusión por procedimiento:** `excluir_si_proc` en `cie10_diagnosticos.csv` (prefijos CIE-9-MC separados por `;`) descarta el egreso si algún procedimiento empieza así. Solo GRD; en DEIS se declara como limitación.
 - **Pabellón:**
   - GRD: `USOSPABELLON`. Si menos de la mitad de las filas del año lo informa (2020 lo trae solo en algunos hospitales; 2025 vacío), cada fila sin dato usa `FECHAINTERV1` como respaldo. Los años con el campo completo no cambian.

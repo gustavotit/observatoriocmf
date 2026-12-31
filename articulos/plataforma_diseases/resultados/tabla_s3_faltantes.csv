@@ -1,0 +1,16 @@
+fuente,variable,n,sin_dato,pct
+egresos_deis,sexo,383222,8162,2.13
+egresos_deis,grupo_edad,383222,7765,2.03
+egresos_deis,region,383222,4249,1.11
+egresos_deis,servicio_salud,383222,4249,1.11
+egresos_deis,prevision,383222,34057,8.89
+grd,sexo,67596,6,0.01
+grd,grupo_edad,67596,66,0.1
+grd,region,67596,726,1.07
+grd,servicio_salud,67596,4889,7.23
+grd,prevision,67596,73,0.11
+defunciones_deis,sexo,4021,0,0
+defunciones_deis,grupo_edad,4021,0,0
+defunciones_deis,region,4021,0,0
+defunciones_deis,servicio_salud,4021,0,0
+defunciones_deis,prevision,4021,4021,100

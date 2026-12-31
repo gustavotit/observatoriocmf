@@ -6,6 +6,10 @@ anios:
   deis_ultimo_completo: 2024
 supresion:
   n_min: 5
+# Hospitales GRD con registro atípico: se marcan en el cubo (hosp_atipico) para poder excluirlos en la app y en
+# cmf_query(excluir_atipicos = TRUE). 126100: Magallanes, 25,7% de los episodios nacionales de patología maxilar en 2024.
+hospitales_atipicos:
+- "126100"
 edad:
   grupo_abierto: 80
   grupos_app:

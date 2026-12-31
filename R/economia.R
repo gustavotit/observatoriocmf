@@ -60,15 +60,16 @@ cmf_economia_disponible <- function(modulo) {
 cmf_query_eco <- function(modulo, indicador = ECO_INDICADORES, years = NULL, subgrupo = NULL, agrupacion = NULL,
                           region = NULL, servicio_salud = NULL, sexo = NULL, grupo_edad = NULL, prevision = NULL,
                           sector = NULL, mecanismo = NULL, actividad = NULL, by = "anio",
-                          denominador = c("ine", "fonasa"), panel = c("todos", "fijo"), suppress = TRUE,
-                          n_min = NULL) {
+                          denominador = c("ine", "fonasa"), panel = c("todos", "fijo"), excluir_atipicos = FALSE,
+                          suppress = TRUE, n_min = NULL) {
   indicador <- match.arg(indicador)
   if (!cmf_economia_disponible(modulo)) stop("El módulo ", modulo, " no tiene valor GRD (solo DEIS)")
   metric <- if (indicador == "valor_100k") "cruda" else "conteo"
   q <- cmf_query(modulo, fuente = "grd", years = years, subgrupo = subgrupo, agrupacion = agrupacion,
                  region = region, servicio_salud = servicio_salud, sexo = sexo, grupo_edad = grupo_edad,
                  prevision = prevision, sector = sector, mecanismo = mecanismo, actividad = actividad, by = by,
-                 metric = metric, denominador = match.arg(denominador), panel = match.arg(panel), suppress = suppress, n_min = n_min)
+                 metric = metric, denominador = match.arg(denominador), panel = match.arg(panel),
+                 excluir_atipicos = excluir_atipicos, suppress = suppress, n_min = n_min)
   meta <- attr(q, "cmf_query")
   if (indicador == "valor_100k" && !is.null(meta$motivo_sin_tasa)) stop(meta$motivo_sin_tasa)
   cols <- intersect(c(by, "n", "n_con_valor", "valor_grd", "valor_grd_medio", "n_con_estada", "dias_estada",

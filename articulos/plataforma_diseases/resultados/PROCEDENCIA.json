@@ -1,0 +1,27 @@
+{
+  "fecha": "2026-12-31 10:49:28 -03",
+  "commit": "dd6ea7ad27da29a4ea6406e17c2e176dc27f3711",
+  "repositorio_limpio": false,
+  "cambios_sin_guardar": "?? articulos/plataforma_diseases/",
+  "version_datos": "1.1.0",
+  "r": "R version 4.3.3 (2024-02-29)",
+  "paquetes": {
+    "data.table": "1.14.10",
+    "yaml": "2.3.8",
+    "jsonlite": "1.8.8"
+  },
+  "parametros": {
+    "script": "plataforma_diseases/analisis.R"
+  },
+  "salidas": {
+    "mortalidad_2021.csv": "a04703e26c4ea8de80b5073405fa8ae159fed3ef578453af421f3dee90ccf1d8",
+    "tabla_s2_controles.csv": "a618987079653fac6449ca24642e5be6e15094c28d7299e3dcb850c582937fa8",
+    "tabla_s3_faltantes_anio.csv": "06b8a305bb4d89284622552b0843aa869dfec31b4cfa0d06e5f539a56d6641a3",
+    "tabla_s3_faltantes.csv": "a88c65414fb6e6ef2bbc784e17e9ac3a0217526955d55a8450cd63eed7c6ed67",
+    "tabla2_conteos_modulo.csv": "2c092d55a3d4cd80cbb7a3c1d04f47b63b24a43e83175309b1313ceda332e61c",
+    "tabla2_totales.csv": "5ca137fde7f64adcce195000061b797d119372a75aaa02ea7eb724c12abcce3d",
+    "tabla3_controles_modulo.csv": "0948a2f296ed618adabd0515e2208cdc05effb8b2b9983cf40fcfee386484097",
+    "trauma_posicion_diagnostica.csv": "77ba2c04dfd87ce0e09a34e39db330624248841d5c87b1887732209795e57475",
+    "trauma_riss.csv": "0e51fac606401d8139484be6c94451cd1f0b22d796f6e498a35cf64ed71f7df0"
+  }
+}

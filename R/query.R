@@ -35,6 +35,10 @@ MEDIDAS <- c("n", "n_con_estada", "dias_estada", "n_estada_5", "n_estada_7", "n_
 #'   los territorios con mucha ISAPRE muestran tasas más bajas sin que haya menos actividad.
 #' @param panel "todos" (por defecto) o "fijo": solo los hospitales GRD con casos del observatorio en todos los años
 #'   GRD, para leer tendencias sin el efecto de los hospitales que se suman a la red.
+#' @param excluir_atipicos TRUE para excluir los hospitales GRD con registro atípico (parámetro
+#'   hospitales_atipicos del pipeline; hoy el 126100 de Magallanes). Solo GRD.
+#' @param solo_pabellon TRUE para contar en el numerador solo los egresos con uso de pabellón (sensibilidad); los
+#'   años sin ese campo (DEIS 2012 y 2021-2025) quedan fuera.
 #' @param suppress Ocultar celdas con menos de `n_min` casos.
 #' @param n_min Umbral de supresión (por defecto, el del pipeline).
 #' @return data.table con conteos, tasas, IC 95% e indicadores clínicos y de valor GRD.
@@ -44,6 +48,7 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
                       sector = NULL, mecanismo = NULL, actividad = NULL, by = "anio",
                       metric = c("ajustada", "cruda", "conteo", "nacidos_vivos", "universo", "egresos", "ajustada_chile"),
                       denominador = c("ine", "fonasa"), panel = c("todos", "fijo"),
+                      excluir_atipicos = FALSE, solo_pabellon = FALSE,
                       suppress = TRUE, n_min = NULL) {
   metric <- match.arg(metric)
   denominador <- match.arg(denominador)
@@ -73,6 +78,23 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
   if (panel == "fijo") {
     if (!"panel_fijo" %in% names(d)) stop("Los datos publicados no traen el panel fijo de hospitales")
     d <- d[as.logical(panel_fijo) %in% TRUE]
+  }
+  # Hospitales con registro atípico (parámetro hospitales_atipicos del pipeline; solo GRD identifica el hospital).
+  if (isTRUE(excluir_atipicos)) {
+    if (fuente != "grd") stop("Excluir hospitales atípicos es solo para GRD")
+    if (!"hosp_atipico" %in% names(d)) stop("Los datos publicados no marcan hospitales atípicos")
+    d <- d[!(as.logical(hosp_atipico) %in% TRUE)]
+  }
+  # Sensibilidad: numerador restringido a egresos con uso de pabellón. Los años sin el campo quedan fuera, y
+  # las demás medidas (estada, letalidad) siguen siendo de todos los egresos de la selección.
+  sin_pabellon <- integer()
+  if (isTRUE(solo_pabellon) && nrow(d)) {
+    d <- data.table::copy(d)
+    con <- d[, .(con = sum(n_con_pabellon, na.rm = TRUE)), by = anio]
+    sin_pabellon <- sort(con[con == 0, anio])
+    d <- d[!(anio %in% sin_pabellon)]
+    d[, n := n_pabellon]
+    if (length(filtros$anio)) filtros$anio <- setdiff(filtros$anio, sin_pabellon)
   }
   # Tasas poblacionales: los años sin población INE (p. ej. 2001, antes de la serie 2002-2035) se excluyen del
   # numerador; si no, la tasa de un período que los incluye quedaría sobreestimada.
@@ -135,6 +157,8 @@ cmf_query <- function(modulo, fuente = "egresos_deis", years = NULL, subgrupo = 
   if (length(by)) data.table::setorderv(res, by)
   data.table::setattr(res, "cmf_query", list(filtros = filtros, by = by, metric = metric, suppress = suppress,
                                              denominador = denominador, panel = panel,
+                                             excluir_atipicos = isTRUE(excluir_atipicos), solo_pabellon = isTRUE(solo_pabellon),
+                                             anios_sin_pabellon = if (length(sin_pabellon)) sin_pabellon,
                                              n_min = n_min, version = cmf_version(), motivo_sin_tasa = motivo,
                                              anios_sin_poblacion = if (length(sin_pob)) sin_pob,
                                              por = rate_scale(metric, params, mod)))

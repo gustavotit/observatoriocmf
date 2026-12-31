@@ -26,7 +26,9 @@ describe_filters <- function(q) {
     if (length(f$mecanismo)) paste("mecanismo", paste(tolower(f$mecanismo), collapse = "/")),
     if (length(f$actividad)) paste(f$actividad, collapse = "/"),
     if (identical(meta$denominador, "fonasa") && usa_poblacion(meta)) "por beneficiarios FONASA",
-    if (identical(meta$panel, "fijo")) "panel fijo de hospitales"
+    if (identical(meta$panel, "fijo")) "panel fijo de hospitales",
+    if (isTRUE(meta$excluir_atipicos)) "sin hospitales con registro atípico",
+    if (isTRUE(meta$solo_pabellon)) "solo egresos con pabellón"
   )
   paste(c(FUENTE_CORTA[[f$fuente]], sg, anios, region, ss, sexo, edad, extra), collapse = "; ")
 }
@@ -144,6 +146,11 @@ cmf_methods <- function(q) {
            rango_txt(as.integer(unlist(pg$anios))), "), para separar la tendencia de la incorporación de hospitales a la red GRD",
            if (usa_poblacion(meta)) "; las tasas describen la tendencia de ese panel, no el nivel nacional" else "", ".")
   } else ""
+  atip <- if (isTRUE(meta$excluir_atipicos)) paste0(" Se excluyeron los hospitales con registro atípico definidos en los parámetros del observatorio (",
+    paste(unlist(cmf_manifest()$parametros$hospitales_atipicos), collapse = ", "), ").") else ""
+  pab <- if (isTRUE(meta$solo_pabellon)) paste0(" Como análisis de sensibilidad, el numerador se restringió a los egresos con uso de pabellón",
+    if (length(meta$anios_sin_pabellon)) paste0(", excluyendo los años sin ese campo (", paste(meta$anios_sin_pabellon, collapse = ", "), ")") else "", ".") else ""
+  pan <- paste0(pan, atip, pab)
   if (nzchar(eco)) tasa <- NULL
   prel <- if (muertes) cmf_anios_preliminares(f$fuente, f$anio) else integer()
   prel_txt <- if (length(prel)) paste0(" Las defunciones de ", rango_txt(prel),
@@ -193,6 +200,8 @@ cmf_code <- function(q, plot = NULL, its_break = NULL, file = NULL, width = "1 c
   }
   if (identical(meta$denominador, "fonasa")) args <- c(args, 'denominador = "fonasa"')
   if (identical(meta$panel, "fijo")) args <- c(args, 'panel = "fijo"')
+  if (isTRUE(meta$excluir_atipicos)) args <- c(args, "excluir_atipicos = TRUE")
+  if (isTRUE(meta$solo_pabellon)) args <- c(args, "solo_pabellon = TRUE")
   args <- c(args, paste0("by = ", dep(meta$by)), if (!eco) paste0('metric = "', meta$metric, '"'))
   fn_q <- if (eco) "cmf_query_eco(" else "cmf_query("
   code <- paste0("library(observatoriocmf)  # datos v", meta$version, "\n\n",

@@ -38,6 +38,25 @@ hay_le <- !is.null(le_con) && nrow(le_con) > 0 && !is.null(le_cir) && nrow(le_ci
 hay_fonasa <- !is.null(cmf_load("poblacion_fonasa"))
 panel_grd <- manifest$panel_grd
 hay_panel <- hay_datos && "panel_fijo" %in% names(cubo0) && length(panel_grd$n_hospitales) > 0
+# Hospitales GRD con registro atípico (parámetro hospitales_atipicos): se pueden excluir y se avisan en territorio.
+hay_atipicos <- hay_datos && "hosp_atipico" %in% names(cubo0) && any(as.logical(cubo0$hosp_atipico) %in% TRUE)
+atipicos_txt <- "un hospital de Magallanes (126100) con registro atípico: 25,7% de los episodios nacionales de patología maxilar en 2024 y 17 en 2025"
+# Datos faltantes por variable y fuente, en las definiciones por defecto de todos los módulos (sección Datos y métodos).
+faltantes_var <- if (hay_datos) local({
+  SIN <- c("", "Desconocido", "Desconocida", "Sin dato", "Ignorado")
+  base <- data.table::rbindlist(lapply(seq_len(nrow(modulos)), function(i) {
+    m <- modulos$id[i]
+    data.table::rbindlist(lapply(unique(cubo0[modulo == m]$fuente), function(f) {
+      p <- unlist(mod_get(cmf_module(m), "subgrupos_principales", f)); s <- cubo0[modulo == m & fuente == f]
+      if (length(p)) s[subgrupo %in% p] else s }))
+  }), fill = TRUE)
+  vars <- c(sexo = "Sexo", grupo_edad = "Grupo etario", region = "Región", servicio_salud = "Servicio de Salud", prevision = "Previsión")
+  data.table::rbindlist(lapply(unique(base$fuente), function(f) {
+    s <- base[fuente == f]
+    data.table::data.table(Fuente = f, Variable = unname(vars), pct = vapply(names(vars), function(v) {
+      x <- trimws(as.character(s[[v]])); 100 * sum(s$n[is.na(s[[v]]) | x %in% SIN]) / sum(s$n) }, numeric(1)))
+  }))
+}) else NULL
 validacion <- tryCatch(jsonlite::read_json(file.path(cmf_data_dir(), "validacion.json")), error = function(e) NULL)
 # Dimensión económica: módulos con valor GRD (GRD entre sus fuentes) y estudios económicos importados.
 eco_ok <- if (nrow(modulos)) stats::setNames(vapply(modulos$id, function(id) cmf_economia_disponible(id) && hay_datos &&
@@ -516,6 +535,7 @@ explorer_ui <- layout_sidebar(
       selectInput("fuente", "Fuente", choices = NULL),
       radioButtons("metrica", "Medida", choices = METRICAS_LBL[1])),
     uiOutput("ui_grd"),
+    uiOutput("ui_deis"),
     conditionalPanel("input.dimension == 'eco'",
       radioButtons("indicador", "Indicador (GRD)", choices = stats::setNames(names(ECO_LBL), ECO_LBL))),
     checkboxGroupInput("subgrupo", "Subgrupos", choices = NULL),
@@ -728,10 +748,19 @@ ui <- page_navbar(
         if (hay_panel) tags$li(paste0("Panel fijo (GRD, opcional): los ", panel_grd$n_hospitales, " hospitales con algún caso del observatorio en todos los años. Separa la tendencia de la incorporación de hospitales a la red GRD; no sirve para comparar niveles ni territorios.")),
         if (hay_le) tags$li("Lista de espera: registros pendientes a fin de mes según el Visor Ciudadano del MINSAL, por el Servicio de Salud que el visor informa. Los días de espera son de quienes siguen esperando. La lista también baja por depuración administrativa. Las cirugías se asignan a un módulo por su prestación, no por el diagnóstico."),
         tags$li("Estudios económicos: resultados agregados de los notebooks de cada artículo (estimandos, escenarios y carga por Servicio de Salud), importados sin registros individuales y con su propia moneda y métodos."),
-        tags$li("Se suprimen las celdas con menos casos que el umbral configurado.")),
+        tags$li("Egresos DEIS, tasa ajustada a la población chilena: se omite en los años con más de 5% de egresos sin tramo de edad, porque el tramo faltante no se puede repartir sin supuestos."),
+        tags$li("Egresos DEIS con pabellón (sensibilidad opcional): el campo falta en 2012 y 2021-2025 y su registro varía entre años; esos años quedan fuera."),
+        if (hay_atipicos) tags$li(paste0("GRD, hospital con registro atípico (opcional excluirlo): ", atipicos_txt, ". El dato administrativo no distingue un cambio de registro de un programa quirúrgico temporal.")),
+        tags$li("Se suprimen las celdas con menos casos que el umbral configurado, también en las tablas nacionales; la supresión no es complementaria, pero los microdatos de origen ya son públicos.")),
       h2("Datos faltantes"),
       p("Los egresos sin región, edad o sexo se mantienen en totales y tendencias y se excluyen solo de la desagregación correspondiente. Rango anual por fuente:"),
       perdida_ui(),
+      if (!is.null(faltantes_var)) tagList(
+        p("Sin dato por variable, en las definiciones por defecto de todos los módulos (% de los registros):"),
+        tags$table(class = "tabla-simple",
+          tags$thead(tags$tr(tags$th("Variable"), lapply(unique(faltantes_var$Fuente), function(f) tags$th(FUENTES_CORTO[[f]] %||% f)))),
+          tags$tbody(lapply(unique(faltantes_var$Variable), function(v) tags$tr(tags$td(v),
+            lapply(unique(faltantes_var$Fuente), function(f) tags$td(fmt_num(faltantes_var[Fuente == f & Variable == v]$pct, 1)))))))),
       h2("Reproducción de las publicaciones"),
       p("Cada versión recalcula cifras publicadas, en los años de cada artículo, con el mismo código de la app."),
       DT::DTOutput("t_controles"),
@@ -935,10 +964,25 @@ server <- function(input, output, session) {
     tagList(
       if (hay_fonasa) radioButtons("denominador", "Población de las tasas", selected = isolate(input$denominador) %||% "ine",
                                    choices = c("INE, toda la población" = "ine", "Beneficiarios FONASA" = "fonasa")),
+      if (hay_fonasa) conditionalPanel("input.denominador == 'fonasa'",
+        checkboxInput("solo_fonasa", "Numerador: solo beneficiarios FONASA", value = isolate(input$solo_fonasa) %||% FALSE)),
       if (hay_panel) radioButtons("panel", "Hospitales", selected = isolate(input$panel) %||% "todos",
-                                  choices = stats::setNames(c("todos", "fijo"), c("Todos", paste0("Panel fijo (", panel_grd$n_hospitales, ")")))))
+                                  choices = stats::setNames(c("todos", "fijo"), c("Todos", paste0("Panel fijo (", panel_grd$n_hospitales, ")")))),
+      if (hay_atipicos) checkboxInput("excluir_atipicos", "Excluir el hospital con registro atípico (Magallanes)",
+                                      value = isolate(input$excluir_atipicos) %||% FALSE))
   })
-  opc_grd <- reactive(if (identical(input$fuente, "grd")) list(denominador = input$denominador %||% "ine", panel = input$panel %||% "todos") else list())
+  # Opción del DEIS: sensibilidad con el numerador restringido a egresos con uso de pabellón.
+  output$ui_deis <- renderUI({
+    req(input$fuente)
+    if (input$fuente != "egresos_deis" || es_eco()) return(NULL)
+    checkboxInput("solo_pabellon", "Solo egresos con pabellón (sensibilidad)", value = isolate(input$solo_pabellon) %||% FALSE)
+  })
+  opc_grd <- reactive({
+    if (identical(input$fuente, "grd")) return(list(denominador = input$denominador %||% "ine", panel = input$panel %||% "todos",
+                                                    excluir_atipicos = isTRUE(input$excluir_atipicos)))
+    if (identical(input$fuente, "egresos_deis") && isTRUE(input$solo_pabellon) && !es_eco()) return(list(solo_pabellon = TRUE))
+    list()
+  })
 
   filtros <- reactive({
     req(input$modulo, input$fuente, input$anios, length(input$subgrupo) > 0)
@@ -948,7 +992,12 @@ server <- function(input, output, session) {
          grupo_edad = input$edad, prevision = input$prevision, sector = input$sector,
          actividad = if (length(actividades_mod()) > 1 && length(input$actividad)) input$actividad else NULL)
   })
-  filtros_q <- reactive(c(filtros(), opc_grd()))
+  filtros_q <- reactive({
+    f <- c(filtros(), opc_grd())
+    # Numerador FONASA: coherente con el denominador de beneficiarios FONASA.
+    if (identical(input$fuente, "grd") && identical(input$denominador, "fonasa") && isTRUE(input$solo_fonasa)) f$prevision <- "FONASA"
+    f
+  })
   # Consulta según la dimensión: cmf_query (epidemiología) o cmf_query_eco (valor GRD y días cama).
   consulta <- function(by, metric = input$metrica, indicador = input$indicador) {
     if (es_eco()) {
@@ -986,8 +1035,19 @@ server <- function(input, output, session) {
   output$aviso_tasa <- renderUI({
     pan <- if (identical(opc_grd()$panel, "fijo")) div(class = "aviso", paste0("Panel fijo: ", panel_grd$n_hospitales,
       " hospitales con casos en todos los años. Sirve para leer la tendencia, no para comparar niveles ni territorios."))
+    atip <- if (isTRUE(opc_grd()$excluir_atipicos)) div(class = "aviso", paste0("Se excluyó ", atipicos_txt, ".")) else
+      if (hay_atipicos && identical(input$fuente, "grd") && identical(input$vista, "bars") && identical(input$nivel, "servicio_salud"))
+        div(class = "aviso", paste0("Magallanes: incluye ", atipicos_txt, ". Para comparar Servicios, marca «Excluir el hospital con registro atípico»."))
+    pan <- tagList(pan, atip)
     if (es_eco()) return(pan)
-    m <- attr(q_trend(), "cmf_query")$motivo_sin_tasa
+    meta <- attr(q_trend(), "cmf_query")
+    pab <- if (isTRUE(meta$solo_pabellon)) div(class = "aviso", paste0("Numerador: solo egresos con uso de pabellón",
+      if (length(meta$anios_sin_pabellon)) paste0("; sin el campo en ", paste(meta$anios_sin_pabellon, collapse = ", "), " (años excluidos)") else "",
+      ". El registro del campo cambia entre años: úsalo como sensibilidad."))
+    ajch <- if (identical(input$metrica, "ajustada_chile")) div(class = "aviso",
+      "Tasa ajustada a la población chilena 2002-2025: no se calcula en los años con más de 5% de egresos sin tramo de edad (p. ej. 2002, 2022, 2023 y 2025 según el módulo).")
+    pan <- tagList(pan, pab, ajch)
+    m <- meta$motivo_sin_tasa
     prel <- if (identical(input$fuente, "defunciones_deis")) cmf_anios_preliminares(input$fuente, seq(input$anios[1], input$anios[2])) else integer()
     tagList(
       pan,

@@ -1,3 +1,16 @@
+# observatoriocmf (desarrollo, para 1.2.0)
+
+- GRD: opción para excluir hospitales con registro atípico (parámetro `hospitales_atipicos`; hoy el 126100 de
+  Magallanes), dimensión `hosp_atipico` del cubo y `cmf_query(excluir_atipicos = TRUE)`; aviso en el territorio por
+  Servicio de Salud.
+- GRD: numerador restringido a beneficiarios FONASA cuando el denominador es FONASA.
+- DEIS: sensibilidad con el numerador restringido a egresos con pabellón (`solo_pabellon = TRUE`); los años sin el
+  campo (2012, 2021-2025) quedan fuera y se avisan.
+- Datos y métodos: regla de la tasa ajustada a la población chilena (años con más de 5% sin tramo de edad), datos
+  faltantes por variable y fuente, y supresión también en tablas nacionales.
+- Controles de patología maxilar (artículo aceptado en Med Oral): 57 de 58 coinciden.
+- `articulos/`: regla de envío, `PROCEDENCIA.json` por corrida y código del artículo de la plataforma (Diseases).
+
 # observatoriocmf 1.1.0 (2026-12-24)
 
 - Tasas GRD por beneficiarios FONASA, panel fijo de hospitales y módulo de lista de espera separado de dotación

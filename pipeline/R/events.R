@@ -4,7 +4,7 @@
 # registrada, el mapa de columnas, los diccionarios, los módulos, los parámetros o el código.
 
 DIMENSIONES <- c("fuente", "modulo", "subgrupo", "anio", "region", "servicio_salud", "sexo", "grupo_edad",
-                 "grupo_edad_5", "prevision", "sector", "mecanismo", "actividad", "panel_fijo")
+                 "grupo_edad_5", "prevision", "sector", "mecanismo", "actividad", "panel_fijo", "hosp_atipico")
 DIM_UNIVERSO <- c("fuente", "modulo", "anio", "region", "servicio_salud", "sexo", "grupo_edad",
                   "grupo_edad_5", "prevision", "sector")
 
@@ -187,13 +187,15 @@ en_panel_fijo <- function(eventos) {
 }
 
 # Cubo agregado: una fila por combinación de dimensiones con conteos y sumas.
-build_cube <- function(eventos, modules_cfg) {
+build_cube <- function(eventos, modules_cfg, atipicos = character()) {
   if (is.null(eventos) || !nrow(eventos)) return(data.table::data.table())
   mec_mod <- vapply(modules_cfg, function(m) isTRUE(m$desagregar_mecanismo), logical(1))
   names(mec_mod) <- vapply(modules_cfg, `[[`, character(1), "id")
   ev <- data.table::copy(eventos)
   ev[!(modulo %in% names(mec_mod)[mec_mod]), mecanismo := NA_character_]
   ev[, panel_fijo := en_panel_fijo(ev)]
+  # Hospitales con registro atípico (parámetro hospitales_atipicos): solo GRD, que identifica el hospital.
+  ev[, hosp_atipico := if ("cod_hospital" %in% names(ev)) data.table::fifelse(fuente == "grd", as.character(cod_hospital) %in% as.character(atipicos), NA) else NA]
   for (k in c("valor_grd", "valor_grd_nominal_real", "costo_mai", "costo_indirecto", "riss", "riss_excl", "n_proc")) {
     if (!k %in% names(ev)) ev[, (k) := NA_real_]
   }
