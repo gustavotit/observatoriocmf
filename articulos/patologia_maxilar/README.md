@@ -1,7 +1,8 @@
 # Patología quirúrgica maxilar: código del artículo
 
 Código y resultados agregados de "Day-case surgery and the epidemiology of impacted teeth and jaw lesions in Chile: a
-nationwide study of hospital discharge and diagnosis-related group data, 2002-2025" (en revisión).
+nationwide study of hospital discharge and diagnosis-related group data, 2002-2025" (Sáenz-Ravello G,
+Fisher EL; aceptado en Medicina Oral Patología Oral y Cirugía Bucal, diciembre de 2026).
 
 ## Cómo correrlo
 
@@ -28,3 +29,15 @@ El bootstrap de Joinpoint usa 1.999 réplicas y demora varios minutos. Para una 
 
 `inst/extdata/` (tablas publicadas), `data-casos/` (casos GRD clasificados, derivados de bases públicas anonimizadas),
 `dictionaries/` y `datos/`. Los valores GRD están en pesos de octubre de 2025.
+
+## Qué reproduce
+
+- **Exacto:** conteos, tasas, tramos y años de quiebre, CPA y AAPC puntuales, razones de tasas 2020-2021, variación
+  entre Servicios, modelo mixto y valor GRD. Los conteos y tasas del artículo también son controles de la plataforma
+  (`dictionaries/controles_publicaciones.csv`, 11 de 11 coinciden).
+- **IC por bootstrap de la Tabla 2:** la corrida con que se armó la tabla publicada (revisión del 23-12-2026) no quedó
+  guardada. Este código produce otra realización del mismo método; los límites difieren en décimas, salvo dientes
+  incluidos 2006-2012 y 2012-2016, donde cerca del 2% de las réplicas desplaza los quiebres y el percentil 2,5 cambia
+  mucho entre corridas. La significancia de todos los tramos es la misma. Los valores publicados están en
+  `resultados/tabla2_publicada.csv`, que es la referencia del artículo.
+- Desde el 31-12-2026, cada corrida deja `resultados/PROCEDENCIA.json` (ver `articulos/README.md`).

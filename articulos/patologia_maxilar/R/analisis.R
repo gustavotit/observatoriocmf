@@ -407,3 +407,8 @@ writeLines(c("# Patología quirúrgica maxilar: resultados principales", "",
                     ". Análisis: ", Sys.Date(), "."), "", res, "",
              paste0("Cita: ", cmf_cite())), file.path(OUT, "resultados.md"))
 cat(paste(res, collapse = "\n\n"), "\n")
+
+# 8. Procedencia: commit, versión de datos, semilla y huella de cada salida (articulos/README.md) ------------
+source(file.path(RAIZ, "articulos", "procedencia.R"), encoding = "UTF-8")
+registrar_corrida(OUT, raiz = RAIZ, parametros = list(script = "analisis.R", semilla = 20261110, replicas_bootstrap = B_BOOT),
+                  paquetes = c("ggplot2", "MASS", "lme4", "sandwich"))

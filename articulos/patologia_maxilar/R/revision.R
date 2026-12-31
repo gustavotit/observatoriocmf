@@ -66,3 +66,8 @@ guardar(rbindlist(lapply(mix, function(m) { o <- m$or[termino == "fonasa"]
 set.seed(20261110); aj <- fread(file.path(OUT, "tabla4c_joinpoint_ajuste.csv"), encoding = "UTF-8")
 guardar(rbindlist(lapply(c("Total", names(table(aj$serie))[grepl("^(Dientes|Lesiones)", names(table(aj$serie)))]), function(k)
   joinpoint_tabla(joinpoint_nb(aj[serie == k & anio <= 2024, .(anio, n, den)], B = as.integer(Sys.getenv("CMF_BOOT", "1999"))), k)), fill = TRUE), "joinpoint_hasta_2024")
+
+# 7. Procedencia (se corre después de analisis.R y registra todas las salidas) ---------------------------------
+source(file.path("articulos", "procedencia.R"), encoding = "UTF-8")
+registrar_corrida(OUT, raiz = ".", parametros = list(script = "analisis.R + revision.R", semilla = 20261110,
+                  replicas_bootstrap = as.integer(Sys.getenv("CMF_BOOT", "1999"))), paquetes = c("MASS", "lme4", "sandwich"))
